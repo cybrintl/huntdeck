@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-30T00:50:30.899Z",
+  "built_at": "2026-12-01T01:14:18.565Z",
   "counts": {
-    "kev": 1808,
-    "epss": 6004,
+    "kev": 1810,
+    "epss": 6006,
     "techniques": 706,
     "hypotheses": 13,
     "iocs": 320,
     "rules": 4160,
-    "news": 85
+    "news": 79
   },
   "sources": {
     "openphish": {
@@ -16,7 +16,7 @@
       "id": "openphish",
       "url": "https://openphish.com/feed.txt",
       "source": "OpenPhish Community Feed",
-      "fetched_at": "2026-11-30T00:50:18.766Z",
+      "fetched_at": "2026-12-01T01:14:04.883Z",
       "status": "ok",
       "count": 300,
       "published_count": 100
@@ -26,7 +26,7 @@
       "id": "dshield",
       "url": "https://feeds.dshield.org/block.txt",
       "source": "DShield Recommended Block List",
-      "fetched_at": "2026-11-30T00:50:18.825Z",
+      "fetched_at": "2026-12-01T01:14:05.072Z",
       "status": "ok",
       "count": 20,
       "published_count": 20
@@ -36,7 +36,7 @@
       "id": "cins",
       "url": "https://cinsscore.com/list/ci-badguys.txt",
       "source": "CINS Army",
-      "fetched_at": "2026-11-30T00:50:19.091Z",
+      "fetched_at": "2026-12-01T01:14:05.351Z",
       "status": "ok",
       "count": 15000,
       "published_count": 100
@@ -46,16 +46,16 @@
       "id": "blocklist-de",
       "url": "https://lists.blocklist.de/lists/all.txt",
       "source": "blocklist.de",
-      "fetched_at": "2026-11-30T00:50:19.161Z",
+      "fetched_at": "2026-12-01T01:14:05.676Z",
       "status": "ok",
-      "count": 21513,
+      "count": 22701,
       "published_count": 100
     },
     "sigma": {
       "kind": "detection",
       "source": "SigmaHQ",
       "url": "https://github.com/SigmaHQ/sigma",
-      "fetched_at": "2026-11-30T00:50:21.772Z",
+      "fetched_at": "2026-12-01T01:14:09.354Z",
       "status": "ok",
       "count": 3164
     },
@@ -63,7 +63,7 @@
       "kind": "detection",
       "source": "Microsoft Sentinel Hunting Queries",
       "url": "https://github.com/Azure/Azure-Sentinel",
-      "fetched_at": "2026-11-30T00:50:23.044Z",
+      "fetched_at": "2026-12-01T01:14:11.119Z",
       "status": "ok",
       "count": 496
     },
@@ -71,7 +71,7 @@
       "kind": "detection",
       "source": "Splunk Security Content",
       "url": "https://github.com/splunk/security_content",
-      "fetched_at": "2026-11-30T00:50:25.456Z",
+      "fetched_at": "2026-12-01T01:14:14.365Z",
       "status": "ok",
       "count": 500
     },
@@ -79,32 +79,32 @@
       "kind": "vulnerability",
       "source": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "fetched_at": "2026-11-30T00:50:16.631Z",
+      "fetched_at": "2026-12-01T01:14:01.746Z",
       "status": "ok",
-      "count": 1808
+      "count": 1810
     },
     "epss": {
       "kind": "vulnerability",
       "source": "FIRST EPSS",
       "url": "https://epss.cyentia.com/epss_scores-current.csv.gz",
-      "fetched_at": "2026-11-30T00:50:17.390Z",
+      "fetched_at": "2026-12-01T01:14:02.974Z",
       "status": "ok",
-      "count": 6004
+      "count": 6006
     },
     "attack": {
       "kind": "attack",
       "source": "MITRE ATT&CK Enterprise",
       "url": "https://github.com/mitre/cti/tree/master/enterprise-attack",
-      "fetched_at": "2026-11-30T00:50:18.139Z",
+      "fetched_at": "2026-12-01T01:14:03.987Z",
       "status": "ok",
       "count": 706
     },
     "news": {
       "kind": "news",
       "source": "Threat intelligence and security news RSS feeds",
-      "fetched_at": "2026-11-30T00:50:30.426Z",
+      "fetched_at": "2026-12-01T01:14:17.869Z",
       "status": "ok",
-      "count": 85
+      "count": 79
     }
   },
   "warnings": []
