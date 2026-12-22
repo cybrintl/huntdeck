@@ -8,6 +8,21 @@ const LAB_POST = /\bextractors?\b|bpfdoor scanner|detection engineering|\bhuntin
 
 export const isLabPost = (title: string): boolean => LAB_POST.test(title)
 
+/** Usage text and placeholders, where the report names an argument and gives no value. */
+const TEMPLATE = /\bNTLM_HASH\b|\[?TARGET_DC_\w+|\bDomainControllerHostName\b|<dll>\s*,\s*<export>|\{CLSID\}|"<(?:dir|shell)>"|^grep\s.*<cmd>|\/c\s+"C:\\example\.exe\b|\bhidden command$|\(v\d[\d.]+\)$/i
+
+/**
+ * Text that stops where its argument should be, or that lost characters on the
+ * way out of the page: `C:Users<user>AppData`, `new-object netwebclient`.
+ */
+const CUT_OFF = new RegExp([
+  String.raw`\b[A-Z]:Users`, String.raw`new-object\s+netwebclient`, String.raw`&&\s*\($`, String.raw`\s\+\s+chmod\b`, String.raw`\s\$\s+sudo\b`,
+  String.raw`^Start-Process\s+-Verb\s+\w+$`, String.raw`-MethodName\s+Create$`, String.raw`;\s*curl(?:\.exe)?\s+-\w+$`, String.raw`\bqueryout$`,
+  String.raw`^(?:sudo\s+-S\s+)?(?:xattr|ditto)(?:\s+--?\w+)+$`, String.raw`^launchctl\s+bootstrap\s+\S+$`, String.raw`^\S*sh\s+-c\s+--\s+\w+$`,
+  // A shell and its switches, once or nested, with nothing to run.
+  String.raw`^(?:"?[^\s"]*\bcmd(?:\.exe)?"?(?:\s+/[a-z](?::\w+)?)*\s*)+$`, String.raw`^\S*sh(?:\s+--\w+)+$`,
+].join('|'), 'i')
+
 const unquoted = (text: string): string => text.replace(/"[^"]*"|'[^']*'/g, '""')
 
 /**
@@ -20,6 +35,7 @@ export function isNoise({ kind, platform, raw }: Pick<Artifact, 'kind' | 'platfo
   if (/\s[-=]>\s|^(?:wget|curl)\s+\S+\)\.\w|\bexample\.(?:com|org)\b/.test(bare)) return true
   if ((bare.match(/\s(?:the|is|are|of|which|that|it|an|to|and|or|with|this|a|under|into|when|after)(?=\s)/gi)?.length ?? 0) >= 2) return true
   if (/\s(?:-h|--help|\/\?)$/.test(raw)) return true
+  if (TEMPLATE.test(raw) || CUT_OFF.test(raw)) return true
 
   if (kind === 'script') {
     // The middle of a one-liner: it opens inside an argument, a loop or a

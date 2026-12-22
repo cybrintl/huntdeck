@@ -45,6 +45,30 @@ export const isShared = (name: string): boolean => windows.has(name) && unix.has
 export const ROUTINE = words(`notepad mmc ping tracert pathping nslookup ipconfig gpupdate hostname tzutil findstr find where arp
 nbtstat netstat quser query qwinsta systeminfo tasklist more sort timeout`)
 
+/**
+ * Read-only questions and housekeeping that administrators, agents and
+ * installers ask of a machine all day, with the shell around them removed.
+ * Questions about security products, credentials and domain objects are not here.
+ */
+export const EVERYDAY: readonly RegExp[] = [
+  /^cat\s+\/etc\/(?:os-release|hostname|issue)$/,
+  /^echo\s+%\w+%$/,
+  /^netsh\s+interface\s+(?:ip(?:v[46])?\s+)?show\b/,
+  /^net1?\s+config\s+(?:workstation|server)$/,
+  /^sc\s+start\s+lanman(?:server|workstation)$/,
+  /^sc\s+config\s+(?:dnscache|eventlog|lanmanserver|lanmanworkstation)\s+start=\s*auto$/,
+  /^schtasks\s+\/query\b/,
+  /^reg\s+query\s.*\\currentversion\\uninstall\b/,
+  /^(?:\S*\\)?appcmd\s+list\b/,
+  /^(?:chcp\s+\d+|@?pushd\s)/,
+  /^(?:get-wmiobject|gwmi)\s+(?:-class\s+)?win32_(?:bios|physicalmemory|processor|diskdrive|networkadapter|networkadapterconfiguration)\b/,
+  /^get-(?:service|computerinfo|netipconfiguration|nettcpconnection)(?:\s+-all)?(?:\s*\|\s*out-string)?$/,
+  /^(?:netstat|ipconfig)\b[^>]*$/,
+  /^mkdir\s/,
+  /^import-module\s+activedirectory(?:\s+-erroraction\s+\w+)?$/,
+  /^set-executionpolicy\s+remotesigned\s+-scope\s+currentuser$/,
+]
+
 /** Programs that do nothing useful with fewer arguments. Shorter text names an option, not a command. */
 export const MINIMUM_ARGUMENTS: Record<string, number> = {
   certutil: 2, bitsadmin: 2, powershell: 2, reg: 2, sc: 2, netsh: 3, xattr: 2, msiexec: 2, dscl: 3, icacls: 2, wmic: 2, mshta: 1,

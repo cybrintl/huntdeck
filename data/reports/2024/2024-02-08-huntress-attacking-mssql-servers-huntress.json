@@ -14,13 +14,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "cmd /c bcp \"select binaryTable from uGnzBdZbsi\" queryout",
-   "program": "cmd.exe",
-   "section": "Attacking MSSQL Servers"
-  },
-  {
    "kind": "script",
    "platform": "windows",
    "raw": "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",

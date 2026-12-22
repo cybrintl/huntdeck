@@ -259,13 +259,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\SysWOW64\\cmd.exe \"cmd\" /c \"C:\\example.exe --safeboot-instance --access-token REDACTED --prop-arg-safeboot-network \"",
-   "program": "cmd.exe",
-   "section": "Impact"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "C:\\Windows\\SysWOW64\\cmd.exe \"cmd\" /c \"C:\\Windows\\TEMP\\2-REDACTED-51.exe --safeboot-instance --access-token REDACTED --prop-arg-safeboot-network --prop-file \\\"C:\\example.exe\\\"\"",
    "program": "cmd.exe",
    "section": "Impact"

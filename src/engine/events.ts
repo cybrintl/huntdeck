@@ -1,4 +1,4 @@
-import { ROUTINE } from './programs.ts'
+import { barePlatform, EVERYDAY, ROUTINE } from './programs.ts'
 import type { Artifact, FieldValue, SyntheticEvent } from './types.ts'
 
 /** Typical expansions, so a rule on `\AppData\Roaming\` can see `%APPDATA%`. */
@@ -122,6 +122,41 @@ function decodeUtf16(base64: string): string | null {
   } catch { return null }
 }
 
+const ARGUMENT = String.raw`("[^"]*"|'[^']*'|[^\s;|)}]+)`
+const WRITES_VALUE = /\b(?:Set|New)-ItemProperty\b([^;|}]*)/gi
+
+/** Registry writes made by a script. Sigma often covers the write and not the cmdlet. */
+function registryWrites(script: string): SyntheticEvent[] {
+  return [...script.matchAll(WRITES_VALUE)].flatMap(([, rest = '']) => {
+    const named = (names: string) => new RegExp(`\\s-(?:${names})\\s+${ARGUMENT}`, 'i').exec(rest)?.[1]
+    // Without parameter names the order is path, name, value.
+    const [first, second, third] = [...rest.replace(new RegExp(`\\s-(?:Path|LiteralPath|Name|Value|PropertyType|Type|ErrorAction)\\s+${ARGUMENT}`, 'gi'), '')
+      .replace(/\s-\w+/g, '').matchAll(new RegExp(ARGUMENT, 'g'))].map(match => match[1])
+    const path = named('Path|LiteralPath') ?? first
+    const name = named('Name') ?? (named('Path|LiteralPath') ? first : second)
+    const value = named('Value') ?? (named('Path|LiteralPath') ? second : third)
+    if (!path || !name || !/^["']?(?:registry::|hk(?:lm|cu|cr|u)\b|hkey_)/i.test(path) || /\$/.test(path + name)) return []
+    const event = registryEvent(`${unquote(path).replace(/\\+$/, '')}\\${unquote(name)}`, false, value && !value.includes('$') ? unquote(value) : undefined)
+    event.fields.Image = [{ text: POWERSHELL }]
+    return [event]
+  })
+}
+
+const POWERSHELL = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'
+
+/** Everything a PowerShell command line leaves behind besides its own process. */
+function scriptEvents(script: string, command: string, depth: number): SyntheticEvent[] {
+  // `powershell reg add ...` starts reg.exe. Cmdlets and aliases start nothing.
+  const started = splitChain(script).filter(part => {
+    const name = /^["']?(?:[^\s"']*\\)?([\w-]+)(?:\.exe)?["']?(?=\s|$)/.exec(part)?.[1]?.toLowerCase()
+    return name && !SHELL_BUILTINS.has(name) && !ALIASES.has(name) && barePlatform(name, part) === 'windows'
+  })
+  return [scriptEvent(script), ...registryWrites(script), ...started.flatMap(part => commandEvents(part, 'windows', command, depth + 1))]
+}
+
+/** Names that PowerShell resolves to a cmdlet before it looks for a program. */
+const ALIASES = new Set(['curl', 'wget', 'sc', 'where', 'sort', 'ls', 'cat', 'ps', 'kill', 'sleep', 'tee', 'diff', 'compare', 'start'])
+
 function commandEvents(command: string, platform: Artifact['platform'], parent?: string, depth = 0): SyntheticEvent[] {
   const program = programOf(command).replace(/\.exe$/, '')
   if (depth > 3 || !program) return []
@@ -164,8 +199,8 @@ function commandEvents(command: string, platform: Artifact['platform'], parent?:
     // Without -Command or -File, whatever follows the switches is the script.
     const inline = /\s[-/]c[a-z]*\s+(.+)$/i.exec(command)?.[1] ??
       /^\S+(?:\s+-(?:v\w*|w\w*|ep|ex\w*)\s+\S+|\s+-(?!f|e)\w+)*\s+([^-\s].*)$/i.exec(command.replace(/^"[^"]*"/, 'powershell'))?.[1]
-    if (decoded) events.push(scriptEvent(decoded))
-    else if (inline) events.push(scriptEvent(inline.replace(/^["'](.*)["']$/, '$1')))
+    if (decoded) events.push(...scriptEvents(decoded, command, depth))
+    else if (inline) events.push(...scriptEvents(inline.replace(/^["'](.*)["']$/, '$1'), command, depth))
   }
   if (program === 'reg') {
     const match = /^\S+\s+add\s+("[^"]+"|\S+)(.*)$/i.exec(command)
@@ -198,9 +233,10 @@ function registryEvent(path: string, openEnd: boolean, details?: string): Synthe
     TargetObject: forms.flatMap(text => (openEnd ? [{ text }, { text: `${text}\\`, openEnd: true as const }] : [{ text }])),
   }
   if (details !== undefined) {
-    const dword = /^(?:0x)?([0-9a-f]{1,8})$/i.exec(details)?.[1]
+    // `reg add` and PowerShell read a number as decimal unless it starts with 0x.
+    const number = /^(?:0x[0-9a-f]{1,8}|\d{1,10})$/i.test(details) ? Number(details) : null
     fields.Details = [{ text: details }]
-    if (dword) fields.Details.push({ text: `DWORD (0x${dword.padStart(8, '0').toLowerCase()})` })
+    if (number !== null) fields.Details.push({ text: `DWORD (0x${number.toString(16).padStart(8, '0')})` })
   }
   return { category: 'registry', platform: 'windows', fields }
 }
@@ -213,7 +249,7 @@ export function eventsFor(artifact: Artifact): SyntheticEvent[] {
     case 'command':
       return commandEvents(raw, artifact.platform)
     case 'script':
-      return [scriptEvent(raw, artifact.truncated)]
+      return [scriptEvent(raw, artifact.truncated), ...(artifact.truncated ? [] : registryWrites(raw))]
     case 'registry':
       // A report rarely says whether the last element is a key or a value.
       return [registryEvent(artifact.raw.replace(/\\+$/, ''), true)]
@@ -240,6 +276,11 @@ export function eventsFor(artifact: Artifact): SyntheticEvent[] {
  * `echo`, or emptying a system folder, is a change and never counts.
  */
 export function isRoutine(artifact: Artifact): boolean {
+  if (artifact.kind !== 'command' && artifact.kind !== 'script') return false
+  const bare = artifact.raw.trim().toLowerCase()
+    .replace(/^"?(?:[^\s"]*\\)?(?:cmd|powershell|pwsh)(?:\.exe)?"?\s+(?:"?cmd(?:\.exe)?"?\s+)?(?:(?:\/[a-z]+|-c|-command)\s+)*"?/, '')
+    .replace(/^"?(?:[^\s"]*\\)?([\w-]+)\.exe"?(?=\s)/, '$1').replace(/^\((.*)\)$/, '$1').replace(/"$/, '')
+  if (EVERYDAY.some(pattern => pattern.test(bare)) && !/[^2]>\s*(?!\s*nul|&)/.test(bare)) return true
   if (artifact.kind !== 'command' || artifact.platform !== 'windows') return false
   if (/[^2]>\s*(?!\s*nul|&)|recycle|\brd\b|\brmdir\b/i.test(artifact.raw)) return false
   const programs = eventsFor(artifact).filter(event => event.category === 'process_creation')

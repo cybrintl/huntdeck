@@ -56,13 +56,6 @@
   {
    "kind": "command",
    "platform": "linux",
-   "raw": "sudo -S xattr -c",
-   "program": "sudo",
-   "section": "Beyond Windows: ClickFix targeting macOS users"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
    "raw": "chmod +x /tmp/update",
    "program": "chmod",
    "section": "Beyond Windows: ClickFix targeting macOS users"

@@ -21,15 +21,15 @@ HuntDeck answers that by evaluation. It rebuilds the event each reported command
 
 ## What it has found
 
-The first run, on December 22, 2026, read 341 reports by 12 publishers, going back to 2017. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
+The first run, on December 22, 2026, read 337 reports by 12 publishers, going back to 2017. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
 
 | | |
 | --- | --- |
-| Distinct behaviors extracted | 1,701 |
-| Trigger an alerting rule | 913 |
+| Distinct behaviors extracted | 1,671 |
+| Trigger an alerting rule | 919 |
 | Trigger only a hunting or low-level rule | 230 |
-| Trigger nothing | 343 |
-| Median wait for a rule, where it came after the report | 256 days, for 147 behaviors |
+| Trigger nothing | 273 |
+| Median wait for a rule, where it came after the report | 262 days, for 149 behaviors |
 
 The rest are everyday commands, depend on detail the report leaves out, or are cut short in the report. Rule dates come from the rules themselves.
 

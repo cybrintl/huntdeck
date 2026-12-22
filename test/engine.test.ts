@@ -131,6 +131,27 @@ test('everyday commands are routine, and changes made with everyday tools are no
   for (const raw of ['netsh wlan show profile', 'cmd.exe /C rd /s /q C:\\$Recycle.Bin', 'echo y|C:\\windows\\temp\\ekern.exe -ssh -R 1:2', 'cmd.exe /c C:\\Windows\\Temp\\1.bat']) assert.equal(outcome(raw), 'silent', raw)
 })
 
+test('questions asked all day are routine, whatever shell they come through', () => {
+  const outcome = (raw: string, platform: 'windows' | 'linux' = 'windows') => new Engine([]).judge({ kind: 'command', platform, raw, program: programOf(raw) }).outcome
+  for (const raw of ['schtasks /query /fo list /v', 'powershell "Get-WmiObject -Class Win32_BIOS | Format-list"', 'sc.exe config Dnscache start= auto', 'cmd.exe /c %windir%\\system32\\inetsrv\\appcmd.exe list sites']) assert.equal(outcome(raw), 'routine', raw)
+  assert.equal(outcome('cat /etc/os-release', 'linux'), 'routine')
+  for (const raw of ['sc config TermService start= auto', 'schtasks /run /tn x', 'powershell netstat -ano > C:\\t.ini', 'powershell get-mpcomputerstatus']) assert.equal(outcome(raw), 'silent', raw)
+})
+
+test('PowerShell registry writes and the programs it starts leave their own events', () => {
+  const events = (raw: string, kind: 'command' | 'script' = 'command') => eventsFor({ kind, platform: 'windows', raw, program: 'powershell.exe' })
+  const written = (raw: string, kind?: 'command' | 'script') => events(raw, kind).filter(event => event.category === 'registry')
+    .map(event => [event.fields.TargetObject![0]!.text, event.fields.Details?.at(-1)?.text])
+  const expected = [['HKLM\\SOFTWARE\\X Y\\Name', 'DWORD (0x0000000a)']]
+  assert.deepEqual(written('Set-ItemProperty -Path "HKLM:\\SOFTWARE\\X Y" -Name Name -Value 10 -Force', 'script'), expected)
+  assert.deepEqual(written("powershell.exe New-ItemProperty -Force 'HKLM:\\SOFTWARE\\X Y' Name 10"), expected)
+  assert.deepEqual(written('Set-ItemProperty -Path $key -Name Name -Value 1', 'script'), [])
+  assert.deepEqual(written('Set-ItemProperty -Path C:\\a.txt -Name IsReadOnly -Value 1', 'script'), [])
+  const child = events('powershell -c reg query HKLM\\SAM').filter(event => event.category === 'process_creation')
+  assert.deepEqual(child.map(event => event.fields.OriginalFileName![0]!.text), ['powershell.exe', 'reg.exe'])
+  assert.equal(events('powershell -c Get-Process').filter(event => event.category === 'process_creation').length, 1)
+})
+
 test('reads the script from a PowerShell command line with or without -Command', () => {
   const scripts = (raw: string) => eventsFor({ kind: 'command', platform: 'windows', raw, program: 'powershell.exe' })
     .flatMap(event => event.fields.ScriptBlockText?.map(value => value.text) ?? [])

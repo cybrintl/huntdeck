@@ -37,13 +37,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "powershell.exe windowstyle -hidden Command",
-   "program": "powershell.exe",
-   "section": "Registry Run Key"
-  },
-  {
    "kind": "registry",
    "platform": "windows",
    "raw": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server",

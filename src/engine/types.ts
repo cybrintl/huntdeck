@@ -117,6 +117,8 @@ export interface Expectation {
 export interface NearMiss extends RuleRef {
   /** Field tests that failed, with the literals the rule expected. */
   expected: Expectation[]
+  /** How much the rule and the event have in common. Comparable between behaviours. */
+  closeness: number
 }
 
 export interface Verdict {
