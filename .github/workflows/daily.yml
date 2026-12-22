@@ -68,10 +68,24 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While Pages is still set to publish from a branch, every push also starts
+      # GitHub's own build, which would replace the site with the README. Go last.
+      - name: Let a branch build finish first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 20
+          for _ in $(seq 1 30); do
+            open=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?event=dynamic&per_page=10" \
+              --jq '[.workflow_runs[] | select(.path | startswith("dynamic/pages")) | select(.status != "completed")] | length')
+            [ "$open" = 0 ] && break
+            sleep 8
+          done
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
   # Runs after the deploy, so the canonical link works when a copy goes out.
