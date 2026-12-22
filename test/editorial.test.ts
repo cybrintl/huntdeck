@@ -91,6 +91,10 @@ test('the ledger records a gap closing, and that leads the next edition', () => 
   const edition = chooseEdition({ today: '2026-03-02', reports, behaviours: after, transitions, past: [], rules: 1 })
   assert.equal(edition?.type, 'closure')
   assert.deepEqual(updateLedger(state, after, corpus, '2026-03-03'), [])
+  // Our own fixes to the evaluator are not Sigma closing a gap.
+  const [entry] = Object.values(state.entries)
+  assert.deepEqual(updateLedger(state, buildBehaviours(reports, new Engine([]), corpus), corpus, '2026-03-04', 'new engine'), [])
+  assert.deepEqual([entry!.outcome, entry!.history.length], ['silent', 1])
 })
 
 test('the editor prefers fresh reports, never repeats one, and can stay silent', () => {

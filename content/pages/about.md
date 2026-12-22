@@ -14,7 +14,7 @@ HuntDeck does that comparison in public, every day, for public rules. It takes t
 
 ## What it does not do
 
-It does not write detection rules or queries. Generated queries look right more often than they are right, and a wrong one costs an analyst a day. When a report ships queries, HuntDeck links to them at the source. The KQL it shows is a direct translation of a published Sigma rule.
+It does not write detection rules or queries. Generated queries look right more often than they are right, and a wrong one costs an analyst a day. When a report ships queries, HuntDeck links to them at the source. The KQL it shows is a published Sigma rule, translated by a converter and tested in a Kusto engine.
 
 It does not rank vendors. A silent verdict says that a public rule set has no rule for one piece of text.
 

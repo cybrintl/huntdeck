@@ -8002,31 +8002,31 @@
   },
   "command:taskkill -f -im msdtssrvr.exe": {
    "firstReported": "2024-08-12",
-   "outcome": "silent",
+   "outcome": "weak",
    "since": "2026-12-22",
    "history": []
   },
   "command:taskkill -f -im msmdsrv.exe": {
    "firstReported": "2024-08-12",
-   "outcome": "silent",
+   "outcome": "weak",
    "since": "2026-12-22",
    "history": []
   },
   "command:taskkill -f -im sqlbrowser.exe": {
    "firstReported": "2024-08-12",
-   "outcome": "silent",
+   "outcome": "weak",
    "since": "2026-12-22",
    "history": []
   },
   "command:taskkill -f -im sqlservr.exe": {
    "firstReported": "2024-08-12",
-   "outcome": "silent",
+   "outcome": "weak",
    "since": "2026-12-22",
    "history": []
   },
   "command:taskkill -f -im sqlwriter.exe": {
    "firstReported": "2024-08-12",
-   "outcome": "silent",
+   "outcome": "weak",
    "since": "2026-12-22",
    "history": []
   },
@@ -10214,5 +10214,6 @@
    "since": "2026-12-22",
    "history": []
   }
- }
+ },
+ "engine": "f162be644bfc"
 }

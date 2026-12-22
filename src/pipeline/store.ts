@@ -28,6 +28,8 @@ export interface LedgerEntry {
 export interface Ledger {
   updated: string
   commits: Record<string, string>
+  /** Fingerprint of the evaluator that produced the verdicts. */
+  engine?: string
   entries: Record<string, LedgerEntry>
 }
 

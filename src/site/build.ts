@@ -61,15 +61,19 @@ function ruleItem(rule: RuleRef, commit: string, extra = ''): string {
   return `<li>${link(ruleUrl(rule, commit), plainTypography(rule.title))}, ${rule.level}, created ${rule.date}, by ${escape(rule.author)}${extra}</li>`
 }
 
+const kqlTest = (id: string, { tested, proven }: Translations): string => (!tested ? '' : `<p class="meta">${proven.has(id)
+  ? 'Tested: it returned the attack event that SigmaHQ recorded for this rule.'
+  : 'Tested: it runs on the Defender table layout. SigmaHQ has no recorded event for this rule.'}</p>`)
+
 /** Translated rules, with a warning where the translation shares the gap. */
 function kqlSection({ verdict }: Behaviour, translations: Translations): string {
   const missed = !verdict.hits.length
-  const rules = (missed ? [...verdict.depends, ...verdict.near].slice(0, 1) : verdict.hits.slice(0, 3)).filter(rule => translations[rule.id])
+  const rules = (missed ? [...verdict.depends, ...verdict.near].slice(0, 1) : verdict.hits.slice(0, 3)).filter(rule => translations.kql[rule.id])
   if (!rules.length) return ''
   return `<h2>${missed ? 'The nearest rule in KQL' : 'The same rules in KQL'}</h2><p>For Microsoft Defender XDR, translated from Sigma by <a href="https://github.com/AttackIQ/pySigma-backend-kusto">pySigma</a>. ${missed
     ? `<strong>${verdict.depends.length ? 'Whether it matches is as undecided as the rule itself.' : 'It does not match the text above.'}</strong> A translation has the same gap as its rule, so treat it as a starting point.`
-    : 'Test it on your own data before turning it into an alert.'}</p>${rules.map(rule =>
-    `<details><summary>${escape(plainTypography(rule.title))}</summary><pre><code>${escape(translations[rule.id]!)}</code></pre></details>`).join('')}`
+    : 'Check how much it returns on your own data before turning it into an alert.'}</p>${rules.map(rule =>
+    `<details><summary>${escape(plainTypography(rule.title))}</summary><pre><code>${escape(translations.kql[rule.id]!)}</code></pre>${kqlTest(rule.id, translations)}</details>`).join('')}`
 }
 
 function behaviourPage(b: Behaviour, knowledge: Knowledge, commit: string, since: string | undefined, translations: Translations): Page {
@@ -207,7 +211,7 @@ vssadmin delete shadows /all /quiet</textarea></label>
     write('api/rules.json', JSON.stringify({ commit, programs: corpus.programs, rules: corpus.rules })),
     write('api/kql.json', JSON.stringify({
       commit, translatedBy: 'pySigma with the Kusto backend, Microsoft XDR pipeline',
-      rules: Object.fromEntries(corpus.rules.filter(rule => translations[rule.id]).map(rule => [rule.id, { title: rule.title, author: rule.author, path: rule.path, kql: translations[rule.id] }])),
+      rules: Object.fromEntries(corpus.rules.filter(rule => translations.kql[rule.id]).map(rule => [rule.id, { title: rule.title, author: rule.author, path: rule.path, kql: translations.kql[rule.id], ...(translations.tested && { returnedRecordedEvent: translations.proven.has(rule.id) }) }])),
     })),
     write('api/behaviors.json', JSON.stringify(tracked.map(b => ({
       id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, text: b.artifact.raw,

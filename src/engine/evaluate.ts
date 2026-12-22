@@ -148,8 +148,8 @@ export function testAtom(atom: Atom, event: SyntheticEvent): Tri {
   if (atom.op === 'unsupported') return null
   const candidates = atom.field === '*' ? Object.values(event.fields).flat() : event.fields[atom.field]
   if (!candidates?.length) return null
-  // A quoted field exists by definition, so a test for its absence fails.
-  if (atom.op === 'absent') return false
+  // A field with text in it exists, so a test for its absence fails.
+  if (atom.op === 'absent') return candidates.every(value => value.text === '' && !value.openStart && !value.openEnd)
   if (atom.op === 'sameas') {
     const other = event.fields[atom.values[0] ?? '']
     if (!other?.length) return null
