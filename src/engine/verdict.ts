@@ -53,7 +53,7 @@ const SHELL_CALL = /^\W*(?:bin\/)?(?:cmd|powershell|pwsh|sh|bash|zsh)(?:\.exe)?\
 const normalLiteral = (literal: string): string => literal.replace(/[\s*"]/g, '').toLowerCase()
 
 /** Every literal of a rule in one searchable string. */
-function literalText(node: Node): string {
+export function literalText(node: Node): string {
   if (node.k === 'atom') return node.op === 're' ? '' : `${node.values.map(normalLiteral).join('\n')}\n`
   return node.k === 'not' ? literalText(node.of) : node.of.map(literalText).join('')
 }

@@ -1,0 +1,36 @@
+# Guide
+
+HuntDeck answers one question: if an attacker ran this command on your network, would a public detection rule notice?
+
+## Three ideas to know first
+
+**Detection rules** are the alarms of a security team. A rule might say "alert me when someone deletes the Windows backups". Thousands of them are published for free in a format called Sigma, and many teams use them.
+
+**Threat reports** are write-ups of real break-ins. Security companies publish them, often with the exact commands the attacker typed.
+
+**Threat hunting** is looking for attackers that no alarm reported. It works best when you know what the alarms miss, and that is what HuntDeck shows.
+
+## What the results mean
+
+| Result | Meaning | What to do |
+|---|---|---|
+| Missed | No public rule matches. | Hunt for it. |
+| Maybe | A rule matches part of it. The rest depends on details the text does not show. | Hunt for it, or check the rule in your own system. |
+| Low signal | Only a hunting rule or a low-severity rule matches, so it would probably not raise an alert. | See whether anyone looks at those results. |
+| Caught | A rule meant for alerting matches. | Make sure you have that rule switched on. |
+| Everyday | No rule matches, and none should. Administrators run it all the time. | Nothing. |
+| Unclear | The report cut the text short. | Read the original report. |
+
+## Five things to try
+
+1. **Check a command.** Paste one on the [check page](https://cybrintl.github.io/huntdeck/check/). The text of a whole report works too. Nothing you paste leaves your browser.
+2. **Run a hunt.** Pick one of the [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/), follow the steps and search your logs for the commands on the page.
+3. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://cybrintl.github.io/huntdeck/list/) keeps notes and exports a plan you can put in a ticket.
+4. **Find a rule.** The [rule finder](https://cybrintl.github.io/huntdeck/rules/) searches every public rule and gives you the KQL for Microsoft Defender where a conversion exists.
+5. **Decode something odd.** The [toolbox](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
+
+Press Ctrl K, or Command K on a Mac, to search from any page.
+
+## Keep in mind
+
+"Missed" describes public rules only. A commercial product, or a rule your team wrote, may still catch it. "Caught" means that a rule exists. It helps only if you have it switched on and collect the right logs.

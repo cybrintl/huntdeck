@@ -137,7 +137,7 @@ function explain(b: Behaviour, context: Context, several = false): string[] {
     out.push('The report shortens this command, so a miss here proves nothing. Treat it as a lead and read the original.')
   } else {
     out.push(several ? 'No rule in the public set fires on any of these.' : pick(b.key, [
-      `Replayed against ${context.rules.toLocaleString('en-US')} rules, this triggers none of them.`,
+      `Tested against ${context.rules.toLocaleString('en-US')} rules, this triggers none of them.`,
       'No rule in the public set fires on this as reported.',
       'This passes through the public rule set without a match.',
     ]))
@@ -411,16 +411,16 @@ function reviewBrief(edition: Extract<Edition, { type: 'review' }>, context: Con
   const body = [
     `The ledger holds ${count(stats.behaviours)} distinct behaviors from ${count(stats.reports)} public reports by ${count(stats.sources)} ${plural(stats.sources, 'publisher')}. Public Sigma rules raise an alert on ${share} percent of them. This is the weekly count, with the longest-standing gaps listed below it.`,
     '', '## The count', '',
-    '| Verdict | Behaviors | Meaning |', '| --- | --- | --- |',
-    `| Fires | ${fires} | At least one rule of medium level or higher matches |`,
-    `| Weak | ${weak} | Only a hunting, low or informational rule matches |`,
-    `| Depends | ${depends} | A rule may match, subject to something the report leaves out |`,
-    `| Silent | ${silent} | Nothing matches |`,
-    `| Routine | ${routine} | Nothing matches, and an alert would be noise |`,
-    `| Inconclusive | ${inconclusive} | The report shortens the text too much to say |`, '',
+    '| Result | Behaviors | Meaning |', '| --- | --- | --- |',
+    `| Caught | ${fires} | At least one rule of medium level or higher matches |`,
+    `| Low signal | ${weak} | Only a hunting, low or informational rule matches |`,
+    `| Maybe | ${depends} | A rule may match, subject to something the report leaves out |`,
+    `| Missed | ${silent} | Nothing matches |`,
+    `| Everyday | ${routine} | Nothing matches, and an alert would be noise |`,
+    `| Unclear | ${inconclusive} | The report shortens the text too much to say |`, '',
     stats.coveredAfter > 0
       ? `For ${count(stats.coveredBefore)} of the covered behaviors the rule already existed when the report came out. For ${count(stats.coveredAfter)} it arrived later, by a median of ${count(stats.medianLagAfter!)} ${plural(stats.medianLagAfter!, 'day')}.`
-      : `In every covered case the rule already existed when the report came out. The covered group is old tradecraft that old rules still catch. The silent group is where a hunt has something to add.`,
+      : `In every covered case the rule already existed when the report came out. The covered group is old tradecraft that old rules still catch. The missed group is where a hunt has something to add.`,
     '',
     ...(busiest.length ? ['## Programs that keep coming back', '', `${list(busiest.slice(0, 5).map(([program, total]) => `${code(program.replace(/\.exe$/, ''))} (${total})`))} account for the most distinct entries.`, ''] : []),
     ...(open.length ? ['## Longest open', '', ...groupGaps(open).slice(0, 3).map(group => gapSection(group, context, { source: true, seen }))] : []),

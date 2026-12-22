@@ -1,8 +1,6 @@
 import { Marked } from 'marked'
 import type { Site } from '../pipeline/publish.ts'
-
-export const escape = (value: string): string => value
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+import { escape, icon, type Icon } from './text.ts'
 
 const safeUrl = (href: string): string | null => (/^(?:https?:\/\/|\/|#)/i.test(href) ? href : null)
 
@@ -40,9 +38,17 @@ export interface Page {
   script?: string
   article?: { published: string }
   bodyAttributes?: string
+  /** Uses the full width, for tables and the map. */
+  wide?: boolean
+  /** Address below the site root that replaced this page. */
+  redirect?: string
 }
 
-const NAV: [string, string][] = [['briefs/', 'Briefs'], ['behaviors/', 'Behaviors'], ['replay/', 'Replay'], ['method/', 'Method'], ['about/', 'About']]
+export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
+  ['Investigate', [['check/', 'Check a command', 'check'], ['behaviors/', 'Attack library', 'library'], ['programs/', 'Attacker tools', 'tools'], ['rules/', 'Rule finder', 'rules']]],
+  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Toolbox', 'toolbox']]],
+  ['Read', [['briefs/', 'Daily briefs', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
+]
 
 export function layout(page: Page, site: Site, assets: string): string {
   const depth = page.path === '404.html' ? null : page.path.split('/').length - 1
@@ -55,6 +61,9 @@ export function layout(page: Page, site: Site, assets: string): string {
     datePublished: page.article.published, url, publisher: { '@type': 'Organization', name: site.name, url: site.url },
     editor: { '@type': 'Person', ...site.author },
   }).replace(/</g, '\\u003c')
+  const current = (href: string): string => (page.path.startsWith(href) && (href || !page.path) ? ' aria-current="page"' : '')
+  const item = (href: string, text: string, name: Icon): string =>
+    `<a href="${root}${href}"${current(href)}>${icon(name)}<span>${escape(text)}</span>${href === 'list/' ? '<b class="count" data-count hidden></b>' : ''}</a>`
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -64,28 +73,42 @@ export function layout(page: Page, site: Site, assets: string): string {
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${escape(url)}">
-<meta property="og:title" content="${escape(page.title)}">
+<meta property="og:title" content="${escape(page.path ? page.title : title)}">
 <meta property="og:description" content="${escape(page.description)}">
 <meta property="og:type" content="${page.article ? 'article' : 'website'}">
 <meta property="og:url" content="${escape(url)}">
+<meta property="og:image" content="${escape(site.url)}/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<script src="${root}theme.js?${assets}"></script>
 <link rel="stylesheet" href="${root}style.css?${assets}">
 <link rel="alternate" type="application/rss+xml" title="${escape(site.name)} briefs" href="${root}feed.xml">
+${page.redirect ? `<meta http-equiv="refresh" content="0; url=${root}${page.redirect}"><meta name="robots" content="noindex">` : ''}
 ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 </head>
-<body${page.bodyAttributes ? ` ${page.bodyAttributes}` : ''}>
+<body data-root="${root}"${page.bodyAttributes ? ` ${page.bodyAttributes}` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap">
-<a class="brand" href="${root}">${escape(site.name)}</a>
-<nav aria-label="Main">${NAV.map(([href, text]) => `<a href="${root}${href}"${page.path.startsWith(href) ? ' aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
-</div></header>
-<main id="main"><div class="wrap">
+<header class="bar">
+<button type="button" class="icon-button menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Menu">${icon('menu')}</button>
+<a class="brand" href="${root}"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 24v-5h3v5zM14.5 24v-8h3v8z"/><path class="miss" d="M21 24V8h3v16z"/></svg>${escape(site.name)}</a>
+<button type="button" class="find" id="find" hidden>${icon('search')}<span>Search commands, tools, rules</span><kbd>Ctrl K</kbd></button>
+<button type="button" class="icon-button" id="theme" aria-label="Switch between light and dark" hidden>${icon('theme')}</button>
+<a class="source-link" href="${escape(site.repository)}">GitHub</a>
+</header>
+<nav class="side" id="side" aria-label="Main">
+${item('', 'Home', 'home')}
+${NAV.map(([group, items]) => `<h2>${group}</h2>${items.map(entry => item(...entry)).join('')}`).join('')}
+</nav>
+<main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
-</div></main>
-<footer class="site"><div class="wrap">
-<p>Maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Compiled by an <a href="${escape(site.repository)}">open-source pipeline</a>. Verdicts describe public rule logic against reported text and nothing else.</p>
-<p>Sigma rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
-</div></footer>
+<footer class="site">
+<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
+<p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
+</footer>
+</main>
+<dialog class="palette" id="palette" aria-label="Search"><label class="visually-hidden" for="palette-input">Search</label><input id="palette-input" type="search" placeholder="Try certutil, ransomware or T1003" autocomplete="off" spellcheck="false"><div id="palette-results"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="${root}app.js?${assets}"></script>
 ${page.script ? `<script type="module" src="${root}${page.script}?${assets}"></script>` : ''}
 </body>
 </html>
