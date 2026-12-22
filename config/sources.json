@@ -8,10 +8,8 @@
   { "id": "huntress", "name": "Huntress", "feed": "https://www.huntress.com/blog/rss.xml" },
   { "id": "red-canary", "name": "Red Canary", "feed": "https://redcanary.com/feed/", "paged": true },
   { "id": "sans-isc", "name": "SANS Internet Storm Center", "feed": "https://isc.sans.edu/rssfeed_full.xml" },
-  { "id": "sekoia", "name": "Sekoia", "feed": "https://blog.sekoia.io/feed/", "paged": true },
   { "id": "welivesecurity", "name": "ESET WeLiveSecurity", "feed": "https://www.welivesecurity.com/en/rss/feed/" },
   { "id": "sentinellabs", "name": "SentinelLABS", "feed": "https://www.sentinelone.com/labs/feed/", "paged": true },
   { "id": "checkpoint", "name": "Check Point Research", "feed": "https://research.checkpoint.com/feed/", "paged": true },
-  { "id": "volexity", "name": "Volexity", "feed": "https://www.volexity.com/blog/feed/" },
   { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" }
 ]

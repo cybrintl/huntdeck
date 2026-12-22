@@ -35,7 +35,7 @@ The rest are everyday commands, depend on detail the report leaves out, or are c
 
 ## What it does each day
 
-1. Reads 15 vendor and research feeds.
+1. Reads 13 vendor and research feeds.
 2. Extracts commands, PowerShell, registry paths and named pipes. Sections with defender advice are skipped.
 3. Evaluates each one against the current SigmaHQ rules and gives a verdict: fires, weak, depends, silent, routine or inconclusive.
 4. Looks up Elastic, Splunk and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
