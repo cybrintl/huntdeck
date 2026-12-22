@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Artifact, Outcome } from '../engine/types.ts'
 import type { PublishedQuery } from './report.ts'
@@ -53,8 +53,10 @@ export async function loadReports(): Promise<ReportRecord[]> {
     .sort((a, b) => b.published.localeCompare(a.published) || a.id.localeCompare(b.id))
 }
 
-export const saveReport = (report: ReportRecord): Promise<void> =>
-  write(path.join(DATA, 'reports', report.published.slice(0, 4), `${report.id}.json`), report)
+const reportFile = ({ published, id }: ReportRecord): string => path.join(DATA, 'reports', published.slice(0, 4), `${id}.json`)
+
+export const saveReport = (report: ReportRecord): Promise<void> => write(reportFile(report), report)
+export const deleteReport = (report: ReportRecord): Promise<void> => unlink(reportFile(report))
 
 export const loadSeen = (): Promise<Record<string, string>> => read(path.join(DATA, 'seen.json'), {})
 export const saveSeen = (seen: Record<string, string>): Promise<void> => write(

@@ -2,7 +2,7 @@
  "id": "2024-07-17-huntress-fake-browser-updates-lead-to-boinc-volunteer-computing-software",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Fake Browser Updates Lead to BOINC Volunteer Computing Software | Huntress",
+ "title": "Fake Browser Updates Lead to BOINC Volunteer Computing Software",
  "url": "https://www.huntress.com/blog/fake-browser-updates-lead-to-boinc-volunteer-computing-software",
  "published": "2024-07-17",
  "summary": "Huntress has observed new behaviors in conjunction with the malware SocGholish. Read on to understand the implications of this threat and how you can better protect yourself.",
@@ -68,7 +68,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "\"C:\\\\Windows\\\\system32\\\\conhost.EXE\" --headless powershell .(-join (0..16| ForEach-Object {[char]([int]('0781151231161121060501061' + '25117119106120120110116115').Substring($($_ * 3), 3) - 5)}))(get-content 'C:\\\\Users\\\\<redacted>AppData\\\\Local\\\\Microsoft\\\\EDP\\\\Disable-NetAdapterPacketDirect.log' -raw)",
+   "raw": "\"C:\\Windows\\system32\\conhost.EXE\" --headless powershell .(-join (0..16| ForEach-Object {[char]([int]('0781151231161121060501061' + '25117119106120120110116115').Substring($($_ * 3), 3) - 5)}))(get-content 'C:\\Users\\\\<redacted>AppData\\Local\\Microsoft\\EDP\\Disable-NetAdapterPacketDirect.log' -raw)",
    "program": "conhost.exe",
    "truncated": true,
    "section": "Command and Control:"

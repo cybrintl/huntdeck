@@ -33,13 +33,6 @@
    "platform": "windows",
    "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
    "section": "Installation and persistence"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "powershell.exe -NoProfile -ExecutionPolicy",
-   "program": "powershell.exe",
-   "section": "Additional payload delivery"
   }
  ]
 }

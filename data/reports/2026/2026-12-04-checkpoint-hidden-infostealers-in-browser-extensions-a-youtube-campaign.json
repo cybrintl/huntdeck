@@ -23,24 +23,6 @@
    "section": "Beyond the Browser: A Launcher with a Hidden Payload"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Remove-Item $dst -Recurse -Force -ErrorAction SilentlyContinue",
-   "section": "Beyond the Browser: A Launcher with a Hidden Payload"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "New-Item -ItemType Directory -Path $dst -Force | Out-Null",
-   "section": "Beyond the Browser: A Launcher with a Hidden Payload"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Expand-Archive $zip -DestinationPath $dst -Force",
-   "section": "Beyond the Browser: A Launcher with a Hidden Payload"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "%LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe",

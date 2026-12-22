@@ -31,13 +31,6 @@
   },
   {
    "kind": "command",
-   "platform": "linux",
-   "raw": "echo \"sxF\"",
-   "program": "echo",
-   "section": "Initial Execution"
-  },
-  {
-   "kind": "command",
    "platform": "windows",
    "raw": "regsvr32 \"\\vyr\\v4QpQt.Nqv.e8xO\"",
    "program": "regsvr32.exe",
@@ -82,13 +75,6 @@
    "program": "regsvr32.exe",
    "truncated": true,
    "section": "Privilege Escalation"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "cat qbot.json | jq -c '.[]' > qbot.ndjson",
-   "program": "cat",
-   "section": "Analyzing Network Events"
   },
   {
    "kind": "command",

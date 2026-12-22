@@ -43,24 +43,6 @@
    "platform": "windows",
    "raw": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
    "section": "Why the proxy kept getting cleared"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Set-ItemProperty -path $hapiuysw ProxyEnable -value 0 -ErrorAction Stop",
-   "section": "Why the proxy kept getting cleared"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Set-ItemProperty -path $hapiuysw ProxyServer -value \"\" -ErrorAction Stop",
-   "section": "Why the proxy kept getting cleared"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Set-ItemProperty -path $hapiuysw AutoConfigURL -Value \"\" -ErrorAction Stop",
-   "section": "Why the proxy kept getting cleared"
   }
  ]
 }

@@ -2,7 +2,7 @@
  "id": "2021-06-30-huntress-critical-vuln-printnightmare-exposes-windows-servers-to-rce",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Critical Vuln.: PrintNightmare Exposes Windows Servers to RCE | Huntress",
+ "title": "Critical Vuln.: PrintNightmare Exposes Windows Servers to RCE",
  "url": "https://www.huntress.com/blog/critical-vulnerability-printnightmare-exposes-windows-servers-to-remote-code-execution",
  "published": "2021-06-30",
  "summary": "Huntress is aware of PrintNightmare, a critical RCE and local privilege escalation vulnerability. This serious security flaw affects many Windows servers.",

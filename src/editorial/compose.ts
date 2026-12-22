@@ -54,7 +54,9 @@ export function salience(b: Behaviour): number {
   const base: Record<Outcome, number> = { silent: 6, depends: 4, weak: 2, inconclusive: 0, routine: 0, fires: 0 }
   const rulesElsewhere = b.related.some(item => item.type === 'rule')
   return base[b.verdict.outcome] + Math.min(b.reports.length - 1, 2) + (b.verdict.near.length ? 1 : 0) +
-    (rulesElsewhere ? 1 : 0) + (b.related.length ? 1 : 0) - (SHELLS.test(b.artifact.program ?? '') ? 4 : 0)
+    (rulesElsewhere ? 1 : 0) + (b.related.length ? 1 : 0) - (SHELLS.test(b.artifact.program ?? '') ? 4 : 0) -
+    // A key without the value written to it is thin evidence.
+    (b.artifact.kind === 'registry' ? 3 : 0)
 }
 
 export const byInterest = (a: Behaviour, b: Behaviour): number =>
@@ -88,6 +90,8 @@ export function label(behaviour: Behaviour): string {
 
 /** Program plus the two most telling arguments, quoted the way a log would show them. */
 function searchTerms(b: Behaviour): string[] {
+  // A registry path is one string, spaces included.
+  if (b.artifact.kind === 'registry' || b.artifact.kind === 'pipe') return []
   const [first = '', ...rest] = tokenize(b.artifact.raw)
   const clean = (token: string): string => token.replace(/^["'({]+|["'),;}]+$/g, '')
   const tail = (token: string): string => (token.split('\\').length > 3 ? token.split('\\').slice(-2).join('\\') : token)
@@ -271,7 +275,7 @@ function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, contex
 
   const missed = lead?.verdict.outcome === 'depends' ? 'only partly covered by' : 'missed by'
   const heading = !gaps.length ? `Public Sigma rules already cover this ${report.sourceName} report`
-    : lead ? pick(`${context.date}t`, [
+    : lead?.artifact.program || lead?.artifact.kind === 'script' ? pick(`${context.date}t`, [
       `${label(lead)}: reported by ${report.sourceName}, ${missed} public Sigma rules`,
       `Hunting for ${label(lead)}, a behavior ${missed} public Sigma rules`,
       `Rule check: ${title}`,
@@ -424,7 +428,7 @@ function reviewBrief(edition: Extract<Edition, { type: 'review' }>, context: Con
   ]
   return {
     title: `Public rule coverage, week ending ${longDate(context.date)}: ${silent} reported behaviors still trigger nothing`,
-    description: `${share} percent of ${stats.behaviours} reported behaviors trigger a public Sigma rule. ${silent} trigger nothing.`,
+    description: `${share} percent of ${stats.behaviours.toLocaleString('en-US')} reported behaviors trigger a public Sigma rule. ${silent} trigger nothing.`,
     tags: ['cybersecurity', 'threathunting', 'detection', 'sigma'], reports: [], programs: [], body: body.join('\n'),
   }
 }

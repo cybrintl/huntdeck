@@ -30,13 +30,6 @@
    "section": "The macOS compromise path"
   },
   {
-   "kind": "command",
-   "platform": "macos",
-   "raw": "launchctl bootstrap",
-   "program": "launchctl",
-   "section": "The macOS compromise path"
-  },
-  {
    "kind": "script",
    "platform": "windows",
    "raw": "Start-Process -Verb RunAs",

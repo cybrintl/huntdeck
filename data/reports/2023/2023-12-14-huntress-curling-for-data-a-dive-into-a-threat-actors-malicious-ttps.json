@@ -2,7 +2,7 @@
  "id": "2023-12-14-huntress-curling-for-data-a-dive-into-a-threat-actors-malicious-ttps",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Curling for Data: A Dive into a Threat Actor's Malicious TTPs | Huntress",
+ "title": "Curling for Data: A Dive into a Threat Actor's Malicious TTPs",
  "url": "https://www.huntress.com/blog/curling-for-data-a-dive-into-a-threat-actors-malicious-ttps",
  "published": "2023-12-14",
  "summary": "Huntress analysts recently observed a novel set of tactics, techniques, and procedures used by a threat actor for data collection and exfiltration.",

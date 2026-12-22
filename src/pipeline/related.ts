@@ -44,19 +44,19 @@ const COMMON = /^(?:hk\w+|hkey_\w+|system|services|currentcontrolset|controlset0
  * the result is a pointer for the reader and never changes a verdict.
  */
 export function related(artifact: Artifact, references: readonly Reference[]): Related[] {
+  if (artifact.kind === 'registry') return samePath(artifact.raw, references)
   const program = artifact.program?.replace(/\.exe$/, '')
   const parts = anchors(artifact.raw)
-    .flatMap(anchor => (artifact.kind === 'registry' ? anchor.split('\\') : [anchor]))
     .map(anchor => anchor.replace(/^[-/]+/, ''))
     .filter(anchor => anchor.length >= 4 && !COMMON.test(anchor) && !/^c:\\(?:programdata|users)$|^\.\w{2,4}$/.test(anchor) && !(program && anchor.replace(/\.exe$/, '').endsWith(program)))
-  const wanted = artifact.kind === 'registry' ? parts.slice(-2) : [...new Set(parts)]
+  const wanted = [...new Set(parts)]
   if (!wanted.length) return []
 
   const named = program ? matching(references, `program:${program}`, terms =>
     terms.includes(program) && new RegExp(`(?:^|[^\\w-])${program.replace(/[.+]/g, '\\$&')}(?:\\.exe)?(?:[^\\w-]|$)`).test(terms)) : null
   const scored = [...(named ?? references)].flatMap(reference => {
     const shared = wanted.filter(anchor => reference.terms.includes(anchor))
-    if (artifact.kind === 'registry' ? shared.length < wanted.length : !shared.length) return []
+    if (!shared.length) return []
     // In a script the shared string has to be a cmdlet, not one of its parameters.
     if (artifact.kind === 'script' && !shared.some(anchor => /^[a-z]+-[a-z]{3,}/.test(anchor))) return []
     // Shells run everything, so one shared word under a shell is coincidence.
@@ -65,9 +65,23 @@ export function related(artifact: Artifact, references: readonly Reference[]): R
     return score < MIN_INFORMATION ? [] : [{ reference, shared, score }]
   }).sort((a, b) => b.score - a.score || a.reference.title.length - b.reference.title.length)
 
+  return perSource(scored)
+}
+
+function perSource(scored: { reference: Reference; shared: string[] }[]): Related[] {
   const taken: Record<string, number> = {}
   return scored.filter(({ reference }) => (taken[reference.source] = (taken[reference.source] ?? 0) + 1) <= PER_SOURCE)
     .map(({ reference, shared }) => ({
       source: reference.source, type: reference.type, title: reference.title, url: reference.url, shared,
     }))
+}
+
+/** The last two keys have to appear together. Their words alone are too ordinary. */
+function samePath(raw: string, references: readonly Reference[]): Related[] {
+  const tail = raw.toLowerCase().split('\\').filter(Boolean).slice(-2)
+  if (tail.length < 2 || tail.some(key => key.length < 3 || /[*<>[\]]/.test(key)) || /^(?:windows|group|software|microsoft)$/.test(tail[1]!)) return []
+  const pattern = new RegExp(tail.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\\\/]+'))
+  const shared = tail.join('\\')
+  const found = [...matching(references, `path:${shared}`, terms => pattern.test(terms))]
+  return perSource(found.sort((a, b) => a.title.length - b.title.length).map(reference => ({ reference, shared: [shared] })))
 }

@@ -153,13 +153,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /c \"C:\\\\Users\\\\info\\\\start.bat\"",
-   "program": "cmd.exe",
-   "section": "Discovery"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "powershell.exe -executionpolicy remotesigned -File .\\Get-DataInfo.ps1 method",
    "program": "powershell.exe",
    "section": "Discovery"

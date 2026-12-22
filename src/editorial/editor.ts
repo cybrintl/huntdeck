@@ -41,14 +41,16 @@ export function chooseEdition(input: {
     }
   }
 
+  // One command and no technique or CVE is usually advice, not an intrusion.
   const used = new Set(past.flatMap(brief => brief.reports))
   const scored = reports.filter(report => !used.has(report.id)).map(report => {
     const own = all.filter(b => b.reports.includes(report))
     const gaps = own.filter(b => b.verdict.outcome === 'silent' || b.verdict.outcome === 'depends').length
     // A second report of the same behaviour is weaker news than the first.
     const fresh = own.filter(b => b.reports[0] === report).length
-    return { report, own, gaps, score: Math.max(0, ...own.map(salience)) * 2 + gaps * 2 + Math.min(own.length, 6) + fresh * 0.1 }
-  }).filter(({ own, gaps }) => gaps >= 1 || own.length >= 3)
+    const evidence = own.length >= 3 || report.techniques.length > 0 || report.cves.length > 0
+    return { report, own, gaps, evidence, score: Math.max(0, ...own.map(salience)) * 2 + gaps * 2 + Math.min(own.length, 6) + fresh * 0.1 }
+  }).filter(({ own, gaps, evidence }) => evidence && (gaps >= 1 || own.length >= 3))
 
   const recent = scored.filter(({ report }) => daysBetween(report.published, today) <= FRESH_DAYS)
     .sort((a, b) => b.score - a.score || b.report.published.localeCompare(a.report.published))[0]

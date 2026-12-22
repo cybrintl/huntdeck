@@ -56,13 +56,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /c \"%temp%\\magnu.w.bat\"",
-   "program": "cmd.exe",
-   "section": "Execution"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "cmd.exe /c ren \"%temp%\\magni.waut.a\" \"magni.w\"",
    "program": "cmd.exe",
    "section": "Execution"

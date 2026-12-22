@@ -128,7 +128,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "wbadmin.exe start backup -backuptarget:\\\\127.0.0.1\\C$\\ProgramData\\ -include:C:\\windows\\NTDS\\ntds.dit,C:\\windows\\system32\\config\\SYSTEM,C:\\windows\\system32\\config\\SECURITY -quiet",
+   "raw": "wbadmin.exe start backup -backuptarget:\\127.0.0.1\\C$\\ProgramData\\ -include:C:\\windows\\NTDS\\ntds.dit,C:\\windows\\system32\\config\\SYSTEM,C:\\windows\\system32\\config\\SECURITY -quiet",
    "program": "wbadmin.exe",
    "section": "Credential Access"
   },

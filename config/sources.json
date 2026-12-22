@@ -13,6 +13,5 @@
   { "id": "sentinellabs", "name": "SentinelLABS", "feed": "https://www.sentinelone.com/labs/feed/", "paged": true },
   { "id": "checkpoint", "name": "Check Point Research", "feed": "https://research.checkpoint.com/feed/", "paged": true },
   { "id": "volexity", "name": "Volexity", "feed": "https://www.volexity.com/blog/feed/" },
-  { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" },
-  { "id": "proofpoint", "name": "Proofpoint", "feed": "https://www.proofpoint.com/us/rss.xml" }
+  { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" }
 ]

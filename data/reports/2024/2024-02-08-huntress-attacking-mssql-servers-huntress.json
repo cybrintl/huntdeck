@@ -2,7 +2,7 @@
  "id": "2024-02-08-huntress-attacking-mssql-servers-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Attacking MSSQL Servers | Huntress",
+ "title": "Attacking MSSQL Servers",
  "url": "https://www.huntress.com/blog/attacking-mssql-servers",
  "published": "2024-02-08",
  "summary": "In addition to social engineering attacks, threat actors target organizations' attack surface, looking for exposed services and applications to gain access into an infrastructure. Microsoft SQL database servers have long been a target for attackers.",

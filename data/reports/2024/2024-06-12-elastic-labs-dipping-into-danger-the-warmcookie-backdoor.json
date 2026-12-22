@@ -23,12 +23,6 @@
    "section": "REF6127 campaign overview"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "',Start'; rundll32.exe $p; Start-Sleep -Seconds 10} -Argument 0 | wait-job | Receive-Job",
-   "section": "REF6127 campaign overview"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\ProgramData\\RtlUpd\\RtlUpd.dll",
