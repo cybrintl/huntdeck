@@ -1,0 +1,28 @@
+{
+ "id": "2025-07-24-red-canary-intelligence-insights-july-2025",
+ "source": "red-canary",
+ "sourceName": "Red Canary",
+ "title": "Intelligence Insights: July 2025",
+ "url": "https://redcanary.com/blog/threat-intelligence/intelligence-insights-july-2025/",
+ "published": "2025-07-24",
+ "summary": "CleanUpLoader compromises, Poseidon Stealer debuts, and LummaC2 lives again in this month’s edition of Intelligence Insights",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\System32\\rundll32.exe",
+   "section": "CleanUpLoader makes a mess with malvertising"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks.exe /Create /SC MINUTE /MO 3 /TN 'Security Updater' /TR 'C:\\windows\\System32\\rundll32.exe C:\\users[redacted]\\AppData\\Roaming\\HQXYOCnhJRyac\\twain_96.dll DllRegisterServer\"",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "CleanUpLoader makes a mess with malvertising"
+  }
+ ]
+}

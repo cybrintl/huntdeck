@@ -1,0 +1,48 @@
+{
+ "id": "2025-07-29-elastic-labs-maas-appeal-an-infostealer-rises-from-the-ashes",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "MaaS Appeal: An Infostealer Rises From The Ashes",
+ "url": "https://www.elastic.co/security-labs/threat-command/maas-appeal-an-infostealer-rises-from-the-ashes",
+ "published": "2025-07-29",
+ "summary": "NOVABLIGHT is a NodeJS infostealer developed and sold as a MaaS offering; it is used primarily to steal credentials and compromise cryptowallets.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reagentc /disable",
+   "program": "reagentc.exe",
+   "section": "Defeat system recovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "vssadmin delete shadows /all",
+   "program": "vssadmin.exe",
+   "section": "Defeat system recovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "icacls \"${filePath}\" /deny ${currentUser}:(DE,DC)",
+   "program": "icacls.exe",
+   "section": "Blocking file deletion"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Format-List",
+   "section": "System enumeration"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh wlan show profile *wifi_ssid* key=clear",
+   "program": "netsh.exe",
+   "section": "System enumeration"
+  }
+ ]
+}

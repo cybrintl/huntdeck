@@ -1,0 +1,67 @@
+{
+ "id": "2026-04-01-elastic-labs-elastic-releases-detections-for-the-axios-supply-chain",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Elastic releases detections for the Axios supply chain compromise",
+ "url": "https://www.elastic.co/security-labs/blog/axios-supply-chain-compromise-detections",
+ "published": "2026-04-01",
+ "summary": "Hunting and detection rules for the Elastic-discovered Axios supply chain compromise.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/ld.py",
+   "section": "Linux"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "\"bash\" or \"dash\" or \"sh\" or \"tcsh\" or \"csh\" or \"zsh\" or \"ksh\" or",
+   "program": "bash",
+   "section": "Linux"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sh -c \"... && nohup python3 /tmp/ld.py ... &\"",
+   "program": "sh",
+   "truncated": true,
+   "section": "Linux"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\wt.exe",
+   "section": "Windows"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\system.bat",
+   "section": "Windows"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "(Invoke-WebRequest -UseBasicParsing -Uri '' -Method POST -Body 'packages.npm.org/product1').Content",
+   "section": "Windows"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "ps -eo user,pid,command",
+   "program": "ps",
+   "section": "macOS"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "codesign --force --deep --sign - \"/private/tmp/.*\"",
+   "program": "codesign",
+   "section": "macOS"
+  }
+ ]
+}

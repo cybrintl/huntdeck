@@ -1,0 +1,27 @@
+{
+ "id": "2026-03-31-huntress-supply-chain-compromise-of-axios-npm-package",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Supply Chain Compromise of axios npm Package",
+ "url": "https://www.huntress.com/blog/supply-chain-compromise-axios-npm-package",
+ "published": "2026-03-31",
+ "summary": "An NPM supply chain attack struck the ubiquitous open-source axios library and Huntress has observed over a hundred affected devices.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MicrosoftUpdate",
+   "section": "Stage 2: PowerShell RAT"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PowerShell execution in three modes: inline command, base64-encoded (for scripts <10KB), or temp file (for scripts ≥10KB — written to %TEMP%\\<GUID>.ps1, executed, then deleted)",
+   "program": "powershell.exe",
+   "section": "Stage 2: PowerShell RAT"
+  }
+ ]
+}

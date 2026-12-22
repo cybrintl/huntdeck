@@ -1,0 +1,46 @@
+{
+ "id": "2026-07-23-elastic-labs-wp2shell-hits-wordpress-detecting-pre-auth-rce-from-plugin-drop",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "wp2shell hits WordPress: detecting pre-auth RCE from plugin drop to command execution",
+ "url": "https://www.elastic.co/security-labs/blog/wp2shell-wordpress-rce-detection-elastic-defend",
+ "published": "2026-07-23",
+ "summary": "We ran the wp2shell WordPress RCE chain end-to-end with Elastic Defend. Detection rule walkthrough, IOCs, and hunt guidance.",
+ "techniques": [
+  "T1190",
+  "T1505.003",
+  "T1059"
+ ],
+ "cves": [
+  "CVE-2026-63030",
+  "CVE-2026-60137"
+ ],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "PHP File Creation in WordPress Plugin Directory",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "Payload Execution by Web Server",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sh -c -- id; whoami; hostname",
+   "program": "sh",
+   "section": "What commands does the wp2shell PoC run after exploitation?"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sh -c -- d=$(pwd); case \"$d\" in */wp-content/plugins/*) cd / && rm -rf \"$d\";; esac",
+   "program": "sh",
+   "section": "What commands does the wp2shell PoC run after exploitation?"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "2026-09-17-huntress-ready-settra-go-new-settra-ransomware-variant-deploys-meshagent",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Ready, Settra, Go: New Settra Ransomware Variant Deploys MeshAgent RMM",
+ "url": "https://www.huntress.com/blog/new-settra-ransomware-variant",
+ "published": "2026-09-17",
+ "summary": "Huntress has recently seen two incidents involving Settra, a ransomware variant that was first publicly reported in June 2026.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reagentc /disable",
+   "program": "reagentc.exe",
+   "section": "The July Incident"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "ipconfig /flushdns",
+   "program": "ipconfig.exe",
+   "section": "The July Incident"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c cipher /w:D:\\ >nul 2>&1",
+   "program": "cmd.exe",
+   "section": "The July Incident"
+  }
+ ]
+}

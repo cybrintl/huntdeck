@@ -1,0 +1,66 @@
+{
+ "id": "2026-09-01-huntress-the-crypto-wallet-that-never-opened-tampered-exodus-installer",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "The Crypto Wallet That Never Opened: Tampered Exodus Installer Hides a Modular RAT",
+ "url": "https://www.huntress.com/blog/exodus-crypto-wallet-installer-rat",
+ "published": "2026-09-01",
+ "summary": "Exodus crypto wallet analysis by Huntress uncovered tampered installers hiding a modular RAT focused on stealing credentials, not coins.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "conhost.exe --headless powershell -e",
+   "program": "conhost.exe",
+   "section": "Background"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec /i \"%TEMP%\\jn0101.msi\" /quiet /norestart",
+   "program": "msiexec.exe",
+   "section": "How the unopenable crypto wallet arrived"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec /i \"%TEMP%\\jg0384.msi\" /quiet /norestart",
+   "program": "msiexec.exe",
+   "section": "How the unopenable crypto wallet arrived"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c chcp 65001 >nul 2>&1 & systeminfo",
+   "program": "cmd.exe",
+   "section": "Six modules and an Azure dead drop"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+   "section": "Why the proxy kept getting cleared"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-ItemProperty -path $hapiuysw ProxyEnable -value 0 -ErrorAction Stop",
+   "section": "Why the proxy kept getting cleared"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-ItemProperty -path $hapiuysw ProxyServer -value \"\" -ErrorAction Stop",
+   "section": "Why the proxy kept getting cleared"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-ItemProperty -path $hapiuysw AutoConfigURL -Value \"\" -ErrorAction Stop",
+   "section": "Why the proxy kept getting cleared"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "2024-05-22-elastic-labs-invisible-miners-unveiling-ghostengines-crypto-mining",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Invisible miners: unveiling GHOSTENGINE’s crypto mining operations",
+ "url": "https://www.elastic.co/security-labs/threat-command/invisible-miners-unveiling-ghostengine",
+ "published": "2024-05-22",
+ "summary": "Elastic Security Labs has identified REF4578, an intrusion set incorporating several malicious modules and leveraging vulnerable drivers to disable known security solutions (EDRs) for crypto mining.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\oci.dll",
+   "section": "GHOSTENGINE"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\run.bat",
+   "section": "GHOSTENGINE"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Fonts\\smartsscreen.exe",
+   "section": "GHOSTENGINE"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\aswArPots.sys",
+   "section": "GHOSTENGINE"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Fonts\\curl.exe",
+   "section": "GHOSTENGINE"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"eyJpZCI6IjE3MTU2ODYyNDA3MjYyNiIsImhvc3QiOiJhbmFseXNpcyJ9\" | base64 -D",
+   "program": "echo",
+   "section": "Powershell backdoor module: backup.png"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Fonts\\taskhostw.exe",
+   "section": "Observations"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Fonts\\WinRing0x64.sys",
+   "section": "Observations"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\DeviceSync\\SystemSync\\Tiworker.exe",
+   "section": "Observations"
+  }
+ ]
+}

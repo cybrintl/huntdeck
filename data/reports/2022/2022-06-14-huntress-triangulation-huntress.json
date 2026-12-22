@@ -1,0 +1,24 @@
+{
+ "id": "2022-06-14-huntress-triangulation-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Triangulation | Huntress",
+ "url": "https://www.huntress.com/blog/triangulation",
+ "published": "2022-06-14",
+ "summary": "This blog dives into triangulation as a guiding concept during investigations and reporting.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619",
+  "CVE-2025-11371"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_USERS\\S-*\\Software\\Sysinternals\\PsExec",
+   "section": "EULA Accepted in the Registry"
+  }
+ ]
+}

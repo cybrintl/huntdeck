@@ -1,0 +1,21 @@
+{
+ "id": "2026-03-19-elastic-labs-linux-cloud-detection-engineering-getting-started-with-defend",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Linux & Cloud Detection Engineering - Getting Started with Defend for Containers (D4C)",
+ "url": "https://www.elastic.co/security-labs/blog/getting-started-with-defend-for-containers",
+ "published": "2026-03-19",
+ "summary": "This technical resource provides a comprehensive walkthrough of Elastic’s Defend for Containers (D4C) integration, covering Kubernetes-based deployment, the analysis of BPF-enriched runtime telemetry, and the practical application of policy-driven security controls to monitor and alert on activities within containerized Linux environments.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "kubectl apply -f elastic-agent-managed-kubernetes.yml",
+   "program": "kubectl",
+   "section": "Deployment methods"
+  }
+ ]
+}

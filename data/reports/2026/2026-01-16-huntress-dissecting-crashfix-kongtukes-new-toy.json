@@ -1,0 +1,34 @@
+{
+ "id": "2026-01-16-huntress-dissecting-crashfix-kongtukes-new-toy",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Dissecting CrashFix: KongTuke's New Toy",
+ "url": "https://www.huntress.com/blog/malicious-browser-extention-crashfix-kongtuke",
+ "published": "2026-01-16",
+ "summary": "Fake ad blocker crashes your browser, then offers a \"fix.\" Go inside KongTuke's CrashFix campaign, from malicious extension to ModeloRAT for VIP targets.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-55182"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%windir%\\system32\\finger.exe",
+   "section": "KongTuke's new toy"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%temp%\\ct.exe&%temp%\\ct.exe",
+   "section": "KongTuke's new toy"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "ModeloRAT"
+  }
+ ]
+}

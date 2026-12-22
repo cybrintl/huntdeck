@@ -1,0 +1,38 @@
+{
+ "id": "2026-10-08-welivesecurity-matchboil-new-tricks-same-old-evil-intentions",
+ "source": "welivesecurity",
+ "sourceName": "ESET WeLiveSecurity",
+ "title": "MATCHBOIL: New tricks, same old evil intentions",
+ "url": "https://www.eset.com/blog/en/research/matchboil-new-tricks-same-old-evil-intentions/",
+ "published": "2026-10-08",
+ "summary": "ESET Research catalogs the changes of UAC-0099’s MATCHBOIL downloader from 2024 to 2026",
+ "techniques": [
+  "T1588.002",
+  "T1583.003",
+  "T1587.003",
+  "T1583.001",
+  "T1587.001",
+  "T1106",
+  "T1047",
+  "T1547.001",
+  "T1053.005",
+  "T1622",
+  "T1678",
+  "T1140",
+  "T1497.001",
+  "T1036.005",
+  "T1573.002",
+  "T1132.001",
+  "T1071.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "2024 samples"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "2022-12-06-elastic-labs-emotet-configuration-extractor",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "EMOTET Configuration Extractor",
+ "url": "https://www.elastic.co/security-labs/blog/emotet-configuration-extractor",
+ "published": "2022-12-06",
+ "summary": "Python script to extract the configuration from EMOTET samples.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker build . -t emotet-config-extractor",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker run -ti --rm -v $(pwd)/data:/data emotet-config-extractor:latest --help",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker run -ti --rm -v $(pwd)/data:/data emotet-config-extractor:latest -d \"C:\\tmp\\samples\"",
+   "program": "docker",
+   "section": "Usage"
+  }
+ ]
+}

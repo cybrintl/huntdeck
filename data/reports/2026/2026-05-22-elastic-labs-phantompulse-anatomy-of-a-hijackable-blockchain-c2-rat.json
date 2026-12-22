@@ -1,0 +1,39 @@
+{
+ "id": "2026-05-22-elastic-labs-phantompulse-anatomy-of-a-hijackable-blockchain-c2-rat",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "PHANTOMPULSE: anatomy of a hijackable blockchain-C2 RAT",
+ "url": "https://www.elastic.co/security-labs/threat-command/blockchain-c2-phantompulse-rat-sinkhole",
+ "published": "2026-05-22",
+ "summary": "Elastic Security Labs presents a detailed reverse-engineering analysis of PHANTOMPULSE, the long-lived RAT delivered to crypto-sector victims through the REF6598 intrusion set.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "SQL",
+   "title": "Hunting for new C2 domains via the resolver wallet's known-plaintext signature",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe \"<deployed_dll>\",DllRegisterServer",
+   "program": "rundll32.exe",
+   "section": "Fallback retry via proxy rundll32"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%ProgramData%\\AssetMon\\svcagent.dll",
+   "section": "Stub DLL drop"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\AssetMon\\svcagent.dll",
+   "section": "Stub DLL drop"
+  }
+ ]
+}

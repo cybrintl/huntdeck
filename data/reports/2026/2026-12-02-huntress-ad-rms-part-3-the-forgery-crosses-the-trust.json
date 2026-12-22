@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-02-huntress-ad-rms-part-3-the-forgery-crosses-the-trust",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "AD RMS Part 3: The Forgery Crosses the Trust",
+ "url": "https://www.huntress.com/blog/ad-rms-the-forgery-crosses-the-trust",
+ "published": "2026-12-02",
+ "summary": "A stolen AD RMS licensor private key is not a one-deployment problem. Across a trust, it forges identities that any trusting deployment honors, opening that deployment's own documents, which were never protected with the stolen key.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Finding the trust"
+  }
+ ]
+}

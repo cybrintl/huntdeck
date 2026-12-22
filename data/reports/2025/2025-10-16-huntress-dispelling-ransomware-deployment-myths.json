@@ -1,0 +1,39 @@
+{
+ "id": "2025-10-16-huntress-dispelling-ransomware-deployment-myths",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Dispelling Ransomware Deployment Myths",
+ "url": "https://www.huntress.com/blog/dispelling-ransomware-deployment-myths",
+ "published": "2025-10-16",
+ "summary": "Huntress analyzes ransomware activity, uncovering attack patterns and key detection opportunities while dispelling ransomware myths.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -Command \"Get-WmiObject Win32_Shadowcopy | Remove-WmiObject\"",
+   "program": "powershell.exe",
+   "truncated": true,
+   "section": "On-host deployment"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32.exe /n /i:\"-pass=[REDACTED] -enc=3 -uac -path=\\\\[REDACTED\\C$\\ \" C:\\locker.dll",
+   "program": "regsvr32.exe",
+   "truncated": true,
+   "section": "Deploying over the network"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\GoGo.exe",
+   "section": "Use of PSExec/GoGo.exe"
+  }
+ ]
+}

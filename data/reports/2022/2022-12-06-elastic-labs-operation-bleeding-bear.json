@@ -1,0 +1,78 @@
+{
+ "id": "2022-12-06-elastic-labs-operation-bleeding-bear",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Operation Bleeding Bear",
+ "url": "https://www.elastic.co/security-labs/threat-command/operation-bleeding-bear",
+ "published": "2022-12-06",
+ "summary": "Elastic Security verifies new destructive malware targeting Ukraine: Operation Bleeding Bear",
+ "techniques": [
+  "T1561.002",
+  "T1562.001",
+  "T1047",
+  "T1102",
+  "T1055",
+  "T1027"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "Detect attempt to tamper with Windows defender settings via NirSoft AdvancedRun executed by the Stage 3 injector",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "Masquerade as InstallUtil via code injection",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\WScript.exe",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\jim\\AppData\\Local\\Temp\\Nmddfrqqrbyjeygggda.vbs",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe Set-MpPreference -ExclusionPath 'C:\\'",
+   "program": "powershell.exe",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\jim\\AppData\\Local\\Temp\\AdvancedRun.exe",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\sc.exe",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe /WindowState 0",
+   "program": "powershell.exe",
+   "section": "Stage 2/3: Discord downloader and injector"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /min /C ping 111.111.111.111 -n 5 -w 10 > Nul & Del /f /q <running process path>",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Final stage: File corruptor"
+  }
+ ]
+}

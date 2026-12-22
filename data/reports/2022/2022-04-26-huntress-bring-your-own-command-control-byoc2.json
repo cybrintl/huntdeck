@@ -1,0 +1,20 @@
+{
+ "id": "2022-04-26-huntress-bring-your-own-command-control-byoc2",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Bring Your Own Command & Control (BYOC2)",
+ "url": "https://www.huntress.com/blog/bring-your-own-command-control-byoc2",
+ "published": "2022-04-26",
+ "summary": "Sometimes hackers can be overly confident in their malware. Take a journey with us through a malware sample that contains no obfuscation whatsoever.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_CURRENT_USER\\Software\\ApplicationContainer\\Appsw64\\WebLib32",
+   "section": "But Wait, There's More!"
+  }
+ ]
+}

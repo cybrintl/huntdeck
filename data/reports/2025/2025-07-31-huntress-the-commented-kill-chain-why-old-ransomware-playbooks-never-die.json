@@ -1,0 +1,109 @@
+{
+ "id": "2025-07-31-huntress-the-commented-kill-chain-why-old-ransomware-playbooks-never-die",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "The Commented Kill Chain: Why Old Ransomware Playbooks Never Die",
+ "url": "https://www.huntress.com/blog/why-old-ransomware-playbooks-never-die",
+ "published": "2025-07-31",
+ "summary": "When a clearly commented script revealed an attacker's tactics, Huntress prevented encryption. Read on to learn more about the evolution of recycled ransomware playbooks used by multiple threat actors.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-26399",
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Temp\\file.exe",
+   "section": "The Commented Kill Chain: Why Old Ransomware Playbooks Never Die"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\SpyNet",
+   "section": "Disabling core components"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Reporting",
+   "section": "Disabling core components"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Services\\WinDefend",
+   "section": "Disabling core components"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCR\\*\\shellex\\ContextMenuHandlers\\EPP",
+   "section": "Disabling UI features"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\EPP",
+   "section": "Disabling UI features"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCR\\Drive\\shellex\\ContextMenuHandlers\\EPP",
+   "section": "Disabling UI features"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Disabling UI features"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Control\\WMI\\Autologger\\DefenderApiLogger",
+   "section": "Disabling Logging"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Control\\WMI\\Autologger\\DefenderAuditLogger",
+   "section": "Disabling Logging"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PowerShell Defender Threat Severity Default Action Set to 'Allow' or 'NoAction'",
+   "program": "powershell.exe",
+   "section": "An evolving playbook: Same core, new layers"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+   "section": "An evolving playbook: Same core, new layers"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\UX",
+   "section": "An evolving playbook: Same core, new layers"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\ControlSet001\\Services\\MsSecFlt",
+   "section": "An evolving playbook: Same core, new layers"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Services\\Sense",
+   "section": "An evolving playbook: Same core, new layers"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "2025-08-14-huntress-kawabunga-dude-youve-been-ransomed",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Kawabunga, Dude, You’ve Been Ransomed!",
+ "url": "https://www.huntress.com/blog/kawalocker-ransomware-deployed",
+ "published": "2025-08-14",
+ "summary": "Thanks in large part to our customer base, Huntress sees a great deal of interesting activity, particularly from threat actors (but also from admins). Part of that activity includes not just ransomware variants that Huntress hasn’t seen before, but also variants that may not have been documented via any public means. Further, when these incidents occur, Huntress very often gets a detailed look at the threat actor’s activity, including commands and their timing.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c @pushd C:\\Users\\[User]\\AppData\\Local\\Temp\\7ZipSfx.000",
+   "program": "cmd.exe",
+   "section": "Initial access and HRSword"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\[User]\\AppData\\Local\\Temp\\7ZipSfx.000\\HRSword.bat",
+   "section": "Initial access and HRSword"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PsExec.exe -h @1.txt -d -c \"\\\\[REDACTED]\\1.bat\"",
+   "program": "psexec.exe",
+   "truncated": true,
+   "section": "Initial access and HRSword"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
+   "section": "Initial access and HRSword"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "2026-03-12-huntress-data-exfiltration-and-threat-actor-infrastructure-exposed",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Data Exfiltration and Threat Actor Infrastructure Exposed",
+ "url": "https://www.huntress.com/blog/data-exfiltration-threat-actor-infrastructure-exposed",
+ "published": "2026-03-12",
+ "summary": "Threat actors are people, too, and like everyone else, make mistakes. These mistakes can reveal insights into the threat actor, or even expose access to their infrastructure.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Documents\\new.ps1",
+   "section": "Data Exfiltration and Threat Actor Infrastructure Exposed"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -file C:\\Users\\Public\\Documents\\new.ps1 /st 02:30 /ru",
+   "program": "powershell.exe",
+   "section": "Data Exfiltration and Threat Actor Infrastructure Exposed"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\schtasks.exe",
+   "section": "Data Exfiltration and Threat Actor Infrastructure Exposed"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\system32\\winupdate.exe",
+   "section": "Data Exfiltration and Threat Actor Infrastructure Exposed"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\perflogs\\win.exe",
+   "section": "Data Exfiltration and Threat Actor Infrastructure Exposed"
+  }
+ ]
+}

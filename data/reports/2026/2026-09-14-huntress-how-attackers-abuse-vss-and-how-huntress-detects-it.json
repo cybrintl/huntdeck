@@ -1,0 +1,21 @@
+{
+ "id": "2026-09-14-huntress-how-attackers-abuse-vss-and-how-huntress-detects-it",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "How Attackers Abuse VSS, and How Huntress Detects It",
+ "url": "https://www.huntress.com/blog/vss-abuse-explained",
+ "published": "2026-09-14",
+ "summary": "Attackers exploit Volume Shadow Copy for credential theft and ransomware defense evasion. See how Huntress spots the difference from routine IT activity.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "vssadmin create shadow",
+   "program": "vssadmin.exe",
+   "section": "What This Looks Like"
+  }
+ ]
+}

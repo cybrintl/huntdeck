@@ -1,0 +1,68 @@
+{
+ "id": "2022-12-16-elastic-labs-siestagraph-new-implant-uncovered-in-asean-member-foreign",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "SiestaGraph: New implant uncovered in ASEAN member foreign ministry",
+ "url": "https://www.elastic.co/security-labs/threat-command/siestagraph-new-implant-uncovered-in-asean-member-foreign-ministry",
+ "published": "2022-12-16",
+ "summary": "Elastic Security Labs is tracking likely multiple on-net threat actors leveraging Exchange exploits, web shells, and the newly discovered SiestaGraph implant to achieve and maintain access, escalate privilege, and exfiltrate targeted data.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "Hunt for DLL Sideloading using the observed DLLs",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\OfficeCore.exe",
+   "section": "Malware execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c cd /d C:\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\Current\\themes\\resources\"&whoami",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Internal reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c cd /d C:\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\Current\\themes\\resources\"&hostname",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Internal reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c cd /d C:\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\Current\\themes\\resources\"&tasklist",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Internal reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group",
+   "program": "net.exe",
+   "section": "Internal reconnaissance"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\svchost.exe",
+   "section": "IIS backdoor module"
+  }
+ ]
+}

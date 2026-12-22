@@ -1,0 +1,52 @@
+{
+ "id": "2023-09-13-elastic-labs-peeling-back-the-curtain-with-call-stacks",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Peeling back the curtain with call stacks",
+ "url": "https://www.elastic.co/security-labs/threat-command/peeling-back-the-curtain-with-call-stacks",
+ "published": "2023-09-13",
+ "summary": "In this article, we'll show you how we contextualize rules and events, and how you can leverage call stacks to better understand any alerts you encounter in your environment.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "EQL detecting a forked process spawning a child process - very suspicious",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "EQL detecting a forked process loading a network DLL",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "EQL detecting a call stack not ending with ntdll.dll",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "EQL detecting file creation event with call stack indicating",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "Suspicious File Rename from Unbacked Memory",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "The regsvc.dll in call stack indicate that this is indeed the",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic.exe process call create notepad.exe",
+   "program": "wmic.exe",
+   "section": "Events Explainability"
+  }
+ ]
+}

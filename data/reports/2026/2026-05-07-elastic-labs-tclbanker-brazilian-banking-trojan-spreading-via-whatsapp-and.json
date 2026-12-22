@@ -1,0 +1,27 @@
+{
+ "id": "2026-05-07-elastic-labs-tclbanker-brazilian-banking-trojan-spreading-via-whatsapp-and",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "TCLBANKER: Brazilian Banking Trojan Spreading via WhatsApp and Outlook",
+ "url": "https://www.elastic.co/security-labs/threat-command/tclbanker-brazilian-banking-trojan",
+ "published": "2026-05-07",
+ "summary": "REF3076 uses a trojanized Logitech installer to deploy TCLBANKER, a Brazilian banking trojan with environment-gated payloads, WPF fraud overlays, and self-propagating WhatsApp and Outlook worm modules.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec /i /qn REINSTALLMODE=amus",
+   "program": "msiexec.exe",
+   "section": "Self-Update"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%TEMP%\\msvc-rt14\\bin\\hostfxr.exe",
+   "section": "Session Hijacking"
+  }
+ ]
+}

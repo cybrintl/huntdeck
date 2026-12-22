@@ -1,0 +1,21 @@
+{
+ "id": "2026-10-06-huntress-up-a-creek-without-a-command-line-mapping-an-akira-ransomware",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Up a Creek Without a Command Line: Mapping an Akira Ransomware Attack",
+ "url": "https://www.huntress.com/blog/mapping-akira-ransomware-attack",
+ "published": "2026-10-06",
+ "summary": "How Huntress researchers reconstructed an Akira ransomware attack using Registry artifacts, Akira logs, and other post-compromise evidence.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -Command Get-WmiObject Win32_Shadowcopy , Remove-WmiObject",
+   "program": "powershell.exe",
+   "section": "File Encryption"
+  }
+ ]
+}

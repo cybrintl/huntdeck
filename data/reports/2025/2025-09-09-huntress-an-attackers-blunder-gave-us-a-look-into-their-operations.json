@@ -1,0 +1,42 @@
+{
+ "id": "2025-09-09-huntress-an-attackers-blunder-gave-us-a-look-into-their-operations",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "An Attacker’s Blunder Gave Us a Look Into Their Operations",
+ "url": "https://www.huntress.com/blog/rare-look-inside-attacker-operation",
+ "published": "2025-09-09",
+ "summary": "An attacker installed Huntress onto their operating machine, giving us a detailed look at how they’re using AI to build workflows, searching for tools like Evilginx, and researching targets like software development companies.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\curl.exe",
+   "section": "EDR activities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe main.py -f roadtx.prt --wfb",
+   "program": "python.exe",
+   "section": "EDR activities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe main.py -h",
+   "program": "python.exe",
+   "section": "EDR activities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe main.py --wfb -u [victim2]@[redacted2].com",
+   "program": "python.exe",
+   "truncated": true,
+   "section": "EDR activities"
+  }
+ ]
+}

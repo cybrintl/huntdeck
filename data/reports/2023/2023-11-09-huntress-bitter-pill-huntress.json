@@ -1,0 +1,40 @@
+{
+ "id": "2023-11-09-huntress-bitter-pill-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Bitter Pill | Huntress",
+ "url": "https://www.huntress.com/blog/third-party-pharmaceutical-vendor-linked-to-pharmacy-and-health-clinic-cyberattack",
+ "published": "2023-11-09",
+ "summary": "Huntress has uncovered a series of unauthorized access, revealing a threat actor using ScreenConnect to infiltrate multiple healthcare organizations.",
+ "techniques": [],
+ "cves": [
+  "CVE-2023-27532"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\programdata\\test.xml",
+   "section": "Endpoint 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Endpoint 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\programdata\\a.msi",
+   "section": "Endpoint 2"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest",
+   "section": "Endpoint 2"
+  }
+ ]
+}

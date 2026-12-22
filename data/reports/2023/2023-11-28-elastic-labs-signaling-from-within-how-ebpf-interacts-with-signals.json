@@ -1,0 +1,27 @@
+{
+ "id": "2023-11-28-elastic-labs-signaling-from-within-how-ebpf-interacts-with-signals",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Signaling from within: how eBPF interacts with signals",
+ "url": "https://www.elastic.co/security-labs/threat-command/signaling-from-within-how-ebpf-interacts-with-signals",
+ "published": "2023-11-28",
+ "summary": "This article explores some of the semantics of UNIX signals when generated from an eBPF program.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/__noopen",
+   "section": "Scenario: blocking openat(2)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "rm /tmp/__noopen",
+   "program": "rm",
+   "section": "Scenario: blocking openat(2)"
+  }
+ ]
+}

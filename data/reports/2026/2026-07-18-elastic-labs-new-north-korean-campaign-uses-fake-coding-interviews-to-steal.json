@@ -1,0 +1,28 @@
+{
+ "id": "2026-07-18-elastic-labs-new-north-korean-campaign-uses-fake-coding-interviews-to-steal",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "New North Korean campaign uses fake coding interviews to steal developer credentials",
+ "url": "https://www.elastic.co/security-labs/threat-command/contagious-interview-malware-svg-steganography",
+ "published": "2026-07-18",
+ "summary": "DPRK-aligned hackers hid malware inside SVG flag images to backdoor developer job interview coding tests. Not one antivirus vendor caught it.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic logicaldisk get name",
+   "program": "wmic.exe",
+   "section": "What files this malware steals from developer machines"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic computersystem get model,manufacturer",
+   "program": "wmic.exe",
+   "section": "Socket.IO-based RAT"
+  }
+ ]
+}

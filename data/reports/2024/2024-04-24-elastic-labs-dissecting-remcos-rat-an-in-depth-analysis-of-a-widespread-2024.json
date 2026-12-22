@@ -1,0 +1,44 @@
+{
+ "id": "2024-04-24-elastic-labs-dissecting-remcos-rat-an-in-depth-analysis-of-a-widespread-2024",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Dissecting REMCOS RAT: An in-depth analysis of a widespread 2024 malware, Part One",
+ "url": "https://www.elastic.co/security-labs/threat-command/dissecting-remcos-rat-part-one",
+ "published": "2024-04-24",
+ "summary": "This malware research article describes the REMCOS implant at a high level, and provides background for future articles in this multipart series.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\SystemEnableLUA",
+   "section": "Disabling UAC"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%ProgramData%\\Remcos\\remcos.exe",
+   "section": "Install and persistence"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Install and persistence"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Install and persistence"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run",
+   "section": "Install and persistence"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "2026-08-31-unit42-spring-ring-an-inside-look-at-voice-phishing-campaigns-in",
+ "source": "unit42",
+ "sourceName": "Palo Alto Networks Unit 42",
+ "title": "Spring Ring: An Inside Look at Voice Phishing Campaigns in Microsoft Teams",
+ "url": "https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/",
+ "published": "2026-08-31",
+ "summary": "Learn how the Spring Ring campaign abuses Microsoft Teams and voice phishing to deploy malware and target enterprise domain controllers.",
+ "techniques": [
+  "T1566",
+  "T1566.004",
+  "T1204",
+  "T1567.002",
+  "T1053",
+  "T1176.001",
+  "T1046",
+  "T1550",
+  "T1187",
+  "T1557.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "whoami /groupsnet group /dom",
+   "program": "whoami.exe",
+   "section": "Campaign A: From Support Tools to Obfuscated Payloads"
+  }
+ ]
+}

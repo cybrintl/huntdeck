@@ -1,0 +1,45 @@
+{
+ "id": "2021-08-19-huntress-microsoft-exchange-servers-still-vulnerable-to-proxyshell",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Microsoft Exchange Servers Still Vulnerable to ProxyShell | Huntress",
+ "url": "https://www.huntress.com/blog/rapid-response-microsoft-exchange-servers-still-vulnerable-to-proxyshell-exploit",
+ "published": "2021-08-19",
+ "summary": "Attackers are scanning for vulnerable Microsoft Exchange servers and abusing the latest line of Exchange vulnerabilities that were patched in early 2021.",
+ "techniques": [],
+ "cves": [
+  "CVE-2021-34473",
+  "CVE-2021-34523",
+  "CVE-2021-31207",
+  "CVE-2023-39143"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\inetsrv\\Config\\applicationHost.config",
+   "section": "Update #9 - 08/25/2021 - 7:10pm ET"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\inetpub\\temp\\apppools\\MSExchangeECPAppPool\\MSExchangeECPAppPool.config",
+   "section": "Update #9 - 08/25/2021 - 7:10pm ET"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "icacls $DIRECTORYNAME /grant administrator:F /T",
+   "program": "icacls.exe",
+   "section": "Update #9 - 08/25/2021 - 7:10pm ET"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "takeown /F $DIRECTORYNAME /R",
+   "program": "takeown.exe",
+   "section": "Update #9 - 08/25/2021 - 7:10pm ET"
+  }
+ ]
+}

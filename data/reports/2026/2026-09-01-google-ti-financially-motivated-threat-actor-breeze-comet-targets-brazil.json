@@ -1,0 +1,68 @@
+{
+ "id": "2026-09-01-google-ti-financially-motivated-threat-actor-breeze-comet-targets-brazil",
+ "source": "google-ti",
+ "sourceName": "Google Threat Intelligence",
+ "title": "Financially Motivated Threat Actor BREEZE COMET Targets Brazil",
+ "url": "https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/",
+ "published": "2026-09-01",
+ "summary": "Introduction Beginning in 2024 Mandiant investigated a string of compromises affecting Brazilian financial services, retail, and eCommerce organizations. Google Threat Intelligence Group (GTIG) tracks this activity as BREEZE COMET (formerly UNC5669), a financially motivated threat actor specializing in manipulating payment systems and banking software in Brazil to conduct fraudulent transfers. This activity overlaps with operations publicly reported as Plump Spider and SHADOW-AETHER-064. In this blog, we detail BREEZE COMET’s tactics and toolkit, and provide mitigation recommendations and dete",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA Rules",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA Rules",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA Rules",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA Rules",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-MpPreference -DisableRealtimeMonitoring $true",
+   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"###############################################\"",
+   "program": "echo",
+   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"### STEP 1: ENUM ALL LINUX (SSH PORT 22) ###\"",
+   "program": "echo",
+   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"=== SCANNING SSH PORTS ===\"",
+   "program": "echo",
+   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/ssh_open.txt",
+   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
+  }
+ ]
+}

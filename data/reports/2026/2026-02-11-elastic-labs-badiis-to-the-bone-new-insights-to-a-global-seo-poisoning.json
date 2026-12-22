@@ -1,0 +1,51 @@
+{
+ "id": "2026-02-11-elastic-labs-badiis-to-the-bone-new-insights-to-a-global-seo-poisoning",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "BADIIS to the Bone: New Insights to a Global SEO Poisoning Campaign",
+ "url": "https://www.elastic.co/security-labs/threat-command/badiis-to-the-bone-new-insights-to-global-seo-poisoning-campaign",
+ "published": "2026-02-11",
+ "summary": "In November 2025, Elastic Security Labs observed an intrusion affecting a multinational organization based in Southeast Asia. During the analysis of this activity, our team observed various post-compromise techniques and tooling used to deploy BADIIS malware onto a Windows web server consistent with other industry publications.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Windows\\Ringtones\\CbsMsgApi.dll",
+   "section": "Intrusion activity"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Windows\\Ringtones\\CbsMsgApi.exe",
+   "section": "Intrusion activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc sdset \"WalletServiceInfo\" \"D:(D;;DCLCWPDTSD;;;IU)(D;;DCLCWPDTSD;;;SU)(D;;DCLCWPDTSD;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)\"",
+   "program": "sc.exe",
+   "section": "Code analysis - CbsMsgApi.exe"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\WUDFPfprot.sys",
+   "section": "Code analysis - CbsMsgApi.dll"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\WppRecorderpo.sys",
+   "section": "Code analysis - CbsMsgApi.dll"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\WppRecorderrt.sys",
+   "section": "Code analysis - CbsMsgApi.dll"
+  }
+ ]
+}

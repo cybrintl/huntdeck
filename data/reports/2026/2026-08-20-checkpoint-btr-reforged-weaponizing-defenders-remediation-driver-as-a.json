@@ -1,0 +1,75 @@
+{
+ "id": "2026-08-20-checkpoint-btr-reforged-weaponizing-defenders-remediation-driver-as-a",
+ "source": "checkpoint",
+ "sourceName": "Check Point Research",
+ "title": "BTR Reforged: Weaponizing Defender’s Remediation Driver as a Kernel Operation Primitive",
+ "url": "https://research.checkpoint.com/2026/btr-reforged-weaponizing-defenders-remediation-driver-as-a-kernel-operation-primitive/",
+ "published": "2026-08-20",
+ "summary": "Research by: Jiří Vinopal (@vinopaljiri) Abstract What if a trusted security component could be repurposed into an attacker-controlled kernel primitive? What if a signed Microsoft remediation driver could be instructed to execute arbitrary file and registry operations from Ring 0 – without exploits, vulnerabilities, or memory corruption? In this publication, we present the first full […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\mzqnjtaq",
+   "section": "Introduction"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\drivers\\mzqnjtaq.sys",
+   "section": "Introduction"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\{Random}\\Args",
+   "section": "The Configuration Mechanism"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\drivers\\BTR.sys",
+   "section": "The Configuration Mechanism"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\...\\mzqnjtaq.dat",
+   "truncated": true,
+   "section": "Global Payload (Variable)"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdFilter",
+   "section": "EDR/AV Bypass Capabilities"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend",
+   "section": "Demo PoC: BTR_CLI – WIN 11 25H2 – KILL CHAIN"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\wd\\WdFilter.sys",
+   "section": "Demo PoC: BTR_CLI – WIN 11 25H2 – KILL CHAIN"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26010.5-0\\MsMpEng.exe",
+   "section": "Demo PoC: BTR_CLI – WIN 11 25H2 – KILL CHAIN"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\mimidrv.sys",
+   "section": "Demo PoC: BTR_CLI – WIN 11 25H2 – KILL CHAIN"
+  }
+ ]
+}

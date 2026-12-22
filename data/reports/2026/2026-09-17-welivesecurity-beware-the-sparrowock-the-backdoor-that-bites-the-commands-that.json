@@ -1,0 +1,61 @@
+{
+ "id": "2026-09-17-welivesecurity-beware-the-sparrowock-the-backdoor-that-bites-the-commands-that",
+ "source": "welivesecurity",
+ "sourceName": "ESET WeLiveSecurity",
+ "title": "Beware the SparroWock: The backdoor that bites, the commands that catch",
+ "url": "https://www.eset.com/blog/en/research/beware-sparrowock-backdoor-bites-commands-catch/",
+ "published": "2026-09-17",
+ "summary": "ESET researchers document SparroWocky, the new flagship backdoor of the FamousSparrow APT group",
+ "techniques": [
+  "T1583.003",
+  "T1587.001",
+  "T1608.001",
+  "T1190",
+  "T1059.003",
+  "T1569.002",
+  "T1106",
+  "T1559",
+  "T1574.001",
+  "T1547.001",
+  "T1543.003",
+  "T1134.002",
+  "T1140",
+  "T1480.002",
+  "T1564.010",
+  "T1027.007",
+  "T1620",
+  "T1070.004",
+  "T1070.009",
+  "T1036.001",
+  "T1036.004",
+  "T1083",
+  "T1680",
+  "T1082",
+  "T1033",
+  "T1120",
+  "T1005",
+  "T1113",
+  "T1573.002",
+  "T1573.001",
+  "T1090.001",
+  "T1090.002",
+  "T1095",
+  "T1041"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\ccpipe",
+   "section": "Backdoor commands"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+   "section": "Network protocol"
+  }
+ ]
+}
