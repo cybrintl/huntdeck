@@ -1,0 +1,7 @@
+{
+  "name": "HuntDeck",
+  "url": "https://cybrintl.github.io/huntdeck",
+  "repository": "https://github.com/cybrintl/huntdeck",
+  "author": { "name": "cybrintl", "url": "https://github.com/cybrintl" },
+  "tagline": "Published tradecraft, replayed against public detection rules."
+}

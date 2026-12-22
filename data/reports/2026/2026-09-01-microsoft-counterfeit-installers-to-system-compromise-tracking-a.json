@@ -1,0 +1,152 @@
+{
+ "id": "2026-09-01-microsoft-counterfeit-installers-to-system-compromise-tracking-a",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Counterfeit installers to system compromise: Tracking a deceptive software download campaign",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/09/01/counterfeit-installers-system-compromise-tracking-deceptive-software-download-campaign/",
+ "published": "2026-09-01",
+ "summary": "An active campaign is impersonating legitimate software vendors to deliver malware through look-alike download pages and regenerated installer archives. Microsoft Defender Experts shares observed attack techniques, Defender XDR detections, indicators of compromise, and practical mitigations to help organizations identify, block, and respond to this threat.",
+ "techniques": [
+  "T1583",
+  "T1059"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents",
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Command-and-control connections Matches callbacks to the campaign's C2 IP:port set and six-character .net C2 domains",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Advanced hunting",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\sE94yD\\aLcUaw.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\nvdPX5\\2b3L5i.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\zsMmvukD\\beuv4Mie.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\yZ6A88\\9bEELI.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\uwMUCYBN\\SaYC4Mga.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Mmzm0e\\Lrrhwp.exe",
+   "section": "Execution: a wrapped installer drops a randomized stage-one payload"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec.exe -Embedding E Global\\MSI0000",
+   "program": "msiexec.exe",
+   "section": "Alternate execution vector: Windows Installer (msiexec)"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\7fYptijy.exe",
+   "section": "Persistence and recurring execution: disguised scheduled tasks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "SCHTASKS /Create … /RL HIGHEST /RU \"SYSTEM\"",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "Privilege escalation: SYSTEM scheduled task and process injection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "SCHTASKS /Create /F /TN \"Task1\" /SC ONCE /ST 00:00 /RL HIGHEST /RU \"SYSTEM\"",
+   "program": "schtasks.exe",
+   "section": "Privilege escalation: SYSTEM scheduled task and process injection"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths",
+   "section": "Privilege escalation: SYSTEM scheduled task and process injection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "SCHTASKS /Run /TN \"Task1\" & SCHTASKS /Delete /TN \"Task1\" /F",
+   "program": "schtasks.exe",
+   "section": "Privilege escalation: SYSTEM scheduled task and process injection"
+  }
+ ]
+}

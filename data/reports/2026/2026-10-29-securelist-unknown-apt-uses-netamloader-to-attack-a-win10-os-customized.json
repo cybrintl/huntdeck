@@ -1,0 +1,26 @@
+{
+ "id": "2026-10-29-securelist-unknown-apt-uses-netamloader-to-attack-a-win10-os-customized",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Unknown APT uses NetamLoader to attack a Win10 OS customized for governments in Asia",
+ "url": "https://securelist.com/netamloader/121676/",
+ "published": "2026-10-29",
+ "summary": "Kaspersky researchers analyze a complex targeted attack employing NetamLoader, a sophisticated malicious framework and targeting a customized government OS.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Microsoft\\CLR_v4.0\\UsageLogs\\PatchMyPC-ScriptRunner.exe",
+   "section": ".NET 1 Loader"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "section": ".NET 2 Plugin"
+  }
+ ]
+}

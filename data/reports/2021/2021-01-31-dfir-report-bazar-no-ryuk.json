@@ -1,0 +1,143 @@
+{
+ "id": "2021-01-31-dfir-report-bazar-no-ryuk",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Bazar, No Ryuk?",
+ "url": "https://thedfirreport.com/2021/01/31/bazar-no-ryuk/",
+ "published": "2021-01-31",
+ "summary": "Intro In the fall of 2020, Bazar came to prominence when several campaigns delivered Ryuk ransomware. While Bazar appeared to drop-off in December, new campaigns have sprung up recently, using similar TTP’s. In this case, we will describe how the threat actor went from a DocuSign themed, malicious document, to domain wide compromise, using Bazar […]",
+ "techniques": [
+  "T1566.002",
+  "T1204",
+  "T1059",
+  "T1482",
+  "T1550.002",
+  "T1021.001",
+  "T1021.002",
+  "T1087.002",
+  "T1069.002",
+  "T1082",
+  "T1124",
+  "T1518.001",
+  "T1518",
+  "T1218.011",
+  "T1071.004",
+  "T1043",
+  "T1569.002",
+  "T1059.001",
+  "T1547.001"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c echo a3fed5b3a32 > \\\\.\\pipe\\3406c2",
+   "program": "cmd.exe",
+   "section": "Privilege Escalation"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c nltest /domain_trusts /all_trusts",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"enterprise admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"domain admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "IEX (New-Object Net.Webclient).DownloadString('http://127.0.0.1:35585/'); Get-NetComputer -ping -operatingsystem *server*",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Import-Module ActiveDirectory; Get-ADComputer -Filter {enabled -eq $true} -properties *|select DNSHostName, IPv4Address, OperatingSystem, LastLogonDate",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C C:\\Windows\\Temp\\adf\\adf.bat",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=person)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"objectcategory=computer\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=organizationalUnit)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -subnets -f (objectCategory=subnet)",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=group)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -gcb -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /c \"\"C:\\Users\\USER\\Desktop\\info\\start.bat\"\"",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  }
+ ]
+}

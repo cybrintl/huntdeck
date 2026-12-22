@@ -1,0 +1,94 @@
+{
+ "id": "2026-05-06-microsoft-clickfix-campaign-uses-fake-macos-utilities-lures-to-deliver",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "ClickFix campaign uses fake macOS utilities lures to deliver infostealers",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/",
+ "published": "2026-05-06",
+ "summary": "Threat actors are targeting macOS users with fake utility fixes that trick them into running malicious Terminal commands. This campaign evades traditional defenses by stealing credentials, wallets, and sensitive data.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Loader campaign installation",
+   "tables": [
+    "DeviceNetworkEvents",
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "loader campaign",
+   "tables": [
+    "DeviceProcessEvents",
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "loader campaign - bot install",
+   "tables": [
+    "DeviceFileEvents",
+    "DeviceProcessEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/helper",
+   "section": "Initial access"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/update",
+   "section": "Initial access"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/shub_",
+   "section": "Initial access"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/out.zip",
+   "section": "Initial access"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "dscl . -authonly <username>",
+   "program": "dscl",
+   "section": "Data collection: tmp/shub_<random ID> staging"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com.google.keystone.agent.plist",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgent/com",
+   "section": "Script install campaign"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/starter",
+   "section": "LaunchDaemon installation (com.finder.helper.plist)"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchDaemons/com.finder.helper.plist",
+   "section": "LaunchDaemon installation (com.finder.helper.plist)"
+  }
+ ]
+}

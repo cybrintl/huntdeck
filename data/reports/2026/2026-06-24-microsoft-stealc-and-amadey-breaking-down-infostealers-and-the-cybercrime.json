@@ -1,0 +1,29 @@
+{
+ "id": "2026-06-24-microsoft-stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "StealC and Amadey: Breaking down infostealers and the cybercrime services that deliver them",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/06/24/stealc-and-amadey-breaking-down-infostealers-and-the-cybercrime-services-that-deliver-them/",
+ "published": "2026-06-24",
+ "summary": "On June 24, 2026, Microsoft’s Digital Crimes Unit (DCU) facilitated the takedown, suspension, and blocking of domains that formed the backbone of the StealC and Amadey infrastructure. This blog is a technical breakdown of StealC and Amadey.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec.exe /i \"<path>\" /passive",
+   "program": "msiexec.exe",
+   "truncated": true,
+   "section": "Additional credential theft activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /C RMDIR /s/q C:\\Users\\<user name>\\e079729711",
+   "program": "cmd.exe",
+   "section": "C2 communication"
+  }
+ ]
+}

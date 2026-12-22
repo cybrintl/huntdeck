@@ -1,0 +1,56 @@
+{
+ "id": "2026-10-21-securelist-operation-flashhole-lazarus-breaks-security-defies-control",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Operation FlashHole: Lazarus breaks security, defies control",
+ "url": "https://securelist.com/lazarus-operation-flashhole/121541/",
+ "published": "2026-10-21",
+ "summary": "Kaspersky researchers analyze Operation FlashHole – a recent complex attack by Lazarus, involving a sophisticated malware set, watering-hole technique and abuse of CrossWeb EX financial security software.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\RasConv\\ImeBroker.exe",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\drivers\\monitor.sys",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Svchost",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\printfilterpipelinesvc.exe",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\RasConv\\mscoree.dll",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\RasConv\\ActivationStore.dat",
+   "section": "TouchHub installs a service for TouchShift"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\UBR",
+   "section": "LPEClient"
+  }
+ ]
+}

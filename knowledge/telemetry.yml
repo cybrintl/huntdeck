@@ -1,0 +1,55 @@
+# Where each kind of artifact shows up. Field names are the vendor's own.
+command.windows:
+  what: process creation with the full command line
+  sources:
+    - Security event 4688, with "Include command line in process creation events" enabled
+    - Sysmon event 1
+    - Defender XDR DeviceProcessEvents
+  gap: Event 4688 omits the command line by default. Confirm the policy before reading an empty result as good news.
+command.linux:
+  what: process execution with arguments
+  sources:
+    - auditd EXECVE records
+    - Sysmon for Linux event 1
+    - Defender XDR DeviceProcessEvents
+  gap: Shell builtins start no process. If the command runs inside an existing shell, only shell history or file changes will show it.
+command.macos:
+  what: process execution with arguments
+  sources:
+    - Endpoint Security framework exec events, through an EDR agent
+    - Defender XDR DeviceProcessEvents
+  gap: macOS keeps no native process creation log that a SIEM can collect without an agent.
+script.windows:
+  what: PowerShell script block text
+  sources:
+    - Microsoft-Windows-PowerShell/Operational event 4104, with script block logging enabled
+  gap: Without the policy, Windows only logs blocks it already considers suspicious.
+registry.windows:
+  what: registry value writes
+  sources:
+    - Sysmon event 13
+    - Security event 4657, with a SACL on the key
+    - Defender XDR DeviceRegistryEvents
+  gap: Sysmon records only the keys its configuration includes.
+pipe.windows:
+  what: named pipe creation and connection
+  sources:
+    - Sysmon events 17 and 18
+  gap: Pipe events are off in many Sysmon configurations because of volume.
+file.windows:
+  what: file creation
+  sources:
+    - Sysmon event 11
+    - Defender XDR DeviceFileEvents
+  gap: Sysmon records only the paths its configuration includes.
+file.linux:
+  what: file creation
+  sources:
+    - auditd watch rules
+    - Defender XDR DeviceFileEvents
+  gap: auditd records only watched paths.
+file.macos:
+  what: file creation
+  sources:
+    - Endpoint Security framework file events, through an EDR agent
+  gap: Requires an agent with full disk access.

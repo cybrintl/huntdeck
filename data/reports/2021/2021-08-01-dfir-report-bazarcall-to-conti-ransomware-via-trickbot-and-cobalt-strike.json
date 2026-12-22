@@ -1,0 +1,148 @@
+{
+ "id": "2021-08-01-dfir-report-bazarcall-to-conti-ransomware-via-trickbot-and-cobalt-strike",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "BazarCall to Conti Ransomware via Trickbot and Cobalt Strike",
+ "url": "https://thedfirreport.com/2021/08/01/bazarcall-to-conti-ransomware-via-trickbot-and-cobalt-strike/",
+ "published": "2021-08-01",
+ "summary": "Intro This report will go through an intrusion that went from an Excel file to domain wide ransomware. The threat actors used BazarCall to install Trickbot in the environment which downloaded and executed a Cobalt Strike Beacon. From there the threat actor discovered the internal network before moving laterally to a domain controller for additional […]",
+ "techniques": [
+  "T1566.001",
+  "T1218.010",
+  "T1562.001",
+  "T1482",
+  "T1003.001",
+  "T1033",
+  "T1059.001",
+  "T1074.001",
+  "T1082",
+  "T1087.001",
+  "T1087.002",
+  "T1003.003",
+  "T1047",
+  "T1217",
+  "T1486",
+  "T1021.002"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Detections",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-MpPreference -DisableRealtimeMonitoring $true",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "ntdsutil \"ac in ntds\" \"ifm\" \"cr fu C:\\Perflogs\\1\" q q",
+   "program": "ntdsutil.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /dclist:<hidden>.local",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup Administrators",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "whoami.exe\" /groups",
+   "program": "whoami.exe",
+   "truncated": true,
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=person)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=organizationalUnit)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"objectcategory=computer\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -gcb -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=group)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -subnets -f (objectCategory=subnet)",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PsExec.exe -accepteula @C:\\share$\\comps1.txt -u \"domain\\User\" -p \"$PASSWORD\"",
+   "program": "psexec.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PsExec.exe -accepteula -d @C:\\share$\\comps5.txt -u \"domain\\User\" -p \"$PASSWORD\"",
+   "program": "psexec.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\temp\\fQumH.exe",
+   "section": "Impact"
+  }
+ ]
+}

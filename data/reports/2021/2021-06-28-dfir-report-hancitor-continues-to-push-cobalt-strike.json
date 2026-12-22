@@ -1,0 +1,52 @@
+{
+ "id": "2021-06-28-dfir-report-hancitor-continues-to-push-cobalt-strike",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Hancitor Continues to Push Cobalt Strike",
+ "url": "https://thedfirreport.com/2021/06/28/hancitor-continues-to-push-cobalt-strike/",
+ "published": "2021-06-28",
+ "summary": "First observed in 2014, Hancitor (also known as Chanitor and Tordal) is a downloader trojan that has been used to deliver multiple different malware such as Pony, Vawtrak, and DELoader. [1] Here’s some great write ups on Hancitor: Binary Defense – Analysis of Hancitor – When Boring Begets Beacon – Binary Defense Group IB – […]",
+ "techniques": [
+  "T1204",
+  "T1071.001",
+  "T1055.001",
+  "T1018",
+  "T1046",
+  "T1543.003",
+  "T1482",
+  "T1124",
+  "T1135",
+  "T1070.004"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Detections",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe c:\\programdata\\95.dll,TstSec 11985756",
+   "program": "rundll32.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  }
+ ]
+}

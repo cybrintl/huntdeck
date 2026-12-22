@@ -1,0 +1,77 @@
+{
+ "id": "2021-05-02-dfir-report-trickbot-brief-creds-and-beacons",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Trickbot Brief: Creds and Beacons",
+ "url": "https://thedfirreport.com/2021/05/02/trickbot-brief-creds-and-beacons/",
+ "published": "2021-05-02",
+ "summary": "Intro “TrickBot malware—first identified in 2016—is a Trojan developed and operated by a sophisticated group of cybercrime actors. The cybercrime group initially designed TrickBot as a banking trojan to steal financial data. Through continued development and new functionality, TrickBot has become a highly modular, multi-stage malware that provides its operators a full suite of tools […]",
+ "techniques": [
+  "T1204",
+  "T1059",
+  "T1059.001",
+  "T1059.003",
+  "T1482",
+  "T1046",
+  "T1018",
+  "T1016",
+  "T1082",
+  "T1055",
+  "T1555.003",
+  "T1003",
+  "T1003.001",
+  "T1041",
+  "T1571"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe C:\\Users\\redacted\\AppData\\Local\\Temp\\wsuC3C.tmp,ControlUnitSpeed",
+   "program": "rundll32.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\rundll32.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net config workstation",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Computers\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  }
+ ]
+}

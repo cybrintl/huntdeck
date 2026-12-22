@@ -1,0 +1,141 @@
+{
+ "id": "2026-06-24-securelist-strikeshark-investigating-a-new-campaign-delivering-cobalt",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "StrikeShark: investigating a new campaign delivering Cobalt Strike through SharkLoader",
+ "url": "https://securelist.com/strikeshark-campaign/120326/",
+ "published": "2026-06-24",
+ "summary": "Kaspersky researchers analyze a new global campaign dubbed StrikeShark that delivers Cobalt Strike Beacon via custom SharkLoader malware.",
+ "techniques": [],
+ "cves": [
+  "CVE-2021-26855",
+  "CVE-2023-32315",
+  "CVE-2024-36401",
+  "CVE-2016-4437",
+  "CVE-2021-36260",
+  "CVE-2021-27076",
+  "CVE-2022-27925",
+  "CVE-2022-41082",
+  "CVE-2023-46747",
+  "CVE-2024-21762",
+  "CVE-2025-55182",
+  "CVE-2022-40684",
+  "CVE-2023-20198"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\reports\\AnyConnect-win-4.msi",
+   "section": "Dropper-based distribution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run /v \"MFUpdate\" /t REG_SZ /d \"$appdata\\Identities\\SystemSettings.exe\" /f",
+   "program": "reg.exe",
+   "section": "Persistence mechanism"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "Schtasks /create /s /u \"\" /p \"\" /ru \"SYSTEM\" /tn \"\\Microsoft\\Windows\\Edge\\Edgeupdate\" /sc DAILY /tr \"C:\\ADriveLogs_Logs\\SystemSettings.exe /F\"",
+   "program": "schtasks.exe",
+   "section": "Persistence mechanism"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net share",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group /domain",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-ADGroupMember -Identity \"\" -Recursive | Select-Object Name, ObjectClass\"",
+   "program": "powershell.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "dsquery group -name \"\" | dsget group -members -expand | dsget user -samid -display -email\"",
+   "program": "dsquery.exe",
+   "truncated": true,
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-ADGroupMember -Identity \"\" -Recursive | Where-Object { $_.ObjectClass -eq \"computer\" } | Select-Object Name, SamAccountName\"",
+   "program": "powershell.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -exec bypass -c \"Get-ADUser -Filter * -Prop * | select sAMAccountName",
+   "program": "powershell.exe",
+   "truncated": true,
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Controllers\" /domain",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Enterprise Admins\" /domain",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Organization Management\" /domain",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"domain admins\" /domain",
+   "program": "net.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "tasklist /SVC | findstr $selfname.exe",
+   "program": "tasklist.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "ntdsutil \"ac i ntds\" \"ifm\" \"create full $temp\" q q",
+   "program": "ntdsutil.exe",
+   "section": "Post-compromise activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "Procdump64.exe -accepteula -ma lsass.exe $temp\\lsass.dmp",
+   "program": "procdump64.exe",
+   "section": "Post-compromise activity"
+  }
+ ]
+}

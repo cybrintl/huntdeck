@@ -1,0 +1,26 @@
+{
+ "id": "2023-01-23-dfir-report-sharefinder-how-threat-actors-discover-file-shares",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "ShareFinder: How Threat Actors Discover File Shares",
+ "url": "https://thedfirreport.com/2023/01/23/sharefinder-how-threat-actors-discover-file-shares/",
+ "published": "2023-01-23",
+ "summary": "Many of our reports focus on adversarial Tactics, Techniques, and Procedures (TTPs) along with the tools associated with them. After gaining a foothold in an environment, one challenge for all threat actors is discovery. One common target for discovery is the enumeration of network shares. Network shares are common targets of an intrusion to facilitate […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Invoke-ShareFinder -CheckShareAccess -Verbose | Out-File -Encoding ascii C:\\ProgramData\\shares.txt\"",
+   "section": "What is Invoke-ShareFinder?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "IEX (New-Object Net.Webclient).DownloadString('http://127.0.0.1:10966/'); Invoke-ShareFinder -CheckShareAccess",
+   "section": "What is Invoke-ShareFinder?"
+  }
+ ]
+}

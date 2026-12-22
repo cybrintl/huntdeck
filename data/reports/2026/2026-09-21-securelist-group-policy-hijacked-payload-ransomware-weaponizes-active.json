@@ -1,0 +1,38 @@
+{
+ "id": "2026-09-21-securelist-group-policy-hijacked-payload-ransomware-weaponizes-active",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Group Policy hijacked: PAYLOAD ransomware weaponizes Active Directory GPO",
+ "url": "https://securelist.com/tr/payload-ransomware-via-group-policy/121335/",
+ "published": "2026-09-21",
+ "summary": "Kaspersky GERT experts dive into the technical incident analysis of PAYLOAD ransomware: an encryptionless, binary-less operation that abused Active Directory mechanisms for managing Group Policy Objects.",
+ "techniques": [
+  "T1078",
+  "T1133",
+  "T1562.004",
+  "T1685.005",
+  "T1070.001",
+  "T1685",
+  "T1489",
+  "T1490",
+  "T1562.001",
+  "T1068",
+  "T1078.002",
+  "T1484.001",
+  "T1686",
+  "T1491.001",
+  "T1531",
+  "T1005",
+  "T1071"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\legalnoticecaption",
+   "section": "The PAYLOAD GPO"
+  }
+ ]
+}

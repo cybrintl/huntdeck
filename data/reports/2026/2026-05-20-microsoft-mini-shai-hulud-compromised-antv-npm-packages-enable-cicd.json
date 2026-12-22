@@ -1,0 +1,89 @@
+{
+ "id": "2026-05-20-microsoft-mini-shai-hulud-compromised-antv-npm-packages-enable-cicd",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Mini Shai Hulud: Compromised @antv npm packages enable CI/CD credential theft",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/",
+ "published": "2026-05-20",
+ "summary": "Compromised @antv npm packages deploy the Mini Shai-Hulud payload to steal CI/CD secrets from Linux-based automation environments. The malware executes during npm install and targets credentials across GitHub, AWS, Kubernetes, Vault, npm, and 1Password platforms.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "This query searches for Node.js and npm activity involving install lifecycle behavior and relevant package references",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunt for potential compromise of through malicious npm packages",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunt for affected dependencies in your software inventory",
+   "tables": [
+    "DeviceTvmSoftwareInventory"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunt for suspicious outbound connection from python backdoor",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Searches for network connections initiated by Node.js or npm processes that reference package-related paths or commands",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "This query searches for package manifest or lockfile activity that might contain relevant dependency references",
+   "tables": [
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunt for post-compromise C2 activity",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Shai-Hulud npm supply-chain indicator observed inside a Kubernetes container",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo 'runner ALL=(ALL) NOPASSWD:ALL' > /mnt/runner",
+   "program": "echo",
+   "section": "Privilege escalation"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/sudoers.d",
+   "section": "Privilege escalation"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sudo sh -c \"echo '127.0.0.1 ' >> /etc/hosts\"",
+   "program": "sudo",
+   "section": "Privilege escalation"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "2026-04-21-securelist-lotus-wiper-a-new-threat-targeting-the-energy-and-utilities",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Lotus Wiper: a new threat targeting the energy and utilities sector",
+ "url": "https://securelist.com/tr/lotus-wiper/119472/",
+ "published": "2026-04-21",
+ "summary": "Kaspersky researchers analyze the attack chain of a highly destructive Lotus Wiper that can be linked to a targeted attack on the energy and utilities sector.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user %%a %randomPassword% /times:friday,01:00-02:00 /active:no",
+   "program": "net.exe",
+   "section": "BATs in the initial stage"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" /v CachedLogonsCount /t REG_SZ /d 0 /f",
+   "program": "reg.exe",
+   "section": "BATs in the initial stage"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo %%a|findstr /xr \"[1-9][0-9]* 0\" >nul && (",
+   "program": "echo",
+   "section": "BATs in the initial stage"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh interface set interface \"%%b\" DISABLE",
+   "program": "netsh.exe",
+   "section": "BATs in the initial stage"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "%MalwareFolder%\\robocopy.exe %SYSTEMDRIVE%\\%MalwareFolder%\\%SourceMirrorFolder% \"%%TargetFolder\" /MIR /B /r:0 /w:0 >>",
+   "program": "robocopy.exe",
+   "section": "BATs in the initial stage"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "%SYSTEMDRIVE%\\%MalwareFolder%\\fsutil.exe file createnew \"%SYSTEMDRIVE%\\DiskFillerFile\" %FreeDiskBytes%",
+   "program": "fsutil.exe",
+   "section": "BATs in the initial stage"
+  }
+ ]
+}

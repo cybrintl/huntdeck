@@ -1,0 +1,183 @@
+import { appendFile, readFile, readdir } from 'node:fs/promises'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+import { compose, type Brief, type Edition } from '../editorial/compose.ts'
+import { chooseEdition, type PastBrief } from '../editorial/editor.ts'
+import { modelConfig, summarizeReport } from '../editorial/llm.ts'
+import { lintFile, lintProse, plainTypography } from '../editorial/style.ts'
+import { Extractor, artifactKey } from '../engine/extract.ts'
+import { Engine } from '../engine/verdict.ts'
+import { loadBriefs, saveBrief, type StoredBrief } from '../pipeline/briefs.ts'
+import { loadCorpus, syncCorpus } from '../pipeline/corpus.ts'
+import { articleHtml, get, loadSources } from '../pipeline/feeds.ts'
+import { ingest } from '../pipeline/ingest.ts'
+import { loadKnowledge } from '../pipeline/knowledge.ts'
+import { buildBehaviours, summarize, updateLedger } from '../pipeline/ledger.ts'
+import { publishSummary, syndicate, type Site } from '../pipeline/publish.ts'
+import { parseReport } from '../pipeline/report.ts'
+import { related } from '../pipeline/related.ts'
+import { loadLedger, loadReports, saveLedger, slugify } from '../pipeline/store.ts'
+
+const HELP = `huntdeck <command>
+
+  check <file | url | ->    Replay a report's tradecraft against public Sigma rules
+      --json                Machine-readable output
+  corpus                    Download the rule repositories (needs git)
+  ingest [--pages n]        Read the configured feeds and store new reports
+  daily [--date d] [--force]  Update the ledger and write today's brief
+  publish                   Send the newest brief to the configured platforms
+  site                      Build the static site into dist/
+  lint                      Check briefs and notes against the house style
+`
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    json: { type: 'boolean' }, force: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    pages: { type: 'string' }, date: { type: 'string' },
+  },
+})
+
+export const loadSite = async (): Promise<Site> => JSON.parse(await readFile('config/site.json', 'utf8')) as Site
+
+async function check(target: string | undefined): Promise<void> {
+  if (!target) throw new Error('check needs a file, a URL or - for standard input')
+  let input: string
+  if (target === '-') {
+    const chunks: Buffer[] = []
+    for await (const chunk of process.stdin) chunks.push(chunk as Buffer)
+    input = Buffer.concat(chunks).toString('utf8')
+  } else input = /^https?:\/\//.test(target) ? articleHtml(await get(target)) : await readFile(target, 'utf8')
+
+  const corpus = await loadCorpus()
+  const engine = new Engine(corpus.rules)
+  const isHtml = /<(?:p|div|pre|code|article|body)[\s>]/i.test(input)
+  // Plain text is a list of lines, each of which may be a command.
+  const blocks = isHtml ? parseReport(input).blocks
+    : input.split(/\r?\n/).map(text => ({ text, form: 'inline' as const, heading: '' }))
+  const results = new Extractor(corpus.programs).extract(blocks).map(artifact => ({
+    artifact, key: artifactKey(artifact), verdict: engine.judge(artifact), related: related(artifact, corpus.references),
+  }))
+  if (values.json) { console.log(JSON.stringify(results, null, 2)); return }
+  if (!results.length) { console.log('Nothing replayable found.'); return }
+  for (const { artifact, verdict, related: links } of results) {
+    console.log(`\n${verdict.outcome.toUpperCase().padEnd(13)}${artifact.raw}`)
+    for (const hit of verdict.hits.slice(0, 5)) console.log(`${' '.repeat(13)}fires    ${hit.title} [${hit.level}] ${hit.path}`)
+    for (const rule of verdict.depends.slice(0, 3)) console.log(`${' '.repeat(13)}depends  ${rule.title}, needs ${rule.needs?.join(', ')}`)
+    for (const rule of verdict.near.slice(0, 2)) {
+      const test = rule.expected[0]!
+      console.log(`${' '.repeat(13)}nearest  ${rule.title}, wants ${test.field} ${test.op} ${test.values.slice(0, 3).join(test.every ? ' and ' : ' or ')}`)
+    }
+    if (verdict.outcome !== 'fires') for (const link of links) console.log(`${' '.repeat(13)}see also ${link.source}: ${link.title.slice(0, 90)}`)
+  }
+  const tally = Object.entries(Object.groupBy(results, r => r.verdict.outcome)).map(([k, v]) => `${v!.length} ${k}`)
+  console.log(`\n${results.length} artifacts against ${corpus.rules.length} rules: ${tally.join(', ')}`)
+}
+
+async function runIngest(): Promise<void> {
+  const corpus = await loadCorpus()
+  const results = await ingest(await loadSources(), new Extractor(corpus.programs), Number(values.pages ?? 1))
+  for (const r of results) console.log(`${r.source.padEnd(16)}${r.status.padEnd(8)}${r.items} items, ${r.kept} kept${r.error ? ` (${r.error})` : ''}`)
+  if (results.every(r => r.status === 'failed')) throw new Error('every source failed')
+}
+
+async function daily(): Promise<void> {
+  const today = values.date ?? new Date().toISOString().slice(0, 10)
+  const [corpus, allReports, knowledge, site, ledger, briefs] = await Promise.all([
+    loadCorpus(), loadReports(), loadKnowledge(), loadSite(), loadLedger(), loadBriefs(),
+  ])
+  const reports = allReports.filter(report => report.published <= today)
+  const engine = new Engine(corpus.rules)
+  const behaviours = buildBehaviours(reports, engine, corpus)
+  const transitions = updateLedger(ledger, behaviours, corpus, today)
+  await saveLedger(ledger)
+  const stats = summarize(behaviours.values(), reports, corpus.rules.length)
+  console.log(`ledger: ${stats.behaviours} behaviors, ${JSON.stringify(stats.outcomes)}, ${transitions.length} changed`)
+
+  if (briefs.some(brief => brief.date === today) && !values.force) { console.log(`brief for ${today} exists`); return }
+  const past: PastBrief[] = briefs.filter(brief => brief.date < today)
+  const context = { date: today, site, rules: corpus.rules.length, sigmaCommit: corpus.commits.sigma!, knowledge }
+  let edition: Edition | null = null
+  let brief: Brief | undefined
+  // A rejected brief is reported and skipped, so one bad subject cannot block the days after it.
+  for (let attempt = 0; attempt < 4 && !brief; attempt++) {
+    edition = chooseEdition({ today, reports, behaviours, transitions: attempt ? [] : transitions, past, rules: corpus.rules.length })
+    if (!edition) break
+    if ('report' in edition) edition.summary = await summary(edition)
+    const draft = compose(edition, context)
+    const title = 'report' in edition ? draft.title.replace(plainTypography(edition.report.title), 'this report') : draft.title
+    const problems = lintProse(`${title}.\n\n${draft.description}\n\n${draft.body}`)
+    if (!problems.length) { brief = draft; break }
+    console.log(`::warning::brief rejected by house style: ${draft.title}: ${problems.map(p => `${p.rule}: ${p.excerpt}`).join('; ')}`)
+    past.push({ date: today, type: edition.type, reports: draft.reports, programs: draft.programs })
+  }
+  if (!edition || !brief) { console.log('nothing worth publishing today'); return }
+
+  const stored: StoredBrief = {
+    slug: `${today}-${slugify(brief.title)}`, title: brief.title, date: today, type: edition.type,
+    description: brief.description, tags: brief.tags, reports: brief.reports, programs: brief.programs,
+    assisted: 'summary' in edition && Boolean(edition.summary), sigma: corpus.commits.sigma!, body: brief.body,
+  }
+  console.log(`wrote ${await saveBrief(stored)}`)
+}
+
+/** Any failure here means the brief quotes the publisher's own description instead. */
+async function summary(edition: Extract<Edition, { report: unknown }>): Promise<string | undefined> {
+  const config = modelConfig()
+  if (!config) return undefined
+  try {
+    const { narrative } = parseReport(articleHtml(await get(edition.report.url)))
+    if (narrative.length < 800) return undefined
+    const result = await summarizeReport(edition.report, narrative, config)
+    if ('text' in result) return result.text
+    console.warn(`summary rejected: ${result.rejected.slice(0, 5).join('; ')}`)
+  } catch (error) { console.warn(`summary unavailable: ${(error as Error).message}`) }
+  return undefined
+}
+
+async function publish(): Promise<void> {
+  const [brief] = await loadBriefs()
+  const site = await loadSite()
+  const today = new Date().toISOString().slice(0, 10)
+  if (!brief || (brief.date !== today && !values.force)) { console.log('no brief for today'); return }
+  const results = await syndicate(brief, site)
+  const report = publishSummary(brief, site, results)
+  console.log(report)
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report)
+  if (results.some(result => result.status === 'failed')) process.exitCode = 1
+}
+
+async function lint(): Promise<void> {
+  const files = [
+    ...(await readdir('content/briefs').catch(() => [])).map(file => path.join('content/briefs', file)),
+    ...(await readdir('knowledge')).map(file => path.join('knowledge', file)),
+    ...(await readdir('content/pages')).map(file => path.join('content/pages', file)),
+    'README.md', 'CONTRIBUTING.md', 'docs/OPERATIONS.md', 'docs/ATTRIBUTION.md',
+  ]
+  let failed = 0
+  for (const file of files) {
+    for (const issue of lintFile(file, await readFile(file, 'utf8'))) {
+      failed++
+      console.error(`${file}: ${issue.rule}: ${issue.excerpt}`)
+    }
+  }
+  console.log(`${files.length} files checked, ${failed} ${failed === 1 ? 'issue' : 'issues'}`)
+  if (failed) process.exitCode = 1
+}
+
+const [command, target] = positionals
+try {
+  switch (values.help ? undefined : command) {
+    case 'check': await check(target); break
+    case 'corpus': await syncCorpus(); console.log(`${(await loadCorpus()).rules.length} rules compiled`); break
+    case 'ingest': await runIngest(); break
+    case 'daily': await daily(); break
+    case 'publish': await publish(); break
+    case 'site': await (await import('../site/build.ts')).buildSite(); break
+    case 'lint': await lint(); break
+    default: console.log(HELP); if (command && !values.help) process.exitCode = 1
+  }
+} catch (error) {
+  console.error(`huntdeck: ${(error as Error).message}`)
+  process.exitCode = 1
+}

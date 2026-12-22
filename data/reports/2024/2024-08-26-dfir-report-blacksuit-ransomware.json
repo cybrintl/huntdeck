@@ -1,0 +1,108 @@
+{
+ "id": "2024-08-26-dfir-report-blacksuit-ransomware",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "BlackSuit Ransomware",
+ "url": "https://thedfirreport.com/2024/08/26/blacksuit-ransomware/",
+ "published": "2024-08-26",
+ "summary": "Key Takeaways In December 2023, we observed an intrusion that started with the execution of a Cobalt Strike beacon and ended in the deployment of BlackSuit ransomware. The threat actor leveraged various tools, including Sharphound, Rubeus, SystemBC, Get-DataInfo.ps1, Cobalt Strike, and ADFind, along with built-in system tools. Command and control traffic was proxied through CloudFlare […]",
+ "techniques": [
+  "T1548",
+  "T1560",
+  "T1558.004",
+  "T1486",
+  "T1069.002",
+  "T1482",
+  "T1490",
+  "T1558.003",
+  "T1003.001",
+  "T1204.002",
+  "T1112",
+  "T1059.001",
+  "T1055",
+  "T1090",
+  "T1547.001",
+  "T1021.001",
+  "T1018",
+  "T1518.001",
+  "T1569.002",
+  "T1021.002",
+  "T1518",
+  "T1082",
+  "T1071.001",
+  "T1059.003",
+  "T1550.002"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe windowstyle -hidden Command",
+   "program": "powershell.exe",
+   "section": "Registry Run Key"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
+   "section": "Modify Registry"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"domain admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"enterprise admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\taskmgr.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C All windows Import-Module ActiveDirectory Get-ADComputer -Filter {enabled -eq $true} -properties *|select Name, DNSHostName, OperatingSystem, LastLogonDate, IPv4Address | Export-CSV C:\\Users\\AllWindows.csv -NoTypeInformation -Encoding UTF8",
+   "program": "cmd.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C route print",
+   "program": "cmd.exe",
+   "section": "Windows Utilities"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\mmc.exe C:\\Windows\\system32\\dsa.msc",
+   "program": "mmc.exe",
+   "section": "Administrator Consoles"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\mmc.exe C:\\Windows\\System32\\gpedit.msc",
+   "program": "mmc.exe",
+   "section": "Administrator Consoles"
+  }
+ ]
+}

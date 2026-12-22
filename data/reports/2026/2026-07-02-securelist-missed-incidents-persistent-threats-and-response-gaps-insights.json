@@ -1,0 +1,60 @@
+{
+ "id": "2026-07-02-securelist-missed-incidents-persistent-threats-and-response-gaps-insights",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Missed incidents, persistent threats, and response gaps: Insights from compromise assessment projects",
+ "url": "https://securelist.com/compromise-assessment-findings-2025/120542/",
+ "published": "2026-07-02",
+ "summary": "Kaspersky Compromise Assessment specialists analyze trends from the service's 2025 projects and provide tips on how to enhance your organization's security.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_USERS\\*\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_USERS\\*\\Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32 -i <dll>",
+   "program": "regsvr32.exe",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic process call create",
+   "program": "wmic.exe",
+   "section": "Legitimate, yet suspicious: LoLBins and remote management tools"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "/bin/zsh -c -l source /Users/[REDACTED]/.claude/shell-snapshots/snapshot-zsh-[REDACTED].sh && eval 'ls -lh \"/Users/[REDACTED]/Documents/[REDACTED]/\"*.xlsx' \\\\< /dev/null && pwd -P >| /var/folders/[REDACTED]/claude-[REDACTED]",
+   "program": "zsh",
+   "truncated": true,
+   "section": "Common observations on root causes"
+  }
+ ]
+}

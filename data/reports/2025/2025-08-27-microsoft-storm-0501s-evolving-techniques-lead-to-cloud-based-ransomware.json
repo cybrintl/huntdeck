@@ -1,0 +1,58 @@
+{
+ "id": "2025-08-27-microsoft-storm-0501s-evolving-techniques-lead-to-cloud-based-ransomware",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Storm-0501’s evolving techniques lead to cloud-based ransomware",
+ "url": "https://www.microsoft.com/en-us/security/blog/2025/08/27/storm-0501s-evolving-techniques-lead-to-cloud-based-ransomware/",
+ "published": "2025-08-27",
+ "summary": "Financially motivated threat actor Storm-0501 has continuously evolved their campaigns to achieve sharpened focus on cloud-based tactics, techniques, and procedures (TTPs). While the threat actor has been known for targeting hybrid cloud environments, their primary objective has shifted from deploying on-premises endpoint ransomware to using cloud-based ransomware tactics.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "dentityLogonEvents",
+   "tables": [
+    "IdentityLogonEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "update Device",
+   "tables": [
+    "CloudAppEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Microsoft.Authorization",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Criticality check",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Criticality check",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc query sense",
+   "program": "sc.exe",
+   "section": "On-premises activity"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc query windefend",
+   "program": "sc.exe",
+   "section": "On-premises activity"
+  }
+ ]
+}

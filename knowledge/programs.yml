@@ -1,0 +1,217 @@
+# Analyst notes used in briefs and on evidence pages.
+#
+# normal: what legitimate use looks like, so a hunter knows the baseline.
+# odd:    what separates intrusion use from that baseline.
+# ref:    vendor or project documentation for the program.
+#
+# The pipeline never writes to this file. Corrections are welcome.
+
+certutil.exe:
+  normal: Certificate enrollment, PKI administration and some software installers. On most workstations it runs rarely, and almost always from a management agent or an administrator's shell.
+  odd: A user-writable path in the arguments, a parent that is a script host or an installer running from Downloads, or a certificate being added to a trusted store outside a managed deployment.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/certutil
+netsh.exe:
+  normal: Network troubleshooting, VPN clients and firewall management by endpoint agents.
+  odd: Wireless profile listing on a machine that has no open support case, port proxies, and firewall changes issued from a script host.
+  ref: https://learn.microsoft.com/windows-server/networking/technologies/netsh/netsh
+schtasks.exe:
+  normal: Software updaters and management tools create tasks in volume, usually with a consistent name and a signed binary as the action.
+  odd: Tasks that run as SYSTEM from ProgramData, Temp or a user profile, a create followed by a run and a delete within minutes, and vendor-style names whose action is not that vendor's binary.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/schtasks
+powershell.exe:
+  normal: Administration, configuration management and logon scripts. Most environments have a small number of recurring command lines that account for nearly all volume.
+  odd: Hidden windows, bypassed execution policy and remote content in the same command line, or a parent such as explorer.exe, an Office application or a browser.
+  ref: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+pwsh.exe:
+  normal: PowerShell 7 on developer and administrator machines. It is absent from a default Windows installation.
+  odd: Any use on a host where nobody installed it.
+  ref: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_pwsh
+cmd.exe:
+  normal: Installers, agents and build tools start it all day, so volume alone means nothing.
+  odd: The parent process and whatever runs next say more than the command does.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/cmd
+rundll32.exe:
+  normal: Control Panel items, printer dialogs and driver setup, nearly always with a DLL under System32.
+  odd: A DLL in a user-writable directory, an export called by ordinal, a file without a .dll extension, or no arguments at all.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/rundll32
+regsvr32.exe:
+  normal: Installers registering COM components from Program Files.
+  odd: Remote scriptlets, silent registration from a user profile, and network connections made by the process.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/regsvr32
+mshta.exe:
+  normal: Very little on a modern network. A few legacy line-of-business applications still depend on it.
+  odd: Nearly every use that carries a URL or inline script.
+  ref: https://learn.microsoft.com/previous-versions/ms536471(v=vs.85)
+msiexec.exe:
+  normal: Every MSI installation. Volume is high during patch windows.
+  odd: Packages fetched from a URL, quiet installs started by a user process, and remote management tools arriving outside the approved deployment route.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/msiexec
+wmic.exe:
+  normal: Inventory scripts and older management tooling. Microsoft has deprecated it, so the baseline shrinks with each Windows release.
+  odd: Process creation on a remote node, security product enumeration, and shadow copy deletion.
+  ref: https://learn.microsoft.com/windows/win32/wmisdk/wmic
+reg.exe:
+  normal: Logon scripts and installers.
+  odd: Hive exports, edits to Run keys or security product settings, and anything started from a web server or database process.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/reg
+sc.exe:
+  normal: Installers and administrators managing services by name.
+  odd: A new service whose binary sits in a user-writable path, or a stop and disable aimed at security tooling. Queries against security services are often the step before that.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/sc-create
+net.exe:
+  normal: Drive mappings in logon scripts and help desk work.
+  odd: Several account, group and domain queries from one session within a few minutes, or group membership changes made from a host that is not used for administration.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/net-user
+nltest.exe:
+  normal: Domain administrators checking trust and secure channel state.
+  odd: Any use from a workstation, in particular soon after an email or browser-borne execution.
+  ref: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)
+vssadmin.exe:
+  normal: Backup software, on servers, on a schedule.
+  odd: Deletion of shadow copies. Treat it as a live incident until shown otherwise.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/vssadmin
+wbadmin.exe:
+  normal: Windows Server Backup jobs.
+  odd: Catalog or backup deletion, and backups of domain controllers written to an unusual location.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/wbadmin
+bcdedit.exe:
+  normal: Rare outside imaging and driver debugging.
+  odd: Recovery disabled, boot failures ignored, or safe mode configured, most often within seconds of other recovery tampering.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/bcdedit
+wevtutil.exe:
+  normal: Log collection agents and support scripts that query or export logs.
+  odd: A clear operation. Windows records it as event 1102 for the Security log and 104 for others, so the act itself leaves a trace.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/wevtutil
+bitsadmin.exe:
+  normal: Close to none. Software that uses BITS talks to the service directly.
+  odd: Any transfer job created from the command line.
+  ref: https://learn.microsoft.com/windows/win32/bits/bitsadmin-tool
+curl.exe:
+  normal: Developer machines and some agents. It ships with Windows, so its presence means nothing.
+  odd: Output written to ProgramData, Temp or Public, uploads by POST or PUT, and use by accounts that do not write code.
+  ref: https://curl.se/docs/manpage.html
+curl:
+  normal: Package installation, health checks and developer work. Volume is high on build hosts and in containers.
+  odd: Output written to /tmp, /dev/shm or a hidden path, uploads, disabled certificate checks, and a web service account as the user.
+  ref: https://curl.se/docs/manpage.html
+wget:
+  normal: Provisioning scripts and package builds.
+  odd: Direct IP addresses, uncommon ports, and a web or application service account as the parent.
+  ref: https://www.gnu.org/software/wget/manual/wget.html
+wscript.exe:
+  normal: Logon scripts and legacy business automation from known paths.
+  odd: Script files in Downloads, Temp or an archive extraction folder.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/wscript
+cscript.exe:
+  normal: Administrative scripts, license checks and printer management.
+  odd: Script files in user-writable folders, and non-standard file extensions passed with an explicit engine.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/cscript
+node.exe:
+  normal: Developer machines, build agents and applications that bundle their own runtime.
+  odd: A runtime dropped into a user profile, or inline code passed with -e on a machine with no development role.
+  ref: https://nodejs.org/api/cli.html
+node:
+  normal: Developer machines, build agents and application servers.
+  odd: A script launched from a package directory during installation, in particular one that goes on to open network connections or read credential files.
+  ref: https://nodejs.org/api/cli.html
+npm:
+  normal: Dependency installation on developer and build hosts.
+  odd: Install scripts that start a shell, a downloader or a second runtime.
+  ref: https://docs.npmjs.com/cli/using-npm/scripts
+python3:
+  normal: System tooling, automation and data work.
+  odd: Scripts in temporary directories, inline code, and offensive tool names in the arguments.
+  ref: https://docs.python.org/3/using/cmdline.html
+dscl:
+  normal: Device management agents and administrators working with local directory records on macOS.
+  odd: Password validation with -authonly from a process that is not part of the login system. Stealers use it to check a password the victim has just typed.
+  ref: https://ss64.com/mac/dscl.html
+osascript:
+  normal: Automation by administrators and a modest number of signed applications.
+  odd: Dialogs that ask for a password, inline scripts, and a parent that is a shell started by curl.
+  ref: https://ss64.com/mac/osascript.html
+xattr:
+  normal: Developer tooling.
+  odd: Removal of the quarantine attribute from something downloaded moments earlier.
+  ref: https://ss64.com/mac/xattr.html
+launchctl:
+  normal: Installers and management agents loading signed launch items.
+  odd: A plist that was written to a LaunchAgents folder seconds before by a shell or script interpreter.
+  ref: https://ss64.com/mac/launchctl.html
+chmod:
+  normal: Every package install and deployment script uses it.
+  odd: Execute permission added to a file in /tmp, /dev/shm or /var/tmp that was downloaded just before.
+  ref: https://man7.org/linux/man-pages/man1/chmod.1.html
+sh:
+  normal: Shells start all day on any Unix host, so volume alone means nothing.
+  odd: A shell whose parent is a web server, a database or a package manager deserves a look.
+  ref: https://man7.org/linux/man-pages/man1/sh.1p.html
+bash:
+  normal: Shells start all day on any Unix host, so volume alone means nothing.
+  odd: A shell whose parent is a web server, a database or a package manager deserves a look.
+  ref: https://www.gnu.org/software/bash/manual/bash.html
+nohup:
+  normal: Administrators and deployment scripts keeping long jobs alive.
+  odd: A payload in a temporary directory with output sent to /dev/null.
+  ref: https://man7.org/linux/man-pages/man1/nohup.1.html
+base64:
+  normal: Scripting and certificate handling.
+  odd: Decoded output piped to a shell or written under a web root.
+  ref: https://man7.org/linux/man-pages/man1/base64.1.html
+echo:
+  normal: Every script uses it, usually as a shell builtin that leaves no process event at all.
+  odd: Look for the file it writes to. File telemetry is the better source here.
+  ref: https://man7.org/linux/man-pages/man1/echo.1.html
+psexec.exe:
+  normal: Some administrators still depend on it, from a small and knowable set of hosts.
+  odd: A source host outside that set, or a renamed service binary on the target.
+  ref: https://learn.microsoft.com/sysinternals/downloads/psexec
+rclone.exe:
+  normal: Uncommon in corporate networks outside a few backup workflows.
+  odd: A config file in a temporary folder, a renamed binary, or large outbound volume soon after archive creation.
+  ref: https://rclone.org/commands/
+ntdsutil.exe:
+  normal: Domain controller maintenance, by hand, a few times a year.
+  odd: Creation of installation media. It produces a copy of the directory database.
+  ref: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc753343(v=ws.11)
+zsh:
+  normal: The default macOS shell, started by every terminal session and many installers.
+  odd: Inline commands from a process that is not a terminal, in particular when they start something under a Library folder.
+  ref: https://zsh.sourceforge.io/Doc/
+wt.exe:
+  normal: Windows Terminal, installed under Program Files\WindowsApps and started by people.
+  odd: A copy anywhere else, or terminal options that hide the window.
+  ref: https://learn.microsoft.com/windows/terminal/command-line-arguments
+mstsc.exe:
+  normal: Administrators and support staff opening Remote Desktop sessions from their own workstations or a jump host.
+  odd: The /restrictedadmin switch signs in with the credentials of the current session and asks for no password, so a stolen NTLM hash is enough. Look for it on servers, and compare the target's logon events with the account that was expected.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/mstsc
+ssh.exe:
+  normal: Developers and administrators connecting to Linux hosts. Current Windows versions include the client.
+  odd: A -R or -D option opens a tunnel. On a server, with an external address as the target, it can carry Remote Desktop out of the network.
+  ref: https://learn.microsoft.com/windows-server/administration/openssh/openssh-overview
+taskkill.exe:
+  normal: Installers and updaters stopping their own processes, one or two at a time.
+  odd: A list of security, backup and database processes ended within seconds. That pattern often comes just before encryption.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/taskkill
+icacls.exe:
+  normal: Installers and administrators setting permissions on application folders.
+  odd: Permissions granted to everyone across a whole drive, or ownership changed on files that an intruder has just collected.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/icacls
+attrib.exe:
+  normal: Rare on workstations outside old logon scripts.
+  odd: Hidden and system attributes set on files in a user profile, ProgramData or Public.
+  ref: https://learn.microsoft.com/windows-server/administration/windows-commands/attrib
+7z.exe: &archive
+  normal: Users and backup scripts compressing their own files.
+  odd: An archive built from a file share or from discovery output, by an account that does not own the data, shortly before an outbound transfer.
+  ref: https://7-zip.org/faq.html
+7za.exe: *archive
+winrar.exe:
+  normal: Users opening and creating archives by hand.
+  odd: Command-line use against a file share, by an account that does not own the data, shortly before an outbound transfer.
+  ref: https://www.win-rar.com/
+explorer.exe:
+  normal: The Windows shell. It rarely starts with a remote path as its argument.
+  odd: An administrative share such as C$ opened from an interactive session on a server. Match it with network logons on the target.
+  ref: https://learn.microsoft.com/troubleshoot/windows-server/networking/problems-administrative-shares-missing

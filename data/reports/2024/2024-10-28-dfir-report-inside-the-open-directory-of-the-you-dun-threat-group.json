@@ -1,0 +1,50 @@
+{
+ "id": "2024-10-28-dfir-report-inside-the-open-directory-of-the-you-dun-threat-group",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Inside the Open Directory of the “You Dun” Threat Group",
+ "url": "https://thedfirreport.com/2024/10/28/inside-the-open-directory-of-the-you-dun-threat-group/",
+ "published": "2024-10-28",
+ "summary": "Key Takeaways The DFIR Report Services Reports such as this one are part of our All Intel service and are categorized as Threat Actor Insights. Private Threat Briefs: Over 20 private DFIR reports annually. Threat Feed: Focuses on tracking Command and Control frameworks like Cobalt Strike, Metasploit, Sliver, etc. All Intel: Includes everything from Private Threat […]",
+ "techniques": [
+  "T1071",
+  "T1486",
+  "T1068",
+  "T1190",
+  "T1105",
+  "T1595.002",
+  "T1071.001",
+  "T1595.003"
+ ],
+ "cves": [
+  "CVE-2014-4113",
+  "CVE-2015-1701",
+  "CVE-2016-0051",
+  "CVE-2020-0796",
+  "CVE-2021-1675",
+  "CVE-2021-25003"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%windir%\\syswow64\\rundll32.exe",
+   "section": "Command and Control"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -o f8x https://f8x.io/",
+   "program": "curl",
+   "section": "Infrastructure"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "bash f8x -viper",
+   "program": "bash",
+   "section": "Infrastructure"
+  }
+ ]
+}

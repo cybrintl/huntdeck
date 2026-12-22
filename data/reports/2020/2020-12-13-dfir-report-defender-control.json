@@ -1,0 +1,34 @@
+{
+ "id": "2020-12-13-dfir-report-defender-control",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Defender Control",
+ "url": "https://thedfirreport.com/2020/12/13/defender-control/",
+ "published": "2020-12-13",
+ "summary": "Defender Control is a free software utility we’ve come across in various intrusions. The creators describe it by saying the following: What is certain however is that it [Windows Defender] will annoy users who want to disable it permanently on the computer they are working on. Defender Control is a small Portable freeware which will […]",
+ "techniques": [
+  "T1562.001"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
+   "section": "Defense Evasion – T1562.001"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Services\\WinDefend\\Start",
+   "section": "Defense Evasion – T1562.001"
+  }
+ ]
+}

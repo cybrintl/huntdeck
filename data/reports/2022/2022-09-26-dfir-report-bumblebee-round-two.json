@@ -1,0 +1,134 @@
+{
+ "id": "2022-09-26-dfir-report-bumblebee-round-two",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "BumbleBee: Round Two",
+ "url": "https://thedfirreport.com/2022/09/26/bumblebee-round-two/",
+ "published": "2022-09-26",
+ "summary": "In this intrusion from May 2022, the threat actors used BumbleBee as the initial access vector. BumbleBee has been identified as an initial access vector utilized by several ransomware affiliates. In this intrusion, we see the threat actor use BumbleBee to deploy Cobalt Strike and Meterpreter. The threat actor then used RDP and SMB to […]",
+ "techniques": [
+  "T1553.005",
+  "T1204",
+  "T1218.011",
+  "T1036",
+  "T1136.001",
+  "T1003.001",
+  "T1560.001",
+  "T1560",
+  "T1569.002",
+  "T1057",
+  "T1016",
+  "T1482",
+  "T1069.002",
+  "T1021.002",
+  "T1570",
+  "T1021.001",
+  "T1071.001",
+  "T1219",
+  "T1055"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "https://github.com/The-DFIR-Report/Sigma-Rules/blob/main/14373/bumblebee_wmiprvse_execution_pattern.yaml",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\System32\\rundll32.exe\" tamirlan.dll,EdHVntqdWt",
+   "program": "rundll32.exe",
+   "section": "Initial Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user sql_admin P@ssw0rd! /add",
+   "program": "net.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup Administrators sql_admin /ADD",
+   "program": "net.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\programdata\\procdump64.exe -accepteula -ma lsass.exe C:\\programdata\\lsass.dmp",
+   "program": "procdump64.exe",
+   "section": "ProcDump"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C ipconfig /all",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C nltest /dclist:",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C nltest /domain_trusts",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"domain admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C af.exe -sc",
+   "program": "cmd.exe",
+   "section": "AdFind"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C af.exe -gcb -sc",
+   "program": "cmd.exe",
+   "section": "AdFind"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\programdata\\lsass.dmp",
+   "section": "Collection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C 7za.exe a -tzip -mx5 c:\\programdata\\lsass.zip c:\\programdata\\lsass.dmp",
+   "program": "cmd.exe",
+   "section": "Collection"
+  }
+ ]
+}
