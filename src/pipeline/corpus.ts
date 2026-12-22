@@ -12,7 +12,7 @@ const run = promisify(execFile)
 
 export const CORPUS_DIR = '.cache/corpus'
 
-export interface Repository { id: string; name: string; url: string; branch: string; paths: string[] }
+export interface Repository { id: string; name: string; url: string; branch: string; paths: string[]; patterns?: true }
 
 export const REPOSITORIES: Repository[] = [
   { id: 'sigma', name: 'SigmaHQ', url: 'https://github.com/SigmaHQ/sigma', branch: 'master',
@@ -23,11 +23,14 @@ export const REPOSITORIES: Repository[] = [
     paths: ['detections/endpoint'] },
   { id: 'hearth', name: 'THOR Collective HEARTH', url: 'https://github.com/THORCollective/HEARTH', branch: 'main',
     paths: ['Flames', 'Embers', 'Alchemy'] },
+  // Solutions also holds packages and images, so only the query files are fetched.
+  { id: 'microsoft', name: 'Microsoft Sentinel', url: 'https://github.com/Azure/Azure-Sentinel', branch: 'master', patterns: true,
+    paths: ['/Detections/**/*.yaml', '/Hunting Queries/**/*.yaml', '/Solutions/*/Analytic Rules/*.yaml', '/Solutions/*/Hunting Queries/*.yaml'] },
 ]
 
 /** Published content we link to but do not evaluate. */
 export interface Reference {
-  source: 'elastic' | 'splunk' | 'hearth'
+  source: 'elastic' | 'splunk' | 'hearth' | 'microsoft'
   type: 'rule' | 'hunt'
   title: string
   url: string
@@ -61,7 +64,7 @@ export async function syncCorpus(): Promise<void> {
     await rm(target, { recursive: true, force: true })
     await run('git', ['clone', '-q', '--depth=1', '--filter=blob:none', '--sparse', '--branch', repository.branch,
       repository.url, target])
-    await run('git', ['-C', target, 'sparse-checkout', 'set', ...repository.paths], { maxBuffer: 1 << 26 })
+    await run('git', ['-C', target, 'sparse-checkout', 'set', ...(repository.patterns ? ['--no-cone'] : []), ...repository.paths], { maxBuffer: 1 << 26 })
     console.log(`corpus: ${repository.name}`)
   }
 }
@@ -169,6 +172,32 @@ async function hearthReferences(root: string): Promise<Reference[]> {
   return out
 }
 
+/** Tables that record programs, registry changes, files and scripts on a host. */
+const HOST_TABLES = /\b(?:device(?:process|registry|file|imageload|network)?events|securityevent|windowsevent|sysmonevent|syslog)\b/
+
+async function microsoftReferences(root: string): Promise<Reference[]> {
+  const byTitle = new Map<string, Reference>()
+  for (const folder of ['Detections', 'Hunting Queries', 'Solutions']) {
+    for await (const file of walk(path.join(root, folder), /\.yaml$/)) {
+      let doc: Record<string, any>
+      try { doc = parseYaml(await readFile(file, 'utf8')) } catch { continue }
+      // Comments would let a query match on words it does not test.
+      const terms = String(doc?.query ?? '').replace(/(^|\s)\/\/.*$/gm, '$1').toLowerCase()
+      if (!doc?.name || !HOST_TABLES.test(terms) || byTitle.has(doc.name)) continue
+      const relative = path.relative(root, file).split(path.sep)
+      byTitle.set(doc.name, {
+        source: 'microsoft',
+        type: relative.some(part => part === 'Hunting Queries') ? 'hunt' : 'rule',
+        title: String(doc.name).trim(),
+        url: `https://github.com/Azure/Azure-Sentinel/blob/master/${relative.map(encodeURIComponent).join('/')}`,
+        techniques: techniquesIn(JSON.stringify(doc.relevantTechniques ?? '')),
+        terms,
+      })
+    }
+  }
+  return [...byTitle.values()]
+}
+
 export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DIR): Promise<Corpus> {
   const commits: Record<string, string> = {}
   for (const { id } of REPOSITORIES) {
@@ -190,6 +219,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
     ...await elasticReferences(path.join(base, 'elastic')),
     ...await splunkReferences(path.join(base, 'splunk')),
     ...await hearthReferences(path.join(base, 'hearth')),
+    ...await microsoftReferences(path.join(base, 'microsoft')),
   ]
   const corpus: Corpus = { commits, rules, references, programs: programsIn(rules), skipped }
   await mkdir('.cache', { recursive: true })

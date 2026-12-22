@@ -9,6 +9,7 @@ import type { Outcome, RuleRef } from '../engine/types.ts'
 import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, type StoredBrief } from '../pipeline/briefs.ts'
 import { loadCorpus } from '../pipeline/corpus.ts'
+import { loadTranslations, type Translations } from '../pipeline/kql.ts'
 import { loadKnowledge, type Knowledge } from '../pipeline/knowledge.ts'
 import { buildBehaviours, isTracked, summarize, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
@@ -60,12 +61,23 @@ function ruleItem(rule: RuleRef, commit: string, extra = ''): string {
   return `<li>${link(ruleUrl(rule, commit), plainTypography(rule.title))}, ${rule.level}, created ${rule.date}, by ${escape(rule.author)}${extra}</li>`
 }
 
-function behaviourPage(b: Behaviour, knowledge: Knowledge, commit: string, since: string | undefined): Page {
+/** Translated rules, with a warning where the translation shares the gap. */
+function kqlSection({ verdict }: Behaviour, translations: Translations): string {
+  const missed = !verdict.hits.length
+  const rules = (missed ? [...verdict.depends, ...verdict.near].slice(0, 1) : verdict.hits.slice(0, 3)).filter(rule => translations[rule.id])
+  if (!rules.length) return ''
+  return `<h2>${missed ? 'The nearest rule in KQL' : 'The same rules in KQL'}</h2><p>For Microsoft Defender XDR, translated from Sigma by <a href="https://github.com/AttackIQ/pySigma-backend-kusto">pySigma</a>. ${missed
+    ? `<strong>${verdict.depends.length ? 'Whether it matches is as undecided as the rule itself.' : 'It does not match the text above.'}</strong> A translation has the same gap as its rule, so treat it as a starting point.`
+    : 'Test it on your own data before turning it into an alert.'}</p>${rules.map(rule =>
+    `<details><summary>${escape(plainTypography(rule.title))}</summary><pre><code>${escape(translations[rule.id]!)}</code></pre></details>`).join('')}`
+}
+
+function behaviourPage(b: Behaviour, knowledge: Knowledge, commit: string, since: string | undefined, translations: Translations): Page {
   const { verdict, artifact } = b
   const note = knowledge.program(artifact)
   const telemetry = knowledge.telemetry(artifact)
   const section = (title: string, items: string[]): string => (items.length ? `<h2>${title}</h2><ul>${items.join('')}</ul>` : '')
-  const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH' }
+  const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH', microsoft: 'Microsoft KQL' }
   const meaning: Record<Outcome, string> = {
     fires: 'At least one public Sigma rule meant for alerting is true for this text.',
     weak: 'Only a hunting rule, or one of low or informational level, is true for this text.',
@@ -84,6 +96,7 @@ ${section('Rules that fire', verdict.hits.slice(0, 15).map(rule => ruleItem(rule
 ${section('Undecided rules', verdict.depends.map(rule => ruleItem(rule, commit, `. Needs ${escape((rule.needs ?? []).join(', '))}`)))}
 ${section('Nearest rules, and what they want', verdict.near.map(rule => ruleItem(rule, commit, `. ${rule.expected.map(test => `Wants <code>${escape(test.field)}</code> ${test.op} ${test.values.slice(0, 4).map(value => `<code>${escape(value)}</code>`).join(test.every ? ' and ' : ' or ')}${test.values.length > 4 ? ' and more' : ''}`).join('. ')}`)))}
 ${section('Only under a specific parent process', verdict.underParent.map(rule => ruleItem(rule, commit)))}
+${kqlSection(b, translations)}
 ${note ? `<h2>Program notes</h2><p><strong>Baseline.</strong> ${escape(note.normal)}</p><p><strong>Worth a look.</strong> ${escape(note.odd)} ${link(note.ref, 'Program documentation')}.</p>` : ''}
 ${telemetry ? `<h2>Where to look</h2><p>${escape(telemetry.what.replace(/^./, c => c.toUpperCase()))}.</p><ul>${telemetry.sources.map(source => `<li>${escape(source)}</li>`).join('')}</ul><p>${escape(telemetry.gap)}</p>` : ''}
 ${section('Published content that names the same thing', b.related.map(item => `<li>${names[item.source]} ${item.type}: ${link(item.url, plainTypography(item.title))}</li>`))}
@@ -120,9 +133,9 @@ ${items.join('\n')}
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
-    readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site),
+    readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(),
   ])
   const commit = corpus.commits.sigma!
   const behaviours = [...buildBehaviours(reports, new Engine(corpus.rules), corpus).values()]
@@ -156,10 +169,10 @@ export async function buildSite(): Promise<void> {
 <form id="filters" class="filters" hidden><label>Search<input name="q" type="search" autocomplete="off"></label><label>Verdict<select name="outcome"><option value="">All</option>${OUTCOMES.map(([o]) => `<option value="${o}">${o.replace(/^./, c => c.toUpperCase())}</option>`).join('')}</select></label><label>Platform<select name="platform"><option value="">All</option><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option></select></label><span class="meta" id="shown" role="status"></span></form>
 ${behaviourTable(tracked, 'behaviors')}`,
     },
-    ...tracked.map(b => behaviourPage(b, knowledge, commit, ledger.entries[b.key]?.since)),
+    ...tracked.map(b => behaviourPage(b, knowledge, commit, ledger.entries[b.key]?.since, translations)),
     ...reports.map(report => reportPage(report, behaviours)),
     {
-      path: 'replay/', title: 'Replay', script: 'replay.js', bodyAttributes: 'data-rules="../api/rules.json"',
+      path: 'replay/', title: 'Replay', script: 'replay.js', bodyAttributes: 'data-rules="../api/rules.json" data-kql="../api/kql.json"',
       description: 'Test your own command lines against public Sigma rules, in your browser.',
       body: `<h1>Replay your own</h1><p class="lede">Paste commands, registry paths or pipe names, one per line. The rules are downloaded to this page and evaluated here. Nothing you type is sent anywhere.</p>
 <label for="input">Commands<textarea id="input" spellcheck="false" autocapitalize="off">netsh wlan show profile
@@ -192,6 +205,10 @@ vssadmin delete shadows /all /quiet</textarea></label>
     write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html').map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),
     write('api/stats.json', JSON.stringify({ updated: ledger.updated, commits: corpus.commits, ...stats })),
     write('api/rules.json', JSON.stringify({ commit, programs: corpus.programs, rules: corpus.rules })),
+    write('api/kql.json', JSON.stringify({
+      commit, translatedBy: 'pySigma with the Kusto backend, Microsoft XDR pipeline',
+      rules: Object.fromEntries(corpus.rules.filter(rule => translations[rule.id]).map(rule => [rule.id, { title: rule.title, author: rule.author, path: rule.path, kql: translations[rule.id] }])),
+    })),
     write('api/behaviors.json', JSON.stringify(tracked.map(b => ({
       id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, text: b.artifact.raw,
       outcome: b.verdict.outcome, firstReported: b.firstReported, reports: b.reports.map(report => report.url),

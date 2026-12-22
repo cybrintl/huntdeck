@@ -4,7 +4,8 @@
   "sigma": "f76bd016a2a63de3c87ac88324b4a875ae137435",
   "elastic": "b7ce16ae68274ec093effcc7b041e7c8d92090f5",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
-  "hearth": "76a97deda65e483e3cf381825dc776bcd854cc0c"
+  "hearth": "76a97deda65e483e3cf381825dc776bcd854cc0c",
+  "microsoft": "d885cb5b50f9bdaba894d14ba5d82ea9da544ead"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {
