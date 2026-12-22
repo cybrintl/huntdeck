@@ -18,7 +18,7 @@ const TEMPLATE = /\bNTLM_HASH\b|\[?TARGET_DC_\w+|\bDomainControllerHostName\b|<d
 const CUT_OFF = new RegExp([
   String.raw`\b[A-Z]:Users`, String.raw`new-object\s+netwebclient`, String.raw`&&\s*\($`, String.raw`\s\+\s+chmod\b`, String.raw`\s\$\s+sudo\b`,
   String.raw`^Start-Process\s+-Verb\s+\w+$`, String.raw`-MethodName\s+Create$`, String.raw`;\s*curl(?:\.exe)?\s+-\w+$`, String.raw`\bqueryout$`,
-  String.raw`^(?:sudo\s+-S\s+)?(?:xattr|ditto)(?:\s+--?\w+)+$`, String.raw`^launchctl\s+bootstrap\s+\S+$`, String.raw`^\S*sh\s+-c\s+--\s+\w+$`,
+  String.raw`^(?:sudo\s+-S\s+)?(?:xattr|ditto)(?:\s+--?\w+)+$`, String.raw`^launchctl\s+bootstrap\s+(?:\S+|gui/\$\(id\s-u\))$`, String.raw`^\S*sh\s+-c\s+--\s+\w+$`,
   // A shell and its switches, once or nested, with nothing to run.
   String.raw`^(?:"?[^\s"]*\bcmd(?:\.exe)?"?(?:\s+/[a-z](?::\w+)?)*\s*)+$`, String.raw`^\S*sh(?:\s+--\w+)+$`,
 ].join('|'), 'i')

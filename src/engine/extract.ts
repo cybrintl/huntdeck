@@ -60,6 +60,8 @@ export class Extractor {
     this.programs = new Set(programs)
   }
 
+  knows(program: string): boolean { return this.programs.has(program) }
+
   private command(text: string, marked: boolean): Artifact | null {
     const line = text.replace(/^[\u2190-\u27bf\s]+/, '').replace(/\s*[\u2190-\u21ff].*$/, '').replace(/^(?:PS\s)?[A-Z]:\\[^>]*>\s*/, '').replace(/^[$#>]\s+/, '').trim()
     const tokens = tokenize(line)

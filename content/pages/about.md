@@ -8,7 +8,8 @@ HuntDeck does that comparison in public, every day, for public rules. It takes t
 
 - Read the daily brief and pick one gap to check in your own logs.
 - Check that the rules listed as firing are deployed. That is cheaper than a hunt and often finds more.
-- Paste commands from an internal incident into [Replay](https://cybrintl.github.io/huntdeck/replay/). It runs in your browser and sends nothing.
+- Paste commands from an internal incident into the [checker](https://cybrintl.github.io/huntdeck/check/). It runs in your browser and sends nothing.
+- Start from a [ready-made hunt](https://cybrintl.github.io/huntdeck/hunts/) and add its commands to your hunt list.
 - Pull the [JSON](https://cybrintl.github.io/huntdeck/api/behaviors.json) into your own backlog.
 - Run `huntdeck check` on a report the feeds do not cover.
 
@@ -16,7 +17,7 @@ HuntDeck does that comparison in public, every day, for public rules. It takes t
 
 It does not write detection rules or queries. Generated queries look right more often than they are right, and a wrong one costs an analyst a day. When a report ships queries, HuntDeck links to them at the source. The KQL it shows is a published Sigma rule, translated by a converter and tested in a Kusto engine.
 
-It does not rank vendors. A silent verdict says that a public rule set has no rule for one piece of text.
+It does not rank vendors. A "Missed" result says that a public rule set has no rule for one piece of text.
 
 ## Credits
 

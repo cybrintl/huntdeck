@@ -1,0 +1,136 @@
+# Hunt guides. Each one starts from a question a person can answer from logs.
+#
+# match: regular expression over reported commands. The site fills in the examples.
+# steps: what to do, in order.
+
+recovery-tampering:
+  title: Backups and recovery being destroyed
+  tactic: Impact
+  question: Did anyone delete shadow copies, backup catalogs or recovery settings?
+  why: Ransomware operators do this minutes before encryption, so a hit is often the last warning.
+  steps:
+    - List every run of vssadmin, wbadmin, bcdedit and wmic shadowcopy in the last 30 days.
+    - Remove the backup servers and the accounts that your backup software uses.
+    - For whatever is left, open the full process tree and check who started the parent.
+    - Look for the same command on other hosts within the same hour.
+  match: 'vssadmin.*(?:delete|resize)|wbadmin.*delete|shadowcopy|bcdedit.*(?:recoveryenabled|bootstatuspolicy|safeboot|loadoptions)|win32_shadowcopy'
+
+defense-tampering:
+  title: Security tools being switched off
+  tactic: Defense Impairment
+  question: Did anything disable Defender, the firewall or logging outside a planned change?
+  why: Intruders with administrator rights go after security tools early. The change itself is often easier to see than what follows.
+  steps:
+    - Pull registry writes under the Windows Defender policy key and the Start value of security services.
+    - Pull PowerShell activity that contains Set-MpPreference or Add-MpPreference.
+    - Compare the times with change tickets and with group policy updates.
+    - Treat a new exclusion for a user-writable folder as suspicious until someone explains it.
+  match: 'windows defender|wdfilter|wdboot|wdnis|mppreference|mpssvc|securityhealthservice|windefend|advfirewall.*(?:off|disable)|sysmon'
+
+credential-theft:
+  title: Passwords and hashes being collected
+  tactic: Credential Access
+  question: Did any process read LSASS, copy the SAM hive or export the domain database?
+  why: Credentials turn one compromised host into many. Several of these commands have almost no normal use.
+  steps:
+    - Search for reg save against SAM, SECURITY and SYSTEM, and for ntdsutil on domain controllers.
+    - Search for dump tools and for rundll32 with comsvcs.dll.
+    - Check who has set UseLogonCredential, which makes Windows keep plaintext passwords in memory.
+    - For each hit, list where that account logged on in the following day.
+  match: 'lsass|comsvcs|ntdsutil|ntds\.dit|sekurlsa|mimikatz|wdigest|(?:save|export)\s+"?hk(?:lm|ey_local_machine)\\(?:sam|security|system)\b|find-generic-password|cmdkey|procdump|secretsdump'
+
+domain-discovery:
+  title: Someone mapping the domain
+  tactic: Discovery
+  question: Which workstations asked about domain admins, trusts or every computer in the domain?
+  why: Users never need these answers. Administrators do, but from a small set of known hosts.
+  steps:
+    - Collect nltest, net group, AdFind and Get-AD commands by host and account.
+    - Drop the hosts your administrators work from.
+    - Look for several of these commands from one session within ten minutes.
+    - Check what started the session. A script host or a remote access tool is a bad sign.
+  match: 'nltest|adfind|net1?(?:\.exe)?\s+group\b.*(?:dom|admin)|get-ad(?:computer|user|group)|get-domain|dsquery|sharphound|bloodhound'
+
+remote-access:
+  title: Remote access tools and tunnels
+  tactic: Command and Control
+  question: Is remote access software or a tunnel running that nobody approved?
+  why: These tools are signed and legitimate, so antivirus stays quiet. The question is whether they belong on that host.
+  steps:
+    - Write down which remote access products your organization approves.
+    - Search process and service creation for all the others.
+    - Search ssh and plink for -R, -L and -D, and netsh for portproxy.
+    - Check how each finding was installed, and by whom.
+  match: 'anydesk|cloudflared|ngrok|rustdesk|screenconnect|meshagent|chisel|plink|splashtop|atera|gotoresolve|portproxy|\bssh(?:\.exe)?\s.*-[a-z]*[RD]\b|teamviewer|simplehelp|ekern'
+
+built-in-downloaders:
+  title: Files fetched with built-in tools
+  tactic: Command and Control
+  question: Which Windows tools downloaded something from the internet, and where did they put it?
+  why: Attackers use what is already installed, so nothing new has to land on the disk first.
+  steps:
+    - Search certutil, bitsadmin, mshta, msiexec, regsvr32 and curl for a URL in the command line.
+    - Search PowerShell for DownloadString, DownloadFile, Invoke-WebRequest and iwr.
+    - Sort by destination folder. Start with Temp, Public and ProgramData.
+    - Check whether the downloaded file ran afterwards.
+  match: '(?:certutil|bitsadmin|mshta|msiexec|regsvr32|curl|iwr|irm|invoke-webrequest|downloadstring|downloadfile|start-bitstransfer).*https?:'
+
+persistence:
+  title: Tasks and run keys that keep access
+  tactic: Persistence
+  question: Which scheduled tasks and run keys start something from a folder that users can write to?
+  why: This is still the most common way to survive a reboot, and it leaves a clear record.
+  steps:
+    - List new scheduled tasks and new values under the Run keys for the last 30 days.
+    - Keep those whose action sits in a user profile, ProgramData, Temp or Public.
+    - Keep those whose action is a script host, PowerShell or rundll32.
+    - Compare the names with the vendor they claim to be from.
+  match: 'schtasks.*[/-]create|currentversion\\run|new-scheduledtask|register-scheduledtask|launchctl.*(?:load|bootstrap)|crontab'
+
+data-staging:
+  title: Data packed up and sent out
+  tactic: Exfiltration
+  question: Did an account archive a file share, then upload something large?
+  why: Theft before encryption is now routine. The archive step happens on your own servers, where you can see it.
+  steps:
+    - Search for rclone, WinSCP and archive tools on file servers and domain controllers.
+    - Look for archive commands with volume splitting or a password.
+    - Match the time with outbound traffic from the same host.
+    - Look for rclone.conf files, which can name the destination.
+  match: 'rclone|winrar|\brar(?:\.exe)?"?\s+a\b|7za?(?:\.exe)?"?\s+a\b|winscp|megasync|compress-archive|filezilla|restic'
+
+lateral-movement:
+  title: Movement between hosts
+  tactic: Lateral Movement
+  question: Which hosts ran commands on other hosts, and is that part of their job?
+  why: Administration tools and intruders use the same channels. The source host tells them apart.
+  steps:
+    - Search for psexec, wmic with /node, and schtasks or sc aimed at a remote computer.
+    - Search service installs for PSEXESVC and for random service names.
+    - List the source hosts and remove the known management servers.
+    - Look for copies to an ADMIN$ or C$ share just before each remote command.
+  match: 'psexec|wmic.*\/node|\\admin\$|\\c\$|schtasks.*\/s\s|\bsc(?:\.exe)?\s+\\\\|invoke-command|enter-pssession|winrs|wmiexec|restrictedadmin'
+
+rundll32-user-folders:
+  title: DLLs run from user folders
+  tactic: Stealth
+  question: Did rundll32 or regsvr32 load anything from a folder that users can write to?
+  why: Most loaders arrive as a DLL. Legitimate software keeps its DLLs under System32 or Program Files.
+  steps:
+    - Collect rundll32 and regsvr32 command lines with the full path of the DLL.
+    - Drop System32, SysWOW64 and Program Files.
+    - Look closely at files without a .dll extension and at random-looking names.
+    - Check for network connections made by the same process.
+  match: '(?:rundll32|regsvr32)(?:\.exe)?"?\s.*(?:users|appdata|programdata|perflogs|public|temp)'
+
+macos-stealers:
+  title: Password stealers on macOS
+  tactic: Credential Access
+  question: Did a script on a Mac ask for a password, test it, and read the keychain?
+  why: The usual lure is a page that asks the user to paste a command into Terminal. Few organizations watch what happens next.
+  steps:
+    - Search for dscl with -authonly, which tests whether a password works.
+    - Search for osascript started by a shell, and for curl piped to a shell.
+    - Search for the quarantine attribute being removed with xattr.
+    - Check LaunchAgents and LaunchDaemons for files created within the same hour.
+  match: '\bdscl\b|osascript|find-generic-password|\bxattr\b|launchctl|launchagents|codesign|\bditto\b|dump-keychain'
