@@ -211,13 +211,6 @@
    "section": "Act 3: Deliberately stealthy on the third server"
   },
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "cmd /c if not exist \"<dir>\" mkdir \"<dir>\" & copy /y \"<shell>\" \"<target>\"",
-   "program": "cmd.exe",
-   "section": "Act 3: Deliberately stealthy on the third server"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\Windows\\Temp\\plant_ccrtc_mousewheel.ps1",

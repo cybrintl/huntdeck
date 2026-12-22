@@ -10,7 +10,7 @@ import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, type StoredBrief } from '../pipeline/briefs.ts'
 import { loadCorpus } from '../pipeline/corpus.ts'
 import { loadTranslations, type Translations } from '../pipeline/kql.ts'
-import { loadKnowledge, type Knowledge } from '../pipeline/knowledge.ts'
+import { loadKnowledge, loadPicks, type Knowledge } from '../pipeline/knowledge.ts'
 import { buildBehaviours, isTracked, summarize, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
 import { loadLedger, loadReports, type ReportRecord } from '../pipeline/store.ts'
@@ -38,10 +38,11 @@ function behaviourRows(items: Behaviour[]): string {
 const behaviourTable = (items: Behaviour[], id = ''): string =>
   `<div class="scroll"><table${id && ` id="${id}"`}><thead><tr><th scope="col">Verdict</th><th scope="col">Reported</th><th scope="col" class="source">Source</th><th scope="col">First reported</th></tr></thead><tbody>${behaviourRows(items)}</tbody></table></div>`
 
-function home(briefs: StoredBrief[], tracked: Behaviour[], stats: Stats): Page {
+function home(briefs: StoredBrief[], tracked: Behaviour[], stats: Stats, picks: Record<string, string>): Page {
   const [latest, ...rest] = briefs
   const ordered = [...tracked].sort((a, b) => a.firstReported.localeCompare(b.firstReported) || a.key.localeCompare(b.key)).slice(-220)
-  const open = tracked.filter(b => b.verdict.outcome === 'silent').sort(byInterest).slice(0, 10)
+  const silent = new Map(tracked.filter(b => b.verdict.outcome === 'silent').map(b => [b.id, b]))
+  const open = Object.entries(picks).flatMap(([id, why]) => (silent.has(id) ? [{ b: silent.get(id)!, why }] : []))
   return {
     path: '', title: 'HuntDeck', description: `${stats.behaviours} attacker behaviors from ${stats.reports} public reports, replayed against ${stats.rules} public Sigma rules.`,
     body: `<h1>Hunt what the public rules miss</h1>
@@ -51,8 +52,9 @@ function home(briefs: StoredBrief[], tracked: Behaviour[], stats: Stats): Page {
 ${stats.coveredAfter ? `<p class="note">Of the behaviors that now trigger an alerting rule, ${stats.coveredBefore} had one before the report came out. The other ${stats.coveredAfter} waited a median of ${stats.medianLagAfter} days. The bars show the most recent behaviors, oldest on the left.</p>` : ''}
 ${latest ? `<section class="today"><span class="meta">Latest brief, ${longDate(latest.date)}</span><h2><a href="briefs/${latest.slug}/">${escape(latest.title)}</a></h2><p>${escape(latest.description)}</p></section>` : ''}
 <h2>Open gaps</h2>
-<p>Reported in public, and no public Sigma rule fires on them. <a href="behaviors/">See all ${stats.behaviours} behaviors</a>.</p>
-${behaviourTable(open)}
+<p>Selected commands from published reports. No public Sigma rule fires on them. <a href="behaviors/">See all ${stats.behaviours} behaviors</a>.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Reported</th><th scope="col">What it does</th><th scope="col" class="source">Source</th><th scope="col" class="source">First reported</th></tr></thead><tbody>${open.map(({ b, why }) =>
+    `<tr><td><a href="behaviors/${b.id}/"><code>${escape(short(b.artifact.raw, 110))}</code></a></td><td>${escape(why)}</td><td class="source">${escape(b.reports[0]!.sourceName)}</td><td class="source">${b.firstReported}</td></tr>`).join('')}</tbody></table></div>
 ${rest.length ? `<h2>Earlier briefs</h2>${briefList(rest.slice(0, 7))}` : ''}`,
   }
 }
@@ -68,7 +70,7 @@ const kqlTest = (id: string, { tested, proven }: Translations): string => (!test
 /** Translated rules, with a warning where the translation shares the gap. */
 function kqlSection({ verdict }: Behaviour, translations: Translations): string {
   const missed = !verdict.hits.length
-  const rules = (missed ? [...verdict.depends, ...verdict.near].slice(0, 1) : verdict.hits.slice(0, 3)).filter(rule => translations.kql[rule.id])
+  const rules = (missed ? [...verdict.depends, ...verdict.near.filter(rule => rule.closeness >= 1)].slice(0, 1) : verdict.hits.slice(0, 3)).filter(rule => translations.kql[rule.id])
   if (!rules.length) return ''
   return `<h2>${missed ? 'The nearest rule in KQL' : 'The same rules in KQL'}</h2><p>For Microsoft Defender XDR, translated from Sigma by <a href="https://github.com/AttackIQ/pySigma-backend-kusto">pySigma</a>. ${missed
     ? `<strong>${verdict.depends.length ? 'Whether it matches is as undecided as the rule itself.' : 'It does not match the text above.'}</strong> A translation has the same gap as its rule, so treat it as a starting point.`
@@ -157,7 +159,7 @@ export async function buildSite(): Promise<void> {
   const assets = createHash('sha256').update(css + scripts.join('')).digest('hex').slice(0, 10)
 
   const pages: Page[] = [
-    home(briefs, tracked, stats),
+    home(briefs, tracked, stats, await loadPicks()),
     {
       path: 'briefs/', title: 'Briefs', description: 'Daily threat hunting briefs built from public reporting.',
       body: `<h1>Briefs</h1><p class="lede">One a day, when there is something to say. Also available by <a href="{root}feed.xml">RSS</a>.</p>${briefList(briefs)}`,

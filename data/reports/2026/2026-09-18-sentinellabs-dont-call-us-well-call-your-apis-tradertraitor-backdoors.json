@@ -12,13 +12,6 @@
  "artifacts": [
   {
    "kind": "command",
-   "platform": "macos",
-   "raw": "xattr -rd com.apple.quarantine + chmod +x on iSync (GatekeeperBypass)",
-   "program": "xattr",
-   "section": "Infection Timeline"
-  },
-  {
-   "kind": "command",
    "platform": "linux",
    "raw": "bash --init-file …/shellIntegration-bash.sh",
    "program": "bash",

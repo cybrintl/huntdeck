@@ -71,13 +71,6 @@
    "section": "Persistence"
   },
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "zero.exe [TARGET_DC_NETBIOS_NAME] [TARGET_DC_MACHINE_ACCOUNT$] administrator -c \"whoami\"",
-   "program": "zero.exe",
-   "section": "Privilege Escalation"
-  },
-  {
    "kind": "registry",
    "platform": "windows",
    "raw": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
@@ -117,13 +110,6 @@
    "raw": "C:\\Windows\\system32\\cmd.exe secretsdump.exe -hashes :[HASH REDACTED] [USERNAME REDACTED]@[IP ADDRESS REDACTED]",
    "program": "cmd.exe",
    "section": "Credential Access"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe wmiexec.exe :NTLM_HASH domain_admind@dc_ip",
-   "program": "cmd.exe",
-   "section": "Lateral Movement"
   },
   {
    "kind": "command",

