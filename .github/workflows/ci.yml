@@ -21,6 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run corpus
+      - run: npm run kql
       - run: npm test
       - run: npm run lint:prose
       - run: npm run build

@@ -41,9 +41,15 @@ SigmaHQ publishes recorded attack events together with the rule each one has to 
 
 ## What a silent verdict does not say
 
-It does not say that nobody detects the behavior. Commercial products, private rules and content in other languages are outside the evaluation. Elastic, Splunk and HEARTH content is searched by text and offered as a pointer, because HuntDeck does not evaluate those query languages.
+It does not say that nobody detects the behavior. Commercial products, private rules and content in other languages are outside the evaluation. Elastic, Splunk, Microsoft and HEARTH content is searched by text and offered as a pointer, because HuntDeck does not evaluate those query languages.
 
 It does not say the behavior is malicious either. Plenty of silent commands are silent because a rule on them would be noisy. That is often the reason to hunt instead of alert.
+
+## Where the KQL comes from
+
+The KQL on evidence pages is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://cybrintl.github.io/huntdeck/api/kql.json).
+
+A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the page says so. HuntDeck does not run the KQL, so test it on your own data first.
 
 ## Who writes the briefs
 

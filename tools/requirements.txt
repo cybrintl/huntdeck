@@ -1,0 +1,2 @@
+pysigma==1.5.1
+pysigma-backend-kusto==1.0.1

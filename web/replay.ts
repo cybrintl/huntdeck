@@ -19,6 +19,25 @@ const load = () => (ready ??= fetch(document.body.dataset.rules!).then(async res
   return { engine: new Engine(bundle.rules), extractor: new Extractor(bundle.programs), commit: bundle.commit }
 }).catch(error => { ready = undefined; throw error }))
 
+let translations: Promise<Record<string, { kql: string }>> | undefined
+const loadKql = () => (translations ??= fetch(document.body.dataset.kql!).then(async response => {
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return (await response.json() as { rules: Record<string, { kql: string }> }).rules
+}).catch(error => { translations = undefined; throw error }))
+
+/** The translations are a second download, so they load when first opened. */
+function kql(rule: { id: string }): HTMLElement {
+  const details = element('details')
+  const code = element('code', '', 'Loading')
+  const pre = element('pre')
+  pre.append(code)
+  details.append(element('summary', '', 'KQL'), pre)
+  details.addEventListener('toggle', () => void loadKql()
+    .then(rules => { code.textContent = rules[rule.id]?.kql ?? 'This rule has no KQL translation.' })
+    .catch(error => { code.textContent = `Could not load: ${(error as Error).message}` }), { once: true })
+  return details
+}
+
 function element(tag: string, className = '', text = ''): HTMLElement {
   const node = document.createElement(tag)
   if (className) node.className = className
@@ -39,12 +58,13 @@ function render(raw: string, verdict: Verdict, commit: string): HTMLElement {
   head.append(element('span', `verdict v-${verdict.outcome}`, verdict.outcome), element('code', '', raw))
   item.append(head)
   const lines = element('ul', 'plain')
-  const add = (prefix: string, rule: Parameters<typeof ruleLink>[0], suffix = '') => {
+  const add = (prefix: string, rule: Parameters<typeof ruleLink>[0] & { id: string }, suffix = '', query = false) => {
     const line = element('li')
     line.append(`${prefix} `, ruleLink(rule, commit), suffix)
+    if (query) line.append(kql(rule))
     lines.append(line)
   }
-  for (const rule of verdict.hits.slice(0, 6)) add('Fires:', rule, ` (${rule.level}, ${rule.author})`)
+  for (const rule of verdict.hits.slice(0, 6)) add('Fires:', rule, ` (${rule.level}, ${rule.author})`, true)
   for (const rule of verdict.depends.slice(0, 3)) add('Undecided:', rule, ` needs ${rule.needs?.join(', ')}`)
   if (!verdict.hits.length) {
     for (const rule of verdict.near.slice(0, 3)) {
