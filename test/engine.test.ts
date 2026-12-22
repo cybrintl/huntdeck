@@ -56,6 +56,7 @@ test('honours |all, windash and quantifiers', () => {
   assert.equal(run(all, { CommandLine: 'one' }), false)
   assert.equal(run(all, { CommandLine: 'two one' }), true)
   assert.equal(run(rule("sel: { CommandLine|contains|windash: ' -enc' }\ncondition: sel"), { CommandLine: 'x /enc' }), true)
+  assert.equal(run(rule("sel: { CommandLine|contains|windash: ' /accepteula' }\ncondition: sel"), { CommandLine: 'x -accepteula' }), true)
   const quantified = "a_1: { CommandLine|contains: x }\na_2: { CommandLine|contains: y }\ncondition: "
   assert.equal(run(rule(`${quantified}1 of a_*`), { CommandLine: 'y' }), true)
   assert.equal(run(rule(`${quantified}all of a_*`), { CommandLine: 'y' }), false)

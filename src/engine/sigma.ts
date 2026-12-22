@@ -105,10 +105,12 @@ function base64Offsets(value: string): string[] {
 
 const DASHES = ['-', '/', '\u2013', '\u2014', '\u2015']
 
+/** Any option marker, `-` or `/`, stands for all of them. */
+const OPTION_MARK = /\B[-/]\b/g
+
 function dashVariants(value: string): string[] {
-  const at = value.search(/(^|\s)-/)
-  if (at < 0) return [value]
-  return DASHES.map(dash => value.replace(/(^|\s)-/g, (_, lead: string) => `${lead}${dash}`))
+  if (value.search(OPTION_MARK) < 0) return [value]
+  return DASHES.map(dash => value.replace(OPTION_MARK, dash))
 }
 
 function windashAll(atom: Atom, values: string[]): Node {

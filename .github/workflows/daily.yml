@@ -31,11 +31,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run corpus
-      # The site is complete without translations, so a failure here does not stop the day.
-      - run: npm run kql
-        continue-on-error: true
       # A verdict from an engine that fails its own ground truth is not published.
       - run: npm test
+      # The site is complete without KQL, so a failure here does not stop the day.
+      # Queries that fail their test are left off the site.
+      - run: npm run kql && npm run kql:test
+        continue-on-error: true
       - name: Read feeds
         if: github.event_name != 'push'
         env:
