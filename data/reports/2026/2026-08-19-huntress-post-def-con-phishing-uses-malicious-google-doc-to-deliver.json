@@ -30,12 +30,6 @@
    "section": "The macOS compromise path"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Start-Process -Verb RunAs",
-   "section": "Stage three"
-  },
-  {
    "kind": "command",
    "platform": "windows",
    "raw": "certutil -addstore -f ROOT",

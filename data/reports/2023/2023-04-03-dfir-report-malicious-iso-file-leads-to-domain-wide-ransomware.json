@@ -425,13 +425,6 @@
    "section": "Remote Access Software"
   },
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /C cmd.exe /c",
-   "program": "cmd.exe",
-   "section": "Remote Access Software"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\ProgramData\\anydesk.exe",

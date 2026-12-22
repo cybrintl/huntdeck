@@ -47,6 +47,9 @@ function isSpecific(atom: Atom, event: SyntheticEvent): boolean {
 /** Paths under which half of Windows lives. Sharing one is not a relation. */
 const COMMON_PATH = /^\W*(?:c:)?(?:\\?windows\\?)?(?:\\?(?:system32|syswow64|sysnative)\\?)?$|^\\?(?:cmd|powershell)(?:\.exe)?$|^\W*(?:users|appdata|local|roaming|temp|programdata|public)(?:\\(?:local|roaming|public|temp))?\W*$/
 
+/** `cmd.exe /c` and `sh -c` start something. They do not describe it. */
+const SHELL_CALL = /^\W*(?:bin\/)?(?:cmd|powershell|pwsh|sh|bash|zsh)(?:\.exe)?\W*(?:[a-z]{1,2}|command|noprofile|nop)?\W*$/
+
 const normalLiteral = (literal: string): string => literal.replace(/[\s*"]/g, '').toLowerCase()
 
 /** Every literal of a rule in one searchable string. */
@@ -122,7 +125,7 @@ export class Engine {
       if (namesProgram(atom) || atom.op === 're' || atom.field === 'Details') continue
       for (const literal of atom.values) {
         const text = normalLiteral(literal)
-        if (text.length < 3 || COMMON_PATH.test(text) || barePlatform(text.replace(/\.exe$/, ''), '') !== null) continue
+        if (text.length < 3 || COMMON_PATH.test(text) || SHELL_CALL.test(text) || barePlatform(text.replace(/\.exe$/, ''), '') !== null) continue
         // One word from a script is a coincidence. A cmdlet or a path is not.
         if (event.category === 'ps_script' && !/\w[-.\\]\w|::/.test(text)) continue
         if (testAtom({ ...atom, values: [literal] }, event) !== true) continue
@@ -140,7 +143,7 @@ export class Engine {
     const hits = new Map<string, RuleHit>()
     const depends = new Map<string, RuleHit>()
     const underParent = new Map<string, RuleHit>()
-    const near = new Map<string, NearMiss & { score: number }>()
+    const near = new Map<string, NearMiss>()
 
     for (const event of eventsFor(artifact)) {
       for (const rule of this.candidates(event)) {
@@ -170,8 +173,10 @@ export class Engine {
           if (!failed.length || failed.length > 2 || failed.some(namesProgram)) continue
           // A shell matches too much for its name alone to make a rule related.
           const kin = this.kinship(trace, event)
+          const isShell = /^(?:cmd|powershell|pwsh|sh|bash|zsh)(?:\.exe)?$/.test(artifact.program ?? '')
           // Some rules read the command line only. They count when a rare string is shared.
           const related = sameProgram || (kin >= 1.8 && ![...trace.failed, ...trace.unknown].some(namesProgram))
+          if (isShell && kin < 1.8) continue
           // `wmic` in the wanted text means the rule is about another program.
           const elsewhere = !sameProgram && failed.some(atom => expectation(atom, event).values.some(value => barePlatform(normalLiteral(value).replace(/\.exe$/, ''), '') !== null))
           if (elsewhere) continue
@@ -180,9 +185,10 @@ export class Engine {
           // With only the program in common, the rule must be one short test away.
           if (!kin && (event.category !== 'process_creation' || failed.length > 1 || failed[0]!.values.length > 6 ||
             trace.matched.some(atom => namesProgram(atom) && atom.values.length > 4))) continue
+          const score = (sameBehaviour ? 2 : 0) + kin - failed.length + (isAlerting(rule) ? 0.5 : 0)
           near.set(rule.id, {
             ...reference(rule),
-            score: (sameBehaviour ? 2 : 0) + kin - failed.length + (isAlerting(rule) ? 0.5 : 0),
+            closeness: Math.round(score * 100) / 100,
             expected: failed.map(atom => expectation(atom, event)),
           })
         }
@@ -206,9 +212,8 @@ export class Engine {
       depends: conditional.slice(0, 8),
       underParent: outcome === 'fires' ? [] : [...underParent.values()].sort(byStrength).slice(0, 5),
       near: outcome === 'fires' ? [] : [...near.values()]
-        .sort((a, b) => b.score - a.score || byStrength(a, b))
-        .slice(0, 4)
-        .map(({ score: _score, ...miss }) => miss),
+        .sort((a, b) => b.closeness - a.closeness || byStrength(a, b))
+        .slice(0, 4),
     }
   }
 }

@@ -10,6 +10,10 @@ export interface Knowledge {
   telemetry(artifact: Artifact): TelemetryNote | undefined
 }
 
+/** Behaviour id to the reason it is on the home page. */
+export const loadPicks = async (): Promise<Record<string, string>> =>
+  parse(await readFile('knowledge/picks.yml', 'utf8')) as Record<string, string>
+
 export async function loadKnowledge(): Promise<Knowledge> {
   const programs = parse(await readFile('knowledge/programs.yml', 'utf8')) as Record<string, ProgramNote>
   const telemetry = parse(await readFile('knowledge/telemetry.yml', 'utf8')) as Record<string, TelemetryNote>

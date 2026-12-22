@@ -36,13 +36,6 @@
  ],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "zero.exe 10.10.10.10 DomainControllerHostName domain.name administrator -c \"powershell.exe\"",
-   "program": "zero.exe",
-   "section": "Privilege Escalation"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\Windows\\system32\\cmd.exe",

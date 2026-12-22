@@ -83,13 +83,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /d /s /c \"\"C:Users<user>AppDataLocalTempApproachAllan.exe\"\"",
-   "program": "cmd.exe",
-   "section": "Third-stage .exe analysis"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "cmd.exe\" /c copy Beauty Beauty.cmd && Beauty.cmd",
    "program": "cmd.exe",
    "truncated": true,
