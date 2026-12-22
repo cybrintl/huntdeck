@@ -13,14 +13,14 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "wmic /Node:localhost /Namespace:\\\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\"",
+   "raw": "wmic /Node:localhost /Namespace:\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\"",
    "program": "wmic.exe",
    "section": "Technical analysis"
   },
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "wmic /Node:localhost /Namespace:\\\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\\defender.exe\"",
+   "raw": "wmic /Node:localhost /Namespace:\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\\defender.exe\"",
    "program": "wmic.exe",
    "section": "Technical analysis"
   },

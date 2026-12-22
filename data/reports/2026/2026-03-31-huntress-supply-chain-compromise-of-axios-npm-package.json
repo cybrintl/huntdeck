@@ -15,13 +15,6 @@
    "platform": "windows",
    "raw": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MicrosoftUpdate",
    "section": "Stage 2: PowerShell RAT"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "PowerShell execution in three modes: inline command, base64-encoded (for scripts <10KB), or temp file (for scripts ≥10KB — written to %TEMP%\\<GUID>.ps1, executed, then deleted)",
-   "program": "powershell.exe",
-   "section": "Stage 2: PowerShell RAT"
   }
  ]
 }

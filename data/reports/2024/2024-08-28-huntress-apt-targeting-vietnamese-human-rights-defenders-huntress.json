@@ -2,7 +2,7 @@
  "id": "2024-08-28-huntress-apt-targeting-vietnamese-human-rights-defenders-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "APT Targeting Vietnamese Human Rights Defenders | Huntress",
+ "title": "APT Targeting Vietnamese Human Rights Defenders",
  "url": "https://www.huntress.com/blog/advanced-persistent-threat-targeting-vietnamese-human-rights-defenders",
  "published": "2024-08-28",
  "summary": "Huntress identified an intrusion against a non-profit supporting Vietnamese human rights that’s likely spanned years. Jump in as we provide a thorough analysis of this malicious threat actor.",
@@ -85,13 +85,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /c C:\\Users\\Public\\Downloads\\1.bat",
-   "program": "cmd.exe",
-   "section": "Persistence Mechanism"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "net group \"Domain Admins\" /domain",
    "program": "net.exe",
    "section": "Persistence Mechanism"
@@ -145,7 +138,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\programdata\\adobe\\node.exe -e require('C:\\\\ProgramData\\\\adobe\\\\1lpiozkc.node')",
+   "raw": "C:\\programdata\\adobe\\node.exe -e require('C:\\ProgramData\\adobe\\1lpiozkc.node')",
    "program": "node.exe",
    "section": "Service 1"
   },
@@ -155,13 +148,6 @@
    "raw": "C:\\WINDOWS\\system32\\cmd.exe /C schtasks /create /sc MINUTE /mo 15 /tn",
    "program": "cmd.exe",
    "section": "Service 1"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "Node addon file. This references SrvAdobeUpd which is the name of a service it tries to create and loads code from C:\\Programdata\\Adobe\\ms-adobe.bin",
-   "program": "node.exe",
-   "section": "Analysis of Malware"
   },
   {
    "kind": "command",

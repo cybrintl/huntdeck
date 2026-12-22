@@ -159,7 +159,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "wmic.exe /node:localhost /namespace:\\\\root\\SecurityCenter2 path AntiVirusProduct Get DisplayName | findstr /V /B /C:displayName || echo No Antivirus installed",
+   "raw": "wmic.exe /node:localhost /namespace:\\root\\SecurityCenter2 path AntiVirusProduct Get DisplayName | findstr /V /B /C:displayName || echo No Antivirus installed",
    "program": "wmic.exe",
    "section": "Discovery"
   },

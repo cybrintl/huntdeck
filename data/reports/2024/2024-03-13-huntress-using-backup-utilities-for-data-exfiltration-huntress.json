@@ -2,7 +2,7 @@
  "id": "2024-03-13-huntress-using-backup-utilities-for-data-exfiltration-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Using Backup Utilities for Data Exfiltration | Huntress",
+ "title": "Using Backup Utilities for Data Exfiltration",
  "url": "https://www.huntress.com/blog/using-backup-utilities-for-data-exfiltration",
  "published": "2024-03-13",
  "summary": "“Double extortion” attacks, often perpetrated by ransomware threat actors, include data exfiltration prior to file encryption. Huntress analysts have observed various means of data exfiltration, but recently observed the use of a legitimate backup application seen by others to be associated with a Noberus/ALPHV ransomware affiliate.",

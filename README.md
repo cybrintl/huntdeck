@@ -21,21 +21,21 @@ HuntDeck answers that by evaluation. It rebuilds the event each reported command
 
 ## What it has found
 
-The first run, on December 22, 2026, read 150 reports by The DFIR Report, Kaspersky and Microsoft, going back to 2020. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
+The first run, on December 22, 2026, read 341 reports by 12 publishers, going back to 2017. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
 
 | | |
 | --- | --- |
-| Distinct behaviors extracted | 1,161 |
-| Trigger an alerting rule | 663 |
-| Trigger only a hunting or low-level rule | 135 |
-| Trigger nothing | 237 |
-| Median wait for a rule, where it came after the report | 262 days, for 131 behaviors |
+| Distinct behaviors extracted | 1,701 |
+| Trigger an alerting rule | 913 |
+| Trigger only a hunting or low-level rule | 225 |
+| Trigger nothing | 348 |
+| Median wait for a rule, where it came after the report | 256 days, for 147 behaviors |
 
 The rest are everyday commands, depend on detail the report leaves out, or are cut short in the report. Rule dates come from the rules themselves.
 
 ## What it does each day
 
-1. Reads 16 vendor and research feeds.
+1. Reads 15 vendor and research feeds.
 2. Extracts commands, PowerShell, registry paths and named pipes. Sections with defender advice are skipped.
 3. Evaluates each one against the current SigmaHQ rules and gives a verdict: fires, weak, depends, silent, routine or inconclusive.
 4. Looks up Elastic, Splunk and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.

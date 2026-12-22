@@ -5,18 +5,19 @@ import { compose, type Brief, type Edition } from '../editorial/compose.ts'
 import { chooseEdition, type PastBrief } from '../editorial/editor.ts'
 import { modelConfig, summarizeReport } from '../editorial/llm.ts'
 import { lintFile, lintProse, plainTypography } from '../editorial/style.ts'
-import { Extractor, artifactKey } from '../engine/extract.ts'
+import { Extractor, artifactKey, normalizeText } from '../engine/extract.ts'
+import { isLabPost, isNoise } from '../engine/noise.ts'
 import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, saveBrief, type StoredBrief } from '../pipeline/briefs.ts'
 import { loadCorpus, syncCorpus } from '../pipeline/corpus.ts'
-import { articleHtml, get, loadSources } from '../pipeline/feeds.ts'
-import { ingest } from '../pipeline/ingest.ts'
+import { articleHtml, get, loadSources, plainText } from '../pipeline/feeds.ts'
+import { cleanTitle, ingest } from '../pipeline/ingest.ts'
 import { loadKnowledge } from '../pipeline/knowledge.ts'
 import { buildBehaviours, summarize, updateLedger } from '../pipeline/ledger.ts'
 import { publishSummary, syndicate, type Site } from '../pipeline/publish.ts'
 import { parseReport } from '../pipeline/report.ts'
 import { related } from '../pipeline/related.ts'
-import { loadLedger, loadReports, saveLedger, slugify } from '../pipeline/store.ts'
+import { deleteReport, loadLedger, loadReports, saveLedger, saveReport, slugify } from '../pipeline/store.ts'
 
 const HELP = `huntdeck <command>
 
@@ -24,6 +25,7 @@ const HELP = `huntdeck <command>
       --json                Machine-readable output
   corpus                    Download the rule repositories (needs git)
   ingest [--pages n]        Read the configured feeds and store new reports
+  prune                     Apply the current extraction filters to stored reports
   daily [--date d] [--force]  Update the ledger and write today's brief
   publish                   Send the newest brief to the configured platforms
   site                      Build the static site into dist/
@@ -79,6 +81,21 @@ async function runIngest(): Promise<void> {
   const results = await ingest(await loadSources(), new Extractor(corpus.programs), Number(values.pages ?? 1))
   for (const r of results) console.log(`${r.source.padEnd(16)}${r.status.padEnd(8)}${r.items} items, ${r.kept} kept${r.error ? ` (${r.error})` : ''}`)
   if (results.every(r => r.status === 'failed')) throw new Error('every source failed')
+}
+
+/** Stored reports keep the filters of the day they were read. This brings them up to date. */
+async function prune(): Promise<void> {
+  let dropped = 0
+  let removed = 0
+  for (const report of await loadReports()) {
+    const artifacts = report.artifacts.map(artifact => ({ ...artifact, raw: normalizeText(artifact.raw) })).filter(artifact => !isNoise(artifact))
+    removed += report.artifacts.length - artifacts.length
+    if (report.published < '2005' || isLabPost(report.title) || !artifacts.some(artifact => artifact.kind !== 'file')) {
+      await deleteReport(report)
+      dropped++
+    } else await saveReport({ ...report, title: cleanTitle(report.title, report.sourceName), summary: plainText(report.summary), artifacts })
+  }
+  console.log(`${removed} artifacts removed, ${dropped} reports dropped`)
 }
 
 async function daily(): Promise<void> {
@@ -171,6 +188,7 @@ try {
     case 'check': await check(target); break
     case 'corpus': await syncCorpus(); console.log(`${(await loadCorpus()).rules.length} rules compiled`); break
     case 'ingest': await runIngest(); break
+    case 'prune': await prune(); break
     case 'daily': await daily(); break
     case 'publish': await publish(); break
     case 'site': await (await import('../site/build.ts')).buildSite(); break

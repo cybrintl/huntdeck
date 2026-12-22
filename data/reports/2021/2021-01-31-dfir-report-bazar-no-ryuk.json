@@ -79,13 +79,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /C C:\\Windows\\Temp\\adf\\adf.bat",
-   "program": "cmd.exe",
-   "section": "Discovery"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "adfind.exe -f \"(objectcategory=person)\"",
    "program": "adfind.exe",
    "section": "Discovery"

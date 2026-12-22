@@ -19,13 +19,6 @@
   {
    "kind": "command",
    "platform": "linux",
-   "raw": "\"bash\" or \"dash\" or \"sh\" or \"tcsh\" or \"csh\" or \"zsh\" or \"ksh\" or",
-   "program": "bash",
-   "section": "Linux"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
    "raw": "sh -c \"... && nohup python3 /tmp/ld.py ... &\"",
    "program": "sh",
    "truncated": true,

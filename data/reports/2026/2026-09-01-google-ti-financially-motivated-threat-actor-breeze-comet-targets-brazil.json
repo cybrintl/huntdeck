@@ -38,27 +38,6 @@
    "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
   },
   {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "echo \"###############################################\"",
-   "program": "echo",
-   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "echo \"### STEP 1: ENUM ALL LINUX (SSH PORT 22) ###\"",
-   "program": "echo",
-   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "echo \"=== SCANNING SSH PORTS ===\"",
-   "program": "echo",
-   "section": "Maintain Presence: Orchestrating the Compromise via Bespoke C2 Frameworks"
-  },
-  {
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/ssh_open.txt",

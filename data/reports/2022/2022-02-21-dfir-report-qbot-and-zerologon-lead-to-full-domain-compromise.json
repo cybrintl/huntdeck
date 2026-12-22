@@ -59,21 +59,21 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\\\root\\SecurityCenter2 PATH AntiSpywareProduct GET /value",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\root\\SecurityCenter2 PATH AntiSpywareProduct GET /value",
    "program": "cmd.exe",
    "section": "Discovery"
   },
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\\\root\\SecurityCenter2 PATH AntiVirusProduct GET /value",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\root\\SecurityCenter2 PATH AntiVirusProduct GET /value",
    "program": "cmd.exe",
    "section": "Discovery"
   },
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\\\root\\SecurityCenter2 PATH FirewallProduct GET /value",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /namespace:\\root\\SecurityCenter2 PATH FirewallProduct GET /value",
    "program": "cmd.exe",
    "section": "Discovery"
   },

@@ -72,7 +72,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "rundll32 C:\\\\PerfLogs\\\\socks64.dll, rundll",
+   "raw": "rundll32 C:\\PerfLogs\\socks64.dll, rundll",
    "program": "rundll32.exe",
    "section": "Defense Evasion"
   },

@@ -99,14 +99,14 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "net group \\\"enterprise admins\\\" /domain",
+   "raw": "net group \"enterprise admins\" /domain",
    "program": "net.exe",
    "section": "Credential Access"
   },
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "net group \\\"domain admins\\\" /domain",
+   "raw": "net group \"domain admins\" /domain",
    "program": "net.exe",
    "section": "Credential Access"
   },

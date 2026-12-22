@@ -27,13 +27,6 @@
   },
   {
    "kind": "command",
-   "platform": "linux",
-   "raw": "zsh -l (login shell => sources ~/.zshrc/.zprofile)",
-   "program": "zsh",
-   "section": "Infection Timeline"
-  },
-  {
-   "kind": "command",
    "platform": "macos",
    "raw": "xattr -rd com.apple.quarantine .../com.apple.internal.ck/iSync",
    "program": "xattr",

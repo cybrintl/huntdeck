@@ -59,14 +59,14 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\reg.exe ADD \\\"HKLM\\SOFTWARE\\Microsoft\\Microsoft Antimalware\\Exclusions\\Paths\\\" /f /t REG_DWORD /v \\\"C:\\ProgramData\\Microsoft\\Oweboiqnb\\\" /d \\\"0\\\"",
+   "raw": "C:\\Windows\\system32\\reg.exe ADD \"HKLM\\SOFTWARE\\Microsoft\\Microsoft Antimalware\\Exclusions\\Paths\" /f /t REG_DWORD /v \"C:\\ProgramData\\Microsoft\\Oweboiqnb\" /d \"0\"",
    "program": "reg.exe",
    "section": "Defense Evasion"
   },
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\reg.exe ADD \\\"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\\" /f /t REG_DWORD /v \\\"C:\\ProgramData\\Microsoft\\Oweboiqnb\\\" /d \\\"0\\\"",
+   "raw": "C:\\Windows\\system32\\reg.exe ADD \"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\" /f /t REG_DWORD /v \"C:\\ProgramData\\Microsoft\\Oweboiqnb\" /d \"0\"",
    "program": "reg.exe",
    "section": "Defense Evasion"
   },

@@ -16,13 +16,6 @@
    "raw": "conhost.exe --headless node.exe",
    "program": "conhost.exe",
    "section": "Second stage: persistence and the Ethereum dead drop resolver"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "PowerShell -> RunPE -> Installer -> Malicious extension & DonutLoader -> PULSAR",
-   "program": "powershell.exe",
-   "section": "Codecaudiog A campaign, June 2025: PULSAR RAT and extension delivery"
   }
  ]
 }

@@ -44,7 +44,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "net group \\\"Domain Admins\\\" /domain",
+   "raw": "net group \"Domain Admins\" /domain",
    "program": "net.exe",
    "section": "Go-based backdoor"
   },
