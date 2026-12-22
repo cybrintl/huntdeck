@@ -27,8 +27,8 @@ The first run, on December 22, 2026, read 341 reports by 12 publishers, going ba
 | --- | --- |
 | Distinct behaviors extracted | 1,701 |
 | Trigger an alerting rule | 913 |
-| Trigger only a hunting or low-level rule | 225 |
-| Trigger nothing | 348 |
+| Trigger only a hunting or low-level rule | 230 |
+| Trigger nothing | 343 |
 | Median wait for a rule, where it came after the report | 256 days, for 147 behaviors |
 
 The rest are everyday commands, depend on detail the report leaves out, or are cut short in the report. Rule dates come from the rules themselves.
@@ -55,6 +55,8 @@ A model may draft one paragraph per brief, the summary of the source report. The
 
 SigmaHQ publishes recorded attack events with the rule each must trigger. CI replays all of them that fall in a supported category, 431 at the time of writing, and fails if one is missed.
 
+The KQL gets the same treatment. Every translated query runs in Microsoft's Kusto emulator against the same events, rewritten to the Defender table layout, and has to agree with the evaluator. Queries that fail are not published.
+
 The evaluator uses three-valued logic. Reports quote fragments, so a test on something the report does not mention is undecided. It is never counted as a miss.
 
 ## Run it
@@ -65,6 +67,7 @@ Node 22 or later and Git are required.
 npm ci
 npm run corpus                                   # download the rule repositories
 npm run kql                                      # optional: translate the Sigma rules to KQL (needs Python 3.10+)
+npm run kql:test                                 # optional: run every query in a local Kusto engine (needs Docker)
 npm run huntdeck -- check report.html            # a file, a URL or - for standard input
 npm run huntdeck -- check --json - < commands.txt
 npm test && npm run lint:prose && npm run build

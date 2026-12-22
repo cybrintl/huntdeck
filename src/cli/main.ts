@@ -13,7 +13,7 @@ import { loadCorpus, syncCorpus } from '../pipeline/corpus.ts'
 import { articleHtml, get, loadSources, plainText } from '../pipeline/feeds.ts'
 import { cleanTitle, ingest } from '../pipeline/ingest.ts'
 import { loadKnowledge } from '../pipeline/knowledge.ts'
-import { buildBehaviours, summarize, updateLedger } from '../pipeline/ledger.ts'
+import { buildBehaviours, engineVersion, summarize, updateLedger } from '../pipeline/ledger.ts'
 import { publishSummary, syndicate, type Site } from '../pipeline/publish.ts'
 import { parseReport } from '../pipeline/report.ts'
 import { related } from '../pipeline/related.ts'
@@ -106,7 +106,7 @@ async function daily(): Promise<void> {
   const reports = allReports.filter(report => report.published <= today)
   const engine = new Engine(corpus.rules)
   const behaviours = buildBehaviours(reports, engine, corpus)
-  const transitions = updateLedger(ledger, behaviours, corpus, today)
+  const transitions = updateLedger(ledger, behaviours, corpus, today, await engineVersion())
   await saveLedger(ledger)
   const stats = summarize(behaviours.values(), reports, corpus.rules.length)
   console.log(`ledger: ${stats.behaviours} behaviors, ${JSON.stringify(stats.outcomes)}, ${transitions.length} changed`)
