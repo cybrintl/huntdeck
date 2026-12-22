@@ -16,7 +16,7 @@ Commands that exist only in screenshots are missed.
 
 ## From artifact to event
 
-Each artifact is turned into the event it would have produced. `certutil -addstore ca x.cer` becomes a process creation event with an image name and a command line. `cmd /c` and `sh -c` are unpacked, so the child process is tested as well. A `reg add` also yields a registry event.
+Each artifact is turned into the event it would have produced. `certutil -addstore ca x.cer` becomes a process creation event with an image name and a command line. `cmd /c` and `sh -c` are unpacked, so the child process is tested as well. A `reg add`, or a registry value set from PowerShell, also yields a registry event. A program started from a PowerShell command line gets its own process event.
 
 A report quotes fragments, so a field can be incomplete. The program folder is often missing. The engine records that, and treats a test on the missing part as undecided. It does not guess.
 
@@ -42,6 +42,8 @@ SigmaHQ publishes recorded attack events together with the rule each one has to 
 ## What a silent verdict does not say
 
 It does not say that nobody detects the behavior. Commercial products, private rules and content in other languages are outside the evaluation. Elastic, Splunk, Microsoft and HEARTH content is searched by text and offered as a pointer, because HuntDeck does not evaluate those query languages.
+
+Some Sigma rules are outside it too. Rules for Defender's own event log, network traffic and deleted registry keys are not evaluated, so a change to Defender settings can be silent here and still be covered there.
 
 It does not say the behavior is malicious either. Plenty of silent commands are silent because a rule on them would be noisy. That is often the reason to hunt instead of alert.
 

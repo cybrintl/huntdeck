@@ -66,13 +66,6 @@
    "section": "The Full Disk Access gate"
   },
   {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "grep -Fvx <cmd> /tmp/.zshrc > /tmp/.zshrc.tmp || mv /tmp/.zshrc.tmp /tmp/.zshrc",
-   "program": "grep",
-   "section": "The Full Disk Access gate"
-  },
-  {
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/.kgrab.sh",
@@ -88,13 +81,6 @@
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/sync1024394",
-   "section": "What MacSync steals"
-  },
-  {
-   "kind": "command",
-   "platform": "macos",
-   "raw": "ditto -c -k --sequesterRsrc",
-   "program": "ditto",
    "section": "What MacSync steals"
   },
   {

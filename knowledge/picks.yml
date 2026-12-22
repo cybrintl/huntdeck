@@ -1,0 +1,15 @@
+# Gaps shown on the home page, chosen by hand. Each was checked against the Sigma
+# rules before it was added. An entry leaves the page when a rule starts to fire.
+#
+# The key is the behavior ID in the page address.
+
+ld3yq1mk4g: Stops a Microsoft Defender driver from loading at the next boot.
+hupuqfmzb1: Disables the Windows Firewall service.
+sepa2mb1qe: Tries to turn off driver signature checks at boot.
+eoi41lwrd4: Adds the attacker's certificate to the enterprise CA store.
+p3n9zrj2et: Opens Remote Desktop without asking for a password, so a stolen hash is enough.
+iytpw9v72p: Opens a SOCKS tunnel to a server outside the network.
+1mn4s0c6xo: Lists saved Wi-Fi networks. Reading their passwords is the next step.
+d094btg5bl: Checks whether a stolen macOS password works.
+q5sr017aav: Reads the saved login of an AI coding tool from the macOS keychain.
+69axuhudck: Prepares root access without a password for the CI runner account.

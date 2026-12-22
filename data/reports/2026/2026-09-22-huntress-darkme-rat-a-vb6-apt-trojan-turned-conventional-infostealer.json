@@ -52,20 +52,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "rundll32 <dll>,<export>",
-   "program": "rundll32.exe",
-   "section": "The loader: Rundll32.exe and three Visual Basic 6 loaders"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "rundll32.exe /sta {CLSID}",
-   "program": "rundll32.exe",
-   "section": "Stage 1: Coconout.dll, the COM entry point"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "rundll32.exe /sta {CFDC57BA-...}",
    "program": "rundll32.exe",
    "truncated": true,
