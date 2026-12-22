@@ -1,0 +1,21 @@
+{
+ "id": "2026-09-24-securelist-macsync-under-the-microscope-new-delivery-methods-and-a-new",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "MacSync under the microscope: new delivery methods and a new payload",
+ "url": "https://securelist.com/macsync-new-version/121383/",
+ "published": "2026-09-24",
+ "summary": "We look at a new version of the MacSync macOS stealer with a backdoor module that targets crypto enthusiasts and developers.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "xattr -cr <app_name>",
+   "program": "xattr",
+   "section": "Loader, Calendar, and Two Simple Droppers"
+  }
+ ]
+}

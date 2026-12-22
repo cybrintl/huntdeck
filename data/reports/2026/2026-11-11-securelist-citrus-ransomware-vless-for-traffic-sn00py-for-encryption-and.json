@@ -1,0 +1,86 @@
+{
+ "id": "2026-11-11-securelist-citrus-ransomware-vless-for-traffic-sn00py-for-encryption-and",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Citrus Ransomware: VLESS for traffic, Sn00py for encryption, and LLMs lending a hand",
+ "url": "https://securelist.com/citrus-ransomware/121879/",
+ "published": "2026-11-11",
+ "summary": "We break down the Citrus Ransomware group's attacks: the attackers' TTPs and tooling, including VLESS traffic tunneling and LLM use, plus their links to Toy Ghouls.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-54121",
+  "CVE-2020-1337"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\..\\System32\\cmd.exe",
+   "section": "Execution: commands, LLMs, and Impacket"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Execution: commands, LLMs, and Impacket"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\..\\Windows\\System32\\cmd.exe",
+   "section": "Execution: commands, LLMs, and Impacket"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Oracle\\Java\\jhost.exe",
+   "section": "Credential Access: mimikatz, a keylogger, and extraction of credentials from files"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\x64\\mimidrv.sys",
+   "section": "Credential Access: mimikatz, a keylogger, and extraction of credentials from files"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\x64\\mimikatz.exe",
+   "section": "Credential Access: mimikatz, a keylogger, and extraction of credentials from files"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\x64\\mimilib.dll",
+   "section": "Credential Access: mimikatz, a keylogger, and extraction of credentials from files"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\x64\\mimispool.dll",
+   "section": "Credential Access: mimikatz, a keylogger, and extraction of credentials from files"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net users /domain",
+   "program": "net.exe",
+   "section": "Remote discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Remote discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Администраторы домена\" /domain",
+   "program": "net.exe",
+   "section": "Remote discovery"
+  }
+ ]
+}

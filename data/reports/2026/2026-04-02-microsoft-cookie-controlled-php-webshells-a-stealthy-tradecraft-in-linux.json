@@ -1,0 +1,80 @@
+{
+ "id": "2026-04-02-microsoft-cookie-controlled-php-webshells-a-stealthy-tradecraft-in-linux",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Cookie-controlled PHP webshells: A stealthy tradecraft in Linux hosting environments",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/04/02/cookie-controlled-php-webshells-tradecraft-linux-hosting-environments/",
+ "published": "2026-04-02",
+ "summary": "Cookie-gated PHP webshells use obfuscation, php-fpm execution, and cron-based persistence to evade detection in Linux hosting environments. This post examines how this tradecraft conceals execution behind specially crafted HTTP cookies.",
+ "techniques": [
+  "T1190",
+  "T1505.003",
+  "T1027",
+  "T1140",
+  "T1105",
+  "T1059.004",
+  "T1053.003",
+  "T1222.002"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Web Server Spawning Shell",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Base64 Decode Writing PHP File",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "tee Writing PHP Files",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "cPanel / jailshell Abuse",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "High-Risk Combined Pattern",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Unexpected Shell from Backend Workers",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Repeated Execution Pattern (1-Minute Cron)",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo | base64 -d > file.php",
+   "program": "echo",
+   "section": "Commonalities and delivery methods"
+  }
+ ]
+}

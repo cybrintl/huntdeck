@@ -1,0 +1,20 @@
+{
+ "id": "2026-04-01-securelist-a-laughing-rat-crystalx-combines-spyware-stealer-and-prankware",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "A laughing RAT: CrystalX combines spyware, stealer, and prankware features",
+ "url": "https://securelist.com/crystalx-rat-with-prankware-features/119283/",
+ "published": "2026-04-01",
+ "summary": "Kaspersky researchers analyze a new CrystalX RAT distributed as MaaS and featuring extensive spyware, stealer, and prankware capabilities.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+   "section": "The builder and anti-debug features"
+  }
+ ]
+}

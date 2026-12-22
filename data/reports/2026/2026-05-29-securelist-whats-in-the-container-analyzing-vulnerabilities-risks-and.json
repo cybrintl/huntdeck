@@ -1,0 +1,62 @@
+{
+ "id": "2026-05-29-securelist-whats-in-the-container-analyzing-vulnerabilities-risks-and",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "What’s in the container? Analyzing vulnerabilities, risks and protection with Kaspersky Container Security and the KIRA AI assistant",
+ "url": "https://securelist.com/container-security-typical-issues/119974/",
+ "published": "2026-05-29",
+ "summary": "What are the main risks for container environments: vulnerabilities, supply chain attacks, configuration errors; how to improve container security and how Kaspersky Container Security with the KIRA AI assistant can help.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-55182",
+  "CVE-2023-4911",
+  "CVE-2021-4034",
+  "CVE-2025-49844",
+  "CVE-2026-24061",
+  "CVE-2025-32463"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/var/www",
+   "section": "Use of default passwords"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "/bin/sh -c set -xe; apt-get update && apt-get -y install sudo; echo \"\"solr ALL=(ALL) NOPASSWD: ALL\"\" >/etc/sudoers.d/solr;",
+   "program": "sh",
+   "section": "Attacks on sudo"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo 'postgres ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers",
+   "program": "echo",
+   "section": "Attacks on sudo"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "perl -i -pe 's/\\bALL$/NOPASSWD:ALL/g' /etc/sudoers",
+   "program": "perl",
+   "section": "Attacks on sudo"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chmod 0777 /usr/share/cargo /usr/share/cargo/bin",
+   "program": "chmod",
+   "section": "Insecure file permissions"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "wget --no-check-certificate https://github.com/phpvirtualbox/phpvirtualbox/archive/refs/heads/7.2-dev.zip -O phpvirtualbox.zip",
+   "program": "wget",
+   "section": "Lack of integrity checks"
+  }
+ ]
+}

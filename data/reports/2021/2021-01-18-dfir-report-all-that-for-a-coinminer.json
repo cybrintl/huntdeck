@@ -1,0 +1,80 @@
+{
+ "id": "2021-01-18-dfir-report-all-that-for-a-coinminer",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "All That for a Coinminer?",
+ "url": "https://thedfirreport.com/2021/01/18/all-that-for-a-coinminer/",
+ "published": "2021-01-18",
+ "summary": "A threat actor recently brute forced a local administrator password using RDP and then dumped credentials using Mimikatz. They not only dumped LogonPasswords but they also exported all Kerberos tickets. The threat actor used Advanced IP Scanner to scan the environment before RDPing into multiple systems, including a Domain Controller. After an hour of moving […]",
+ "techniques": [
+  "T1059",
+  "T1136",
+  "T1003",
+  "T1133",
+  "T1061",
+  "T1564.001",
+  "T1087.001",
+  "T1046",
+  "T1021",
+  "T1496"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "attrib +h svshost.exe",
+   "program": "attrib.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "attrib +h XMRig CPU mine.exe",
+   "program": "attrib.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "attrib +h config.json",
+   "program": "attrib.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "attrib +h HideAll.bat",
+   "program": "attrib.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "attrib +h xmrig-notls.exe",
+   "program": "attrib.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user %USERNAME% ehs.123",
+   "program": "net.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net accounts",
+   "program": "net.exe",
+   "section": "Discovery"
+  }
+ ]
+}

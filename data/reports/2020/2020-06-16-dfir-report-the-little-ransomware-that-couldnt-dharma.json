@@ -1,0 +1,45 @@
+{
+ "id": "2020-06-16-dfir-report-the-little-ransomware-that-couldnt-dharma",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "The Little Ransomware That Couldn’t (Dharma)",
+ "url": "https://thedfirreport.com/2020/06/16/the-little-ransomware-that-couldnt-dharma/",
+ "published": "2020-06-16",
+ "summary": "Ransomware continues unabated in the year of continually mounting pressure. But for every big game actor out there compromising Fortune listed companies there are the little guys that maybe just aren’t as skilled. Initial access: Threat actor logged in from 217.138.202.116 as a local admin at 0858 UTC. Reconnaissance: The threat actor brought their own […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "MISPPriv 5ee3822c-6828-418c-b619-62de950d210f and 68219",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "vssadmin delete shadows /all",
+   "program": "vssadmin.exe",
+   "section": "Action on Objectives:"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Administrator\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\1pgp.exe",
+   "section": "Action on Objectives:"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\1pgp.exe",
+   "section": "Action on Objectives:"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\1pgp.exe",
+   "section": "Action on Objectives:"
+  }
+ ]
+}

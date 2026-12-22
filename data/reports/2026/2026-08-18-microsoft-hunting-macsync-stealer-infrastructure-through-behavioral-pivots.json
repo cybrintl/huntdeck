@@ -1,0 +1,107 @@
+{
+ "id": "2026-08-18-microsoft-hunting-macsync-stealer-infrastructure-through-behavioral-pivots",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Hunting MacSync Stealer infrastructure through behavioral pivots",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/08/18/hunting-macsync-stealer-infrastructure-through-behavioral-pivots/",
+ "published": "2026-08-18",
+ "summary": "MacSync Stealer rapidly rotates domains to evade detection, but its behavior remains consistent. Learn how Microsoft uncovered 30+ related domains using durable hunting pivots.",
+ "techniques": [
+  "T1059.004",
+  "T1105",
+  "T1082",
+  "T1057",
+  "T1518",
+  "T1555.001",
+  "T1555.003",
+  "T1005",
+  "T1552.001",
+  "T1560.001",
+  "T1071.001",
+  "T1041",
+  "T1020",
+  "T1030",
+  "T1070.004",
+  "T1140"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Hunting objective: Identify rotating infrastructure by request shape",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunting objective: Detect payload retrieval over /curl/",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunting objective: Detect chunked exfiltration over curl HTTP PUT",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunting objective: Find curl command lines with MacSync infrastructure traits",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Hunting objective: Identify AppleScript-launched shell activity",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -kfsSL",
+   "program": "curl",
+   "section": "Discovery of additional rotating infrastructure"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -k -s --max-time 30",
+   "program": "curl",
+   "section": "Discovery of additional rotating infrastructure"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -k -s -X PUT --data-binary @-",
+   "program": "curl",
+   "section": "Discovery of additional rotating infrastructure"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl uploads staged archive chunks using HTTP PUT and --data-binary.",
+   "program": "curl",
+   "section": "Attack chain overview"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/sync",
+   "section": "Phase 4: Data staging and compression"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/osalogging.zip",
+   "section": "Phase 4: Data staging and compression"
+  }
+ ]
+}

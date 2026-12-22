@@ -1,0 +1,275 @@
+{
+ "id": "2026-07-30-securelist-octlurk-and-silklurk-newly-identified-tailored-backdoors-in",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "OctLurk and SilkLurk: newly identified tailored backdoors in cyber-espionage campaign in Central Asia",
+ "url": "https://securelist.com/octlurk-silklurk-backdoors-central-asia/120840/",
+ "published": "2026-07-30",
+ "summary": "Our experts discovered OctLurk and SilkLurk, backdoors operating primarily in memory, targeting Central Asia. They inject plugins to launch shells, scan networks, dump credentials, and keylogging.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe",
+   "section": "OctLurk backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\temp\\in.bat",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "findstr /i /c:\"explorer.exe\"",
+   "program": "findstr.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wevtutil qe Security /f:text /c:5 /rd:true /q:\"*[System[(EventID=4624)]] and *[EventData[Data[@Name='LogonType']=10]]\"",
+   "program": "wevtutil.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"ipconfig|select-string v4 -context 1,3\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WMIC /Node:localhost /Namespace:\\root\\SecurityCenter2 Path AntiVirusProduct Get displayName /Format:List | findstr \"=\"",
+   "program": "wmic.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netstat -ano | findstr LISTENING",
+   "program": "netstat.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netstat -ano | findstr ESTABLISHED",
+   "program": "netstat.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c netstat -ano | findstr \"EST\" | findstr -v 127.0.0.1",
+   "program": "cmd.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe \"get-wmiobject -query 'select * from win32_process' | Select-Object ProcessId,ProcessName,CommandLine,ExecutablePath,CreationDate | Where-object {$_.ProcessId -eq 500} | Format-List\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg query HKLM /s /f \"ProfileImagePath\" /t REG_EXPAND_SZ",
+   "program": "reg.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c dir /b c:\\users",
+   "program": "cmd.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic startup get caption,command | findstr exe",
+   "program": "wmic.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"get-MpComputerStatus\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg query \"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender\\Features\" /v \"TamperProtection\"",
+   "program": "reg.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\" /s",
+   "program": "reg.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wevtutil gl Security /f:xml",
+   "program": "wevtutil.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wevtutil gli \"Windows PowerShell\"",
+   "program": "wevtutil.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wevtutil gl \"Windows PowerShell\" /f:xml",
+   "program": "wevtutil.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wevtutil gl System /f:xml",
+   "program": "wevtutil.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /query /fo LIST /v | findstr \"TaskName> Status> 'Task To Run'> 'Run As User'>\"",
+   "program": "schtasks.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-WmiObject -Class Win32_BIOS | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-WMIObject -Class Win32_PhysicalMemory | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-WMIObject -Class Win32_Processor | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"Get-WMIObject -Class Win32_DiskDrive | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh interface ipv4 show interfaces",
+   "program": "netsh.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"gwmi Win32_NetworkAdapter | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell \"gwmi Win32_NetworkAdapterConfiguration | Format-list\"",
+   "program": "powershell.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "ipconfig /displaydns",
+   "program": "ipconfig.exe",
+   "section": "Victim fingerprinting"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Pictures\\AnyDesk.exe",
+   "section": "Keylogger"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\1.bat",
+   "section": "Remote access : Pandora FMS agents (Pandora RC agent)"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Network\\Connections\\nvgwls.exe",
+   "section": "SilkLurk loader"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Symantec\\RasTls.exe",
+   "section": "PlugX"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Symantec\\RasTls.dll",
+   "section": "PlugX"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%SystemRoot%\\system32\\svchost.exe",
+   "section": "PlugX"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\svchost.exe",
+   "section": "Attribution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\intel\\mscastrac.dll",
+   "section": "Attribution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\intel\\msbasesysdc.dll",
+   "section": "Attribution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\intel\\vulkan-1.dll",
+   "section": "Attribution"
+  }
+ ]
+}

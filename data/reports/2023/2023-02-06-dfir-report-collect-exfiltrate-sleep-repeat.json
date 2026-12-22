@@ -1,0 +1,186 @@
+{
+ "id": "2023-02-06-dfir-report-collect-exfiltrate-sleep-repeat",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Collect, Exfiltrate, Sleep, Repeat",
+ "url": "https://thedfirreport.com/2023/02/06/collect-exfiltrate-sleep-repeat/",
+ "published": "2023-02-06",
+ "summary": "In this intrusion from August 2022, we observed a compromise that was initiated with a Word document containing a malicious VBA macro, which established persistence and communication to a command and control server (C2). Upon performing initial discovery and user enumeration, the threat actor used AutoHotkey to launch a keylogger. AutoHotkey is an open-source scripting […]",
+ "techniques": [
+  "T1566",
+  "T1059.001",
+  "T1204.002",
+  "T1087.002",
+  "T1082",
+  "T1057",
+  "T1033",
+  "T1049",
+  "T1053",
+  "T1113",
+  "T1056.001",
+  "T1573.001",
+  "T1560.001",
+  "T1518.001",
+  "T1083",
+  "T1124",
+  "T1007",
+  "T1112"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\schtasks.exe /run /tn MicrosoftEdgeUpdateTaskMachineUC",
+   "program": "schtasks.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\module\\module.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\module\\readKey.ps1",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\users\\public\\u.zip",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\users\\public\\u.xml",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\Wbem\\WMIC.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -command Get-Process",
+   "program": "powershell.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c sc query WinDefend",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c tzutil /g",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\cmd.exe\" /c tracert 8.8.8.8",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\net.exe\" accounts",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\whoami.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem \"C:\\users\\$env:username\\desktop\\\" | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem \"C:\\users\\$env:username\\downloads\\\" | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem \"C:\\users\\$env:username\\documents\\\" | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem $env:LOCALAPPDATA | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ComputerInfo | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-NetTCPConnection | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-NetIPConfiguration -All | Out-String",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-WmiObject --ComputerName [REDACTED] --Class Win32_ComputerSystem | Select-Object UserName",
+   "truncated": true,
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Invoke-WebRequest -UseBasicParsing -Uri http://ident.me | out-string",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Compress-Archive -Path c:\\users\\public\\u.xml -DestinationPath c:\\users\\public\\u.zip -CompressionLevel Optimal",
+   "section": "Collection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "makecab \"C:\\Users\\<REDACTED>\\AppData\\Local\\Temp\\logFileuyovaqv.bin\" C:\\Users\\<REDACTED>\\AppData\\Local\\Temp\\logFileuyovaqv.cab",
+   "program": "makecab.exe",
+   "truncated": true,
+   "section": "Collection"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "0!@#EWQ654!@#EWQpowershell -command Get-Process^%$RTY:",
+   "section": "Command and Control"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# Operations
+
+## First run
+
+1. In the repository settings, open Pages and set the source to GitHub Actions.
+2. Edit `config/site.json`. The author name and link appear in the footer of every page.
+3. Open the Actions tab, choose Daily, and run it with `pages` set to 10. That fills the ledger from feed archives. Later runs need no input.
+
+The schedule is 05:23 UTC. GitHub disables schedules in repositories with no activity for 60 days. The daily data commit counts as activity.
+
+## Secrets and variables
+
+All are optional.
+
+| Name | Kind | Effect |
+| --- | --- | --- |
+| `DEVTO_API_KEY` | Secret | Posts each brief to dev.to with a canonical link |
+| `MEDIUM_TOKEN` | Secret | Posts to Medium. Needs an integration token issued before Medium stopped giving them out |
+| `LLM_API_KEY` | Secret | Key for an OpenAI-compatible endpoint that drafts the source-report summary |
+| `LLM_BASE_URL` | Variable | Base URL of that endpoint, without `/chat/completions` |
+| `LLM_MODEL` | Variable | Model name at that endpoint |
+
+All three `LLM_` values are needed to turn the summary on. Without them the brief quotes the publisher's feed description, and no model is involved anywhere. GitHub Models was retired in July 2026, so there is no built-in provider. Google AI Studio is one provider with a free tier and an OpenAI-compatible endpoint, `https://generativelanguage.googleapis.com/v1beta/openai`. Check its current limits and data terms.
+
+## Syndication
+
+| Platform | How |
+| --- | --- |
+| Project site and RSS | Automatic |
+| dev.to | Automatic with a key |
+| Medium | Import by hand: open the import page and paste the brief URL. The run summary has the link |
+| Substack | Paste by hand. Substack has no publishing API |
+
+Both dev.to and Medium have rules on AI-assisted writing. Read them before changing the note at the end of each brief:
+
+- [dev.to guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev)
+- [Medium policy](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy)
+
+## Reviewing before publication
+
+To read each brief first, leave `DEVTO_API_KEY` unset and post by hand from the run summary. To hold back the site as well, remove the `schedule` trigger and start the workflow yourself.
+
+## When a run fails
+
+| Symptom | Cause |
+| --- | --- |
+| `every source failed` | Network trouble on the runner. Run it again |
+| `refusing to publish verdicts` | SigmaHQ changed its layout, and too few rules compiled |
+| Conformance test fails | A new Sigma feature or an engine bug. The failing rule is named in the log |
+| Warning `brief rejected by house style` | A sentence broke a rule in `src/editorial/style.ts`. The log quotes it, and the next subject is used instead |
+
+A single failing feed is reported and skipped. Its articles are picked up on the next run.

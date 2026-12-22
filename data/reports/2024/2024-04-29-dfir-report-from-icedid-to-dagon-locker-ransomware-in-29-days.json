@@ -1,0 +1,111 @@
+{
+ "id": "2024-04-29-dfir-report-from-icedid-to-dagon-locker-ransomware-in-29-days",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "From IcedID to Dagon Locker Ransomware in 29 Days",
+ "url": "https://thedfirreport.com/2024/04/29/from-icedid-to-dagon-locker-ransomware-in-29-days/",
+ "published": "2024-04-29",
+ "summary": "Key Takeaways In August 2023, we observed an intrusion that started with a phishing campaign using PrometheusTDS to distribute IcedID. IcedID dropped and executed a Cobalt Strike beacon, which was then used through-out the intrusion. The threat actor leveraged a bespoke PowerShell tool known as AWScollector to facilitate a range of malicious activities including discovery, […]",
+ "techniques": [
+  "T1134",
+  "T1560.001",
+  "T1486",
+  "T1562.004",
+  "T1087.002",
+  "T1069.002",
+  "T1482",
+  "T1567.002",
+  "T1083",
+  "T1490",
+  "T1003.001",
+  "T1204.002",
+  "T1135",
+  "T1055",
+  "T1219",
+  "T1053.005",
+  "T1082",
+  "T1614.001",
+  "T1124",
+  "T1071.001",
+  "T1021.002",
+  "T1059.003",
+  "T1047",
+  "T1059.001",
+  "T1059.007",
+  "T1218.011",
+  "T1027.010",
+  "T1136.002",
+  "T1552.001",
+  "T1562.001",
+  "T1033",
+  "T1039",
+  "T1573",
+  "T1105",
+  "T1020",
+  "T1489"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c \"%temp%\\magnu.w.bat\"",
+   "program": "cmd.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c ren \"%temp%\\magni.waut.a\" \"magni.w\"",
+   "program": "cmd.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32 \"%temp%\\magni.w\", scab \\k arabika752",
+   "program": "rundll32.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\update.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "%WINDIR%\\system32\\rundll32.exe\" update.dll,HTVIyKUVoTzv",
+   "program": "rundll32.exe",
+   "truncated": true,
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\GroupPolicy\\User\\Scripts\\Logon\\test.bat",
+   "section": "Persistence"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\SpecialAccounts\\Userlist",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe C:\\programdata\\microsoft\\sysfunc.dll,run /target=C:\\programdata\\microsoft\\WPD\\",
+   "program": "rundll32.exe",
+   "section": "Impact"
+  }
+ ]
+}

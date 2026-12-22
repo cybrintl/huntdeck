@@ -1,0 +1,126 @@
+{
+ "id": "2022-04-04-dfir-report-stolen-images-campaign-ends-in-conti-ransomware",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Stolen Images Campaign Ends in Conti Ransomware",
+ "url": "https://thedfirreport.com/2022/04/04/stolen-images-campaign-ends-in-conti-ransomware/",
+ "published": "2022-04-04",
+ "summary": "In this intrusion from December 2021, the threat actors utilized IcedID as the initial access vector. IcedID is a banking trojan that first appeared in 2017, usually, it is delivered via malspam campaigns and has been widely used as an initial access vector in multiple ransomware intrusions. Upon execution of the IcedID DLL, discovery activity […]",
+ "techniques": [
+  "T1219",
+  "T1562.001",
+  "T1003.001",
+  "T1518.001",
+  "T1614.001",
+  "T1018",
+  "T1049",
+  "T1083",
+  "T1218.010",
+  "T1218.011",
+  "T1059.001",
+  "T1055",
+  "T1486",
+  "T1482",
+  "T1021.002",
+  "T1047",
+  "T1087.002",
+  "T1068",
+  "T1082",
+  "T1053.005",
+  "T1569.002",
+  "T1071.001"
+ ],
+ "cves": [
+  "CVE-2021-42278",
+  "CVE-2021-42287"
+ ],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Detections Suricata",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -nop -exec bypass -EncodedCommand UwBlAHQALQBNAHAAUAByAGUAZgBlAHIAZQBuAGMAZQAgAC0ARABpAHMAYQBiAGwAZQBSAGUAYQBsAHQAaQBtAGUATQBvAG4AaQB0AG8AcgBpAG4AZwAgACQAdAByAHUAZQA=",
+   "program": "powershell.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Set-MpPreference -DisableRealtimeMonitoring $true",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WMIC /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "program": "wmic.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net config workstation",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C nltest /dclist:",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C net group /domain \"Domain Computers\"",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C net group /domain \"Enterprise Admins\"",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Discovery"
+  }
+ ]
+}

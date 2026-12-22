@@ -1,0 +1,80 @@
+{
+ "id": "2026-06-03-microsoft-preinstall-to-persistence-inside-the-red-hat-npm-miasma",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Preinstall to persistence: Inside the Red Hat npm Miasma credential-stealing campaign",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/06/02/preinstall-persistence-inside-red-hat-npm-miasma-credential-stealing-campaign/",
+ "published": "2026-06-03",
+ "summary": "A large-scale npm supply chain attack compromised over 90 versions of @redhat-cloud-services packages, silently infecting CI/CD environments and developer systems. The malicious code steals credentials from GitHub, cloud platforms, and local machines, then spreads like a worm by republishing trusted packages. Discover how the attack works, what data is at risk, and the steps you can take to protect your organization.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Bun execution from temporary directories",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "CloudProcessEvents",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Bun download activity",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "npm → Node → Bun process chain",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Cloud metadata endpoint access from build processes",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Process memory access (runner scraping)",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "npm token enumeration",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo 'runner ALL=(ALL) NOPASSWD:ALL' > /mnt/runner",
+   "program": "echo",
+   "section": "Privilege escalation"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/sudoers.d",
+   "section": "Privilege escalation"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sudo sh -c \"echo '127.0.0.1 ' >> /etc/hosts\"",
+   "program": "sudo",
+   "section": "Privilege escalation"
+  }
+ ]
+}

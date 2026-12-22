@@ -1,0 +1,24 @@
+{
+ "id": "2026-09-16-securelist-nighteagle-targets-russian-companies",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "NightEagle targets Russian companies",
+ "url": "https://securelist.com/tr/nighteagle-apt-ghostcontainer-and-tunneling/121323/",
+ "published": "2026-09-16",
+ "summary": "Kaspersky GERT experts have uncovered a new campaign by the NightEagle APT, featuring the GhostContainer backdoor and tools hosted on GitHub. The group is also exploiting vulnerabilities in Active Directory and RDP.",
+ "techniques": [],
+ "cves": [
+  "CVE-2020-0688",
+  "CVE-2019-0708"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh interface portproxy add v4tov4 listenport=443 connectaddress=10.0.12.101 connectport=445",
+   "program": "netsh.exe",
+   "section": "Traffic redirection"
+  }
+ ]
+}

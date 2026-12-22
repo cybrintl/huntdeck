@@ -1,0 +1,149 @@
+{
+ "id": "2025-09-08-dfir-report-blurring-the-lines-intrusion-shows-connection-with-three-major",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Blurring the Lines: Intrusion Shows Connection With Three Major Ransomware Gangs",
+ "url": "https://thedfirreport.com/2025/09/08/blurring-the-lines-intrusion-shows-connection-with-three-major-ransomware-gangs/",
+ "published": "2025-09-08",
+ "summary": "Key Takeaways The intrusion began when a user downloaded and executed a malicious file impersonating DeskSoft’s EarthTime application but instead dropped SectopRAT malware. The threat actor deployed multiple malware families, including SystemBC for proxy tunneling, and later Betruger backdoor for additional capabilities. They leveraged various tools such as AdFind, SharpHound, SoftPerfect NetScan, and GT_NET.exe (Grixba) […]",
+ "techniques": [
+  "T1098.007",
+  "T1560.001",
+  "T1119",
+  "T1136",
+  "T1555",
+  "T1003.006",
+  "T1562.001",
+  "T1087.002",
+  "T1069.002",
+  "T1482",
+  "T1048",
+  "T1083",
+  "T1615",
+  "T1570",
+  "T1087.001",
+  "T1136.001",
+  "T1069.001",
+  "T1003.001",
+  "T1204.002",
+  "T1036",
+  "T1127.001",
+  "T1046",
+  "T1135",
+  "T1027",
+  "T1059.001",
+  "T1572",
+  "T1090",
+  "T1547.001",
+  "T1021.001",
+  "T1018",
+  "T1569.002",
+  "T1016",
+  "T1070.006",
+  "T1071.001",
+  "T1059.003",
+  "T1047",
+  "T1543.003"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\WakeWordEngine.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\ccs.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Add-Type -Path \"C:\\Program Files\\Veeam\\Backup and Replication\\Backup Catalog\\Veeam.Backup.Common.dll\"",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\123\\123\\netscan.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\export.zip",
+   "section": "Discovery"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Import-Module ActiveDirectory; Get-ADComputer -Filter {enabled -eq $true} -properties *|select comment, description, Name, DNSHostName, OperatingSystem, LastLogonDate, ipv4address | Export-CSV C:\\Users\\Public\\Music\\AllWindows.csv -NoTypeInformation -Encoding UTF8",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /dclist:",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Program Files\\WinRAR\\WinRAR.exe\" x -iext -ow -ver -imon1 – \"F:\\Shares\\<redacted>\\<redacted>\\<redacted>.zip\" F:\\Shares\\<redacted>\\<redacted>\\<redacted>\\",
+   "program": "winrar.exe",
+   "truncated": true,
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\Music\\winrar-x64-611.exe",
+   "section": "Collection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Program Files\\WinRAR\\WinRAR.exe\" a -ep1 -scul -r0 -iext -imon1 -- . F:\\Shares\\REDACTED\\REDACTED",
+   "program": "winrar.exe",
+   "section": "Collection"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SysWOW64\\rundll32.exe",
+   "section": "SystemBC"
+  }
+ ]
+}

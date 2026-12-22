@@ -1,0 +1,59 @@
+{
+ "id": "2025-12-09-microsoft-shai-hulud-20-guidance-for-detecting-investigating-and",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Shai-Hulud 2.0: Guidance for detecting, investigating, and defending against the supply chain attack",
+ "url": "https://www.microsoft.com/en-us/security/blog/2025/12/09/shai-hulud-2-0-guidance-for-detecting-investigating-and-defending-against-the-supply-chain-attack/",
+ "published": "2025-12-09",
+ "summary": "The Shai‑Hulud 2.0 supply chain attack represents one of the most significant cloud-native ecosystem compromises observed recently.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Attempts of malicious JS execution through node",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Suspicious process launched by malicious JavaScript",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "GitHub exfiltration",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Paths from compromised machines and repositories to cloud key management services",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Setup of the GitHub runner with the malicious repository and downloads of the malicious bun.sh script that facilitates this",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Credential collection using TruffleHog and Azure CLI",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sh -c \"bun run FilePII_81026b…17773.js && exit 1",
+   "program": "sh",
+   "truncated": true,
+   "section": "Mini Shai-Hulud Expanded Campaign (May 2026)"
+  }
+ ]
+}

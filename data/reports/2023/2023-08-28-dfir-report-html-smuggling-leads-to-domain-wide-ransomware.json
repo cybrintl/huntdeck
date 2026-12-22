@@ -1,0 +1,185 @@
+{
+ "id": "2023-08-28-dfir-report-html-smuggling-leads-to-domain-wide-ransomware",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "HTML Smuggling Leads to Domain Wide Ransomware",
+ "url": "https://thedfirreport.com/2023/08/28/html-smuggling-leads-to-domain-wide-ransomware/",
+ "published": "2023-08-28",
+ "summary": "We’ve previously reported on a Nokoyawa ransomware case in which the initial access was via an Excel macro and IcedID malware. This case, which also ended in Nokoyawa Ransomware, involved the threat actor deploying the final ransomware only 12 hours after the initial compromise. This threat actor delivered a password protected ZIP file via HTML […]",
+ "techniques": [
+  "T1204.002",
+  "T1053.005",
+  "T1071.001",
+  "T1486",
+  "T1003.001",
+  "T1016",
+  "T1082",
+  "T1614.001",
+  "T1018",
+  "T1069.001",
+  "T1087.001",
+  "T1482",
+  "T1069.002",
+  "T1087.002",
+  "T1135",
+  "T1518.001",
+  "T1021.001",
+  "T1570",
+  "T1021.002",
+  "T1036.005",
+  "T1055",
+  "T1218.011",
+  "T1560",
+  "T1027.006",
+  "T1078",
+  "T1552.001",
+  "T1552.002",
+  "T1059.001",
+  "T1059.003",
+  "T1047",
+  "T1566.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net config workstation",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WMIC /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "program": "wmic.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user [REDACTED DOMAIN ADMIN] /domain",
+   "program": "net.exe",
+   "truncated": true,
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user Administrator /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C dir *.txt",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C dir *.dll",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f (objectcategory=person) > ad_users.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f objectcategory=computer > ad_computers.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f (objectcategory=organizationalUnit) > ad_ous.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -subnets -f (objectCategory=subnet) > ad_subnets.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -f \"(objectcategory=group)\" > ad_group.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "adfind.exe -gcb -sc trustdmp > ad_trustdmp.txt",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "psexec.exe \\\\[TARGET IP] -u [DOMAIN]\\[USER] -p \"[PASSWORD]\" -s -d -h -r mstdc -accepteula -nobanner c:\\windows\\temp\\p.bat",
+   "program": "psexec.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic /node:\"[TARGET IP]\" /user:\"[DOMAIN]\\[USER]\" /password:\"[PASSWORD]\" process call create \"cmd.exe /c c:\\windows\\temp\\p.bat\"",
+   "program": "wmic.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\temp\\k.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "Nltest - S0359",
+   "program": "nltest.exe",
+   "section": "MITRE"
+  }
+ ]
+}

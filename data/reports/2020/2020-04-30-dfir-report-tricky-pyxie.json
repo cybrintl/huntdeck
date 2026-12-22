@@ -1,0 +1,124 @@
+{
+ "id": "2020-04-30-dfir-report-tricky-pyxie",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Tricky Pyxie",
+ "url": "https://thedfirreport.com/2020/04/30/tricky-pyxie/",
+ "published": "2020-04-30",
+ "summary": "Trickbot has been seen often as a payload dropped by other malware like Emotet, and has been seen dropping many payloads, most notably ransomware. But while Emotet sleeps it may be that this botnet is passing out access to other groups a la Emotet style. In the past month we witnessed a Trickbot infection lie […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\svchost.exe",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\wermgr.exe",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C whoami /groups",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C tasklist /v",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C netstat -na | findstr \"EST\"",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C ipconfig /displaydns",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C wmic /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get displayName,pathtoSignedProductExe",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c \"reg.exe save hklm\\security c:\\windows\\temp\\xqjxxkmbrx\"",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c \"reg.exe save hklm\\system c:\\windows\\temp\\kjmohmuk\"",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c \"reg.exe save hklm\\sam c:\\windows\\temp\\emmbnafzjtwq\"",
+   "program": "cmd.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net share",
+   "program": "net.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net config workstation",
+   "program": "net.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\"",
+   "program": "net.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup",
+   "program": "net.exe",
+   "section": "Group 2 Arrives"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nslookup -type=any %%userdnsdomain%%",
+   "program": "nslookup.exe",
+   "section": "Group 2 Arrives"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "2026-08-14-securelist-apt-group-honeymyte-upgrades-coolclient-the-backdoor-gets-a",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "APT group HoneyMyte upgrades CoolClient: the backdoor gets a kernel-level Windows rootkit",
+ "url": "https://securelist.com/honeymyte-coolclient-driver-rootkit/121028/",
+ "published": "2026-08-14",
+ "summary": "Our experts discovered a new CoolClient backdoor variant with a kernel-mode rootkit driver that hides malicious processes, files, and network connections from security tools and threat analysts.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic /Node:localhost /Namespace:\\\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\"",
+   "program": "wmic.exe",
+   "section": "Technical analysis"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic /Node:localhost /Namespace:\\\\Root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference call Add ExclusionPath=\"$programfiles\\Microsoft\\Windows Defender\\defender.exe\"",
+   "program": "wmic.exe",
+   "section": "Technical analysis"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "xcopy \"$programfiles\\Windows Defender\\*\" \"$programfiles\\Microsoft\\Windows Defender\" /a /s /v /e /f",
+   "program": "xcopy.exe",
+   "section": "Technical analysis"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /create /sc onstart /tn \"\\Microsoft\\Windows\\Windows Defender Advanced Threat Protection Service\" /tr \"\\\"$programfiles\\Microsoft\\Windows Defender\\defender.exe\\\"\" /ru \"system\" /F",
+   "program": "schtasks.exe",
+   "section": "Technical analysis"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Establishing AutoRun persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\winver.exe",
+   "section": "Elevated relaunch and UAC bypass"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\msagent\\Instances",
+   "section": "MiniFilter registration"
+  }
+ ]
+}

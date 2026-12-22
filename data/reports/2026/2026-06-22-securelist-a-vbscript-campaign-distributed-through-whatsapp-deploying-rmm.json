@@ -1,0 +1,27 @@
+{
+ "id": "2026-06-22-securelist-a-vbscript-campaign-distributed-through-whatsapp-deploying-rmm",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "A VBScript campaign distributed through WhatsApp deploying RMM software",
+ "url": "https://securelist.com/whatsapp-vbs-rmm-campaign/120290/",
+ "published": "2026-06-22",
+ "summary": "A Kaspersky researcher analyzes a global malicious campaign that distributes VBS scripts via WhatsApp delivering a UEMS RMM agent through a multi-stage infection chain.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\<username>\\AppData\\Local\\Packages\\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\\LocalState\\Sessions\\<session_identifier>\\Transfers\\<YYYY-MM>\\financial reports(s).vbs\"",
+   "program": "wscript.exe",
+   "section": "Delivery of the initial VBScript file"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\ConsentPromptBehaviorAdmin",
+   "section": "VBS script 1: UAC configuration modification"
+  }
+ ]
+}
