@@ -6,6 +6,8 @@
 | [Elastic detection-rules](https://github.com/elastic/detection-rules) | Elastic License 2.0 | Searched during the build. Only titles and links are published |
 | [Splunk Security Content](https://github.com/splunk/security_content) | Apache-2.0 | Searched during the build. Only titles and links are published |
 | [HEARTH](https://github.com/THORCollective/HEARTH) | MIT | Searched during the build. Only titles and links are published |
+| [Microsoft Sentinel content](https://github.com/Azure/Azure-Sentinel) | MIT | Searched during the build. Only titles and links are published |
+| [pySigma](https://github.com/SigmaHQ/pySigma) and its [Kusto backend](https://github.com/AttackIQ/pySigma-backend-kusto) | LGPL | Run during the build to translate Sigma rules to KQL. The translations stay under the Detection Rule License and carry the rule's title and author |
 | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), [Spline Sans Mono](https://github.com/SorkinType/SplineSansMono) | SIL Open Font License 1.1 | Site typefaces |
 
 Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description and short quotations of commands. It does not store or republish articles.

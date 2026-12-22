@@ -163,8 +163,8 @@ function explain(b: Behaviour, context: Context, several = false): string[] {
 }
 
 function pointers(b: Behaviour): string[] {
-  const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH' } as const
-  return b.related.slice(0, 4).map(item => {
+  const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH', microsoft: 'Microsoft KQL' } as const
+  return b.related.slice(0, 5).map(item => {
     const title = plainTypography(item.title)
     const short = title.length > 120 ? `${title.slice(0, 117).replace(/\s\S*$/, '')}...` : title
     return `- ${names[item.source]} ${item.type}: [${linkText(short)}](${item.url}), which also names ${list(item.shared.slice(0, 2).map(term => code(term, 50)))}`

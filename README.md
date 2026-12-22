@@ -38,9 +38,10 @@ The rest are everyday commands, depend on detail the report leaves out, or are c
 1. Reads 13 vendor and research feeds.
 2. Extracts commands, PowerShell, registry paths and named pipes. Sections with defender advice are skipped.
 3. Evaluates each one against the current SigmaHQ rules and gives a verdict: fires, weak, depends, silent, routine or inconclusive.
-4. Looks up Elastic, Splunk and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
-5. Updates a ledger in Git, so the day a gap closes is on record.
-6. Writes one brief, if there is something to say, and publishes the site.
+4. Looks up Elastic, Splunk, Microsoft Sentinel and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
+5. Translates the Sigma rules to KQL for Microsoft Defender XDR with [pySigma](https://github.com/SigmaHQ/pySigma), a rule-based converter. Each evidence page shows the KQL of the rules that fire, or of the nearest one with a note that it has the same gap.
+6. Updates a ledger in Git, so the day a gap closes is on record.
+7. Writes one brief, if there is something to say, and publishes the site.
 
 It runs on GitHub Actions and GitHub Pages. There is no server, database or paid service.
 
@@ -63,6 +64,7 @@ Node 22 or later and Git are required.
 ```sh
 npm ci
 npm run corpus                                   # download the rule repositories
+npm run kql                                      # optional: translate the Sigma rules to KQL (needs Python 3.10+)
 npm run huntdeck -- check report.html            # a file, a URL or - for standard input
 npm run huntdeck -- check --json - < commands.txt
 npm test && npm run lint:prose && npm run build
