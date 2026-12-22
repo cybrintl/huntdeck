@@ -11,13 +11,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "cmd.exe /c C:\\Programdata\\plink.exe",
-   "program": "cmd.exe",
-   "section": "Plink Tunnel"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\ProgramData\\plink.exe",

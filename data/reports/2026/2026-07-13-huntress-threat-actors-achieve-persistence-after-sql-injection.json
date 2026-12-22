@@ -19,13 +19,6 @@
    "section": "Teeing things up: Recon and persistence"
   },
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy",
-   "program": "powershell.exe",
-   "section": "The joke's on you"
-  },
-  {
    "kind": "file",
    "platform": "windows",
    "raw": "C:\\ProgramData\\tjoke\\qd_tjoke.bat",

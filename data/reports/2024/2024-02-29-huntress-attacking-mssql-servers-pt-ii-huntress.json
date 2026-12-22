@@ -2,7 +2,7 @@
  "id": "2024-02-29-huntress-attacking-mssql-servers-pt-ii-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Attacking MSSQL Servers, Pt. II | Huntress",
+ "title": "Attacking MSSQL Servers, Pt. II",
  "url": "https://www.huntress.com/blog/attacking-mssql-servers-pt-ii",
  "published": "2024-02-29",
  "summary": "The publication of the first blog post led a Huntress SOC analyst to identify and escalate a second, similar incident. A deeper investigation into the activity made it clear that the Huntress SOC had obviated several Trigona ransomware attacks, protecting customers from the impact of a ransomware infection.",

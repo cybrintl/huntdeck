@@ -11,12 +11,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Add-AppxPackage -Register",
-   "section": "Prerequisites"
-  },
-  {
    "kind": "command",
    "platform": "windows",
    "raw": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock\" `",

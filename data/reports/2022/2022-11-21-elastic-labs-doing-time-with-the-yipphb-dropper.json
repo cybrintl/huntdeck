@@ -28,20 +28,6 @@
   {
    "kind": "command",
    "platform": "linux",
-   "raw": "cat dllsica.txt | base64 -D | xxd | head",
-   "program": "cat",
-   "section": "Loader phase"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "cat dllsica.txt | base64 -D > dllsica.bin",
-   "program": "cat",
-   "section": "Loader phase"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
    "raw": "echo \"bdw6ufv4/moc.lruynit//:sptth\" | rev",
    "program": "echo",
    "section": "Dropper phase"
@@ -49,30 +35,9 @@
   {
    "kind": "command",
    "platform": "linux",
-   "raw": "cat 10oct8000.txt | rev | base64 -D > 10oct8000.bin",
-   "program": "cat",
-   "section": "RAT phase"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
    "raw": "grep -oP ''\\''\\K[A-Za-z0-9+/]+={0,2}(?='\\'';)'",
    "program": "grep",
    "section": "Loader and Dropper"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "echo \"${line}\" | base64 -d | iconv -f UTF-16 -t UTF-8 | awk '{ if ( match($0, /'\\''([^'\\'']+\\/\\/:s?ptth)'\\''/, arr)) { n=split(arr[1],arr2,\"\"); for(i=1;i<=n;i++){s=arr2[i] s}; print s}; if ( match($0, /'\\''(https?:\\/\\/[^'\\'']+)'\\''/, arr)){ print arr[1] } }'",
-   "program": "echo",
-   "section": "Loader and Dropper"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "curl -v -A \"${USER_AGENT}\" -o \"file-${ctr}\" -L --connect-timeout 10 \"${line}\" 2>>\"log-${ctr}.txt\"",
-   "program": "curl",
-   "section": "RAT"
   }
  ]
 }

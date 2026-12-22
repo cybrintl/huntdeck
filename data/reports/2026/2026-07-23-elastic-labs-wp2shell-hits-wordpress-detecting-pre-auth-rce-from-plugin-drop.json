@@ -34,13 +34,6 @@
    "raw": "sh -c -- id; whoami; hostname",
    "program": "sh",
    "section": "What commands does the wp2shell PoC run after exploitation?"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "sh -c -- d=$(pwd); case \"$d\" in */wp-content/plugins/*) cd / && rm -rf \"$d\";; esac",
-   "program": "sh",
-   "section": "What commands does the wp2shell PoC run after exploitation?"
   }
  ]
 }

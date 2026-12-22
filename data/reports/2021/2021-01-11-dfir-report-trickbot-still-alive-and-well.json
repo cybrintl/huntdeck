@@ -172,13 +172,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /c C:\\Perflogs\\434.bat",
-   "program": "cmd.exe",
-   "section": "Lateral Movement"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "wmic /node:\"192.168.1.2\" process call create \"C:\\Perflogs\\434.bat\"",
    "program": "wmic.exe",
    "section": "Lateral Movement"

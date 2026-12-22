@@ -26,13 +26,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe main.py -h",
-   "program": "python.exe",
-   "section": "EDR activities"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe main.py --wfb -u [victim2]@[redacted2].com",
    "program": "python.exe",
    "truncated": true,
