@@ -2,7 +2,7 @@
  "id": "2023-04-21-huntress-critical-vulnerabilities-in-papercut-print-management-software",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Critical Vulnerabilities in PaperCut Print Management Software | Huntress",
+ "title": "Critical Vulnerabilities in PaperCut Print Management Software",
  "url": "https://www.huntress.com/blog/critical-vulnerabilities-in-papercut-print-management-software",
  "published": "2023-04-21",
  "summary": "Our team is tracking in-the-wild exploitation of zero-day vulnerabilities against PaperCut MF/NG which allow for unauthenticated remote code execution due to an authentication bypass.",

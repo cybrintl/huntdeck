@@ -138,13 +138,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "net localgroup Administrateurs (comment: French translation of the named group administrators)",
-   "program": "net.exe",
-   "section": "Discovery"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "adfind.exe -f \"(objectcategory=person)\"",
    "program": "adfind.exe",
    "section": "Discovery"
@@ -210,12 +203,6 @@
    "platform": "windows",
    "raw": "net view \"Second Domain Controller name\"",
    "program": "net.exe",
-   "section": "Discovery"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "\"Command\": \"Invoke-ShareFinder -CheckShareAccess -Verbose | Out-File -Encoding ascii C:\\ProgramData\\shares.txt\"",
    "section": "Discovery"
   },
   {

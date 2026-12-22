@@ -2,7 +2,7 @@
  "id": "2024-02-28-huntress-blackcat-ransomware-affiliate-ttps-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "BlackCat Ransomware Affiliate TTPs | Huntress",
+ "title": "BlackCat Ransomware Affiliate TTPs",
  "url": "https://www.huntress.com/blog/blackcat-ransomware-affiliate-ttps",
  "published": "2024-02-28",
  "summary": "This blog post provides a detailed look at the TTPs of a ransomware affiliate operator. In this case, the endpoint had been moved to another infrastructure (as illustrated by various command lines, and confirmed by the partner), so while Huntress SOC analysts reported the activity to the partner, no Huntress customer was impacted by the ransomware deployment.",

@@ -75,13 +75,6 @@
    "section": "Disabling Logging"
   },
   {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "PowerShell Defender Threat Severity Default Action Set to 'Allow' or 'NoAction'",
-   "program": "powershell.exe",
-   "section": "An evolving playbook: Same core, new layers"
-  },
-  {
    "kind": "registry",
    "platform": "windows",
    "raw": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",

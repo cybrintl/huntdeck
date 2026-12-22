@@ -2,7 +2,7 @@
  "id": "2024-03-28-huntress-mssql-to-screenconnect-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "MSSQL to ScreenConnect | Huntress",
+ "title": "MSSQL to ScreenConnect",
  "url": "https://www.huntress.com/blog/mssql-to-screenconnect",
  "published": "2024-03-28",
  "summary": "Huntress continues to see MSSQL server systems being attacked, and in recent incidents have seen overlap with previous incidents, not only in the use of LOLBins, but also in IP addresses used by the threat actor.",

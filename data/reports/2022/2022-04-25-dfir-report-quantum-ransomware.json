@@ -52,7 +52,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "WMIC /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "raw": "WMIC /Node:localhost /Namespace:\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
    "program": "wmic.exe",
    "section": "Discovery"
   },

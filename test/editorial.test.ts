@@ -25,7 +25,7 @@ const command = (raw: string, program: string): Artifact => ({ kind: 'command', 
 const report = (id: string, published: string, artifacts: Artifact[]): ReportRecord => ({
   id, source: 's', sourceName: 'Example Labs', title: `Report ${id} \u2014 a story`, url: `https://example.com/${id}`, published,
   summary: 'An actor used a hotel network to install a certificate on the laptops of guests. The activity began in May.',
-  techniques: [], cves: [], queries: [], artifacts,
+  techniques: ['T1016'], cves: [], queries: [], artifacts,
 })
 const covered = command('certutil -addstore root x.cer', 'certutil.exe')
 const gap = command('certutil -addstore ca x.cer', 'certutil.exe')

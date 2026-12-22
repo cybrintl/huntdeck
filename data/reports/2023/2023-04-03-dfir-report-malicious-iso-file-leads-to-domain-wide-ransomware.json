@@ -56,13 +56,6 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\system32\\cmd.exe /c D:\\max\\eyewear.bat",
-   "program": "cmd.exe",
-   "section": "Malicious ISO file"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
    "raw": "xcopy /s /i /e /h max\\easygoing.dat C:\\Users\\[REDACTED]\\AppData\\Local\\Temp\\*",
    "program": "xcopy.exe",
    "truncated": true,

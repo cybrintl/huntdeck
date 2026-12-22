@@ -59,7 +59,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "net localgroup Administrators Support /add & net localgroup \\\"Remote Desktop Users\\\" Support /add",
+   "raw": "net localgroup Administrators Support /add & net localgroup \"Remote Desktop Users\" Support /add",
    "program": "net.exe",
    "section": "Local accounts"
   },

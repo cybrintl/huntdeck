@@ -67,7 +67,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\System32\\wbem\\wmic.exe /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "raw": "C:\\Windows\\System32\\wbem\\wmic.exe /Node:localhost /Namespace:\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
    "program": "wmic.exe",
    "section": "Collect system information - command ID (4)"
   },
@@ -81,7 +81,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "C:\\Windows\\System32\\cmd.exe /c wmic.exe /node:localhost /namespace:\\\\root\\SecurityCenter2 path AntiVirusProduct Get DisplayName | findstr /V /B /C:displayName || echo No Antivirus installed",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c wmic.exe /node:localhost /namespace:\\root\\SecurityCenter2 path AntiVirusProduct Get DisplayName | findstr /V /B /C:displayName || echo No Antivirus installed",
    "program": "cmd.exe",
    "section": "Collect system information - command ID (4)"
   },

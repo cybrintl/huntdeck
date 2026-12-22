@@ -30,16 +30,24 @@ const value = (node: unknown): string => {
   return String(node)
 }
 
+/** Some feeds escape twice and leave `&#;x26;#;39;` in the text. */
+const unescapeTwice = (text: string): string => text
+  .replace(/&#;?x26;/gi, '&').replace(/&?#;?(\d{2,4});/g, (_, code: string) => String.fromCharCode(Number(code)))
+
 export function plainText(html: string): string {
   const { document } = parseHTML(`<!doctype html><html><body>${html}</body></html>`)
-  return (document.body.textContent ?? '').replace(/\s+/g, ' ').trim()
+  return unescapeTwice(document.body.textContent ?? '').replace(/\s+/g, ' ').trim()
 }
 
 export const loadSources = async (): Promise<Source[]> =>
   JSON.parse(await readFile('config/sources.json', 'utf8')) as Source[]
 
+/** A missing date often arrives as 1 January 1970. */
+const EARLIEST = Date.UTC(2005, 0, 1)
+
 /** Accepts RSS 2.0, RSS 1.0 and Atom. Items without a usable date are dropped. */
 export function parseFeed(xml: string, source: string): FeedItem[] {
+  if (/^\s*<(?:!doctype html|html)/i.test(xml)) throw new Error('the site answered with a web page')
   const root = parser.parse(xml)
   const channel = root.rss?.channel ?? root['rdf:RDF'] ?? root.feed
   if (!channel) throw new Error('not an RSS or Atom document')
@@ -48,7 +56,7 @@ export function parseFeed(xml: string, source: string): FeedItem[] {
     const links = [item.link].flat()
     const url = value(links.find(link => link?.['@rel'] === 'alternate')?.['@href'] ?? links[0]?.['@href'] ?? links[0]).trim()
     const date = new Date(value(item.pubDate ?? item.published ?? item['dc:date'] ?? item.updated))
-    if (!/^https?:\/\//.test(url) || Number.isNaN(date.getTime())) return []
+    if (!/^https?:\/\//.test(url) || !(date.getTime() > EARLIEST)) return []
     const summary = plainText(value(item.description ?? item.summary))
     return [{
       source,

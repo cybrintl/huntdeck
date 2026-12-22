@@ -2,7 +2,7 @@
  "id": "2024-09-20-huntress-akira-ransomware-indicators-huntress",
  "source": "huntress",
  "sourceName": "Huntress",
- "title": "Akira Ransomware Indicators | Huntress",
+ "title": "Akira Ransomware Indicators",
  "url": "https://www.huntress.com/blog/akira-ransomware-indicators",
  "published": "2024-09-20",
  "summary": "Tracking various indicators associated with different attacks, Huntress analysts have been able to identify specific indicators (threat actor workstation names, passwords associated with new user account creation or current account modification, CloudFlare tunnel tokens) that are associated with Akira ransomware infections. By detecting these indicators much earlier in the attack chain, organizations can inhibit or even obviate file encryption malware deployment.",

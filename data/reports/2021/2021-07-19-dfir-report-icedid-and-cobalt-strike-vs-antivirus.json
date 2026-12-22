@@ -45,7 +45,7 @@
   {
    "kind": "command",
    "platform": "windows",
-   "raw": "WMIC /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "raw": "WMIC /Node:localhost /Namespace:\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
    "program": "wmic.exe",
    "section": "Discovery"
   },
@@ -81,13 +81,6 @@
    "kind": "command",
    "platform": "windows",
    "raw": "cmd.exe /C nltest /domain_trusts /all_trusts",
-   "program": "cmd.exe",
-   "section": "Discovery"
-  },
-  {
-   "kind": "command",
-   "platform": "windows",
-   "raw": "cmd.exe /C C:\\Windows\\Temp\\adf\\adf.bat",
    "program": "cmd.exe",
    "section": "Discovery"
   },
