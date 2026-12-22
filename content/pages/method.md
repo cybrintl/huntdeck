@@ -51,7 +51,7 @@ It does not say the behavior is malicious either. Plenty of commands are missed 
 
 ## The hunts, the map and the toolbox
 
-The [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/) are kept in `knowledge/hunts.yml`. The daily run never changes their steps. The commands on each page are picked from the reports by a search pattern in the same file, so new reports add to them.
+The [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/) are kept in `knowledge/hunts.yml`. The daily run never changes their steps. A search pattern in the same file picks the commands on each page, so new reports add to them.
 
 The [ATT&CK map](https://cybrintl.github.io/huntdeck/coverage/) counts Sigma rules by the technique their authors assigned. An attacker command appears under a technique when a rule with that technique matches it. A command that no rule matches has no technique, because HuntDeck does not guess one.
 
