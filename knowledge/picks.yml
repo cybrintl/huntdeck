@@ -1,4 +1,4 @@
-# Gaps shown on the home page, chosen by hand. Each was checked against the Sigma
+# Gaps shown on the home page. Each was checked against the Sigma
 # rules before it was added. An entry leaves the page when a rule starts to fire.
 #
 # The key is the behavior ID in the page address.
