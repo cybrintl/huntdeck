@@ -15,6 +15,7 @@
     "huntdeck": "tsx src/cli/main.ts",
     "corpus": "tsx src/cli/main.ts corpus",
     "kql": "python3 -m venv .cache/python && .cache/python/bin/pip install -q --disable-pip-version-check -r tools/requirements.txt && .cache/python/bin/python tools/kql.py .cache/corpus/sigma .cache/kql.json",
+    "kql:test": "tools/kusto.sh && .cache/python/bin/python tools/kql_test.py .cache/corpus/sigma .cache/kql.json .cache/kql-tests.json",
     "daily": "tsx src/cli/main.ts daily",
     "build": "tsx src/cli/main.ts site",
     "lint:prose": "tsx src/cli/main.ts lint",

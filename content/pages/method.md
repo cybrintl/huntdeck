@@ -49,7 +49,11 @@ It does not say the behavior is malicious either. Plenty of silent commands are 
 
 The KQL on evidence pages is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://cybrintl.github.io/huntdeck/api/kql.json).
 
-A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the page says so. HuntDeck does not run the KQL, so test it on your own data first.
+A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the page says so. Every translated query is run in Microsoft's Kusto engine before it is published. The attack events recorded by SigmaHQ are rewritten to the layout of the Defender tables, and each query is run against all of them. A query that fails, or does not return the event recorded for its rule, is left off the site. The results also have to agree with HuntDeck's own evaluator, which reads the original events.
+
+That test caught real faults. The converter's Defender profile looks for registry value names in the key column and writes numbers the way Sysmon does, so 45 of 57 registry queries missed their own event. HuntDeck corrects this with fixed mappings, which are in `tools/kql.py`.
+
+Two limits remain. The events were recorded with Sysmon and rewritten, not captured by Defender. And the test says nothing about volume, so check how much a query returns on your own data.
 
 ## Who writes the briefs
 

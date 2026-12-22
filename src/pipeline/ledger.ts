@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFile, readdir } from 'node:fs/promises'
 import { artifactKey } from '../engine/extract.ts'
 import type { Artifact, RuleHit, Verdict } from '../engine/types.ts'
 import { isAlerting, type Engine } from '../engine/verdict.ts'
@@ -62,8 +64,19 @@ export function buildBehaviours(reports: readonly ReportRecord[], engine: Engine
 
 export interface Transition { key: string; from: Verdict['outcome']; to: Verdict['outcome']; rule?: string }
 
-/** Records verdicts that changed since the previous run. */
-export function updateLedger(ledger: Ledger, behaviours: Map<string, Behaviour>, corpus: Corpus, today: string): Transition[] {
+export async function engineVersion(): Promise<string> {
+  const folder = new URL('../engine/', import.meta.url)
+  const files = await Promise.all((await readdir(folder)).sort().map(file => readFile(new URL(file, folder))))
+  return createHash('sha256').update(Buffer.concat(files)).digest('hex').slice(0, 12)
+}
+
+/**
+ * Records verdicts that changed since the previous run. When the evaluator
+ * itself changed, differences are corrections of ours and not news about
+ * Sigma, so they are adopted without a history entry.
+ */
+export function updateLedger(ledger: Ledger, behaviours: Map<string, Behaviour>, corpus: Corpus, today: string, engine?: string): Transition[] {
+  const corrected = ledger.engine !== engine
   const transitions: Transition[] = []
   for (const [key, behaviour] of behaviours) {
     if (!isTracked(behaviour.artifact)) continue
@@ -71,6 +84,9 @@ export function updateLedger(ledger: Ledger, behaviours: Map<string, Behaviour>,
     const entry = ledger.entries[key]
     if (!entry) {
       ledger.entries[key] = { firstReported: behaviour.firstReported, outcome, since: today, history: [] }
+    } else if (entry.outcome !== outcome && corrected) {
+      entry.outcome = outcome
+      entry.since = today
     } else if (entry.outcome !== outcome) {
       const rule = behaviour.coveredBy?.id
       transitions.push({ key, from: entry.outcome, to: outcome, ...(rule && { rule }) })
@@ -83,6 +99,7 @@ export function updateLedger(ledger: Ledger, behaviours: Map<string, Behaviour>,
   for (const key of Object.keys(ledger.entries)) if (!behaviours.has(key)) delete ledger.entries[key]
   ledger.updated = today
   ledger.commits = corpus.commits
+  if (engine) ledger.engine = engine
   return transitions
 }
 
