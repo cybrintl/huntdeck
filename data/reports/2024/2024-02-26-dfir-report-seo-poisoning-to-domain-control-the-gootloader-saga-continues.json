@@ -1,0 +1,27 @@
+{
+ "id": "2024-02-26-dfir-report-seo-poisoning-to-domain-control-the-gootloader-saga-continues",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "SEO Poisoning to Domain Control: The Gootloader Saga Continues",
+ "url": "https://thedfirreport.com/2024/02/26/seo-poisoning-to-domain-control-the-gootloader-saga-continues/",
+ "published": "2024-02-26",
+ "summary": "Key Takeaways More information about Gootloader can be found in the following reports: The DFIR Report, GootloaderSites, Mandiant, Red Canary, & Kroll. An audio version of this report can be found on Spotify, Apple, YouTube, Audible, & Amazon. Submit your feedback on this report for a chance to win free swag! The DFIR Report Services We […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "hkcu:\\software\\microsoft\\Personalization\\geRBAdXTDCkN",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SYSTEM\\CurrrentControlSet\\Control\\Terminal Server\" /f /v fDenyTSConnections /t REG_DWORD /d 0",
+   "program": "reg.exe",
+   "section": "Lateral Movement"
+  }
+ ]
+}

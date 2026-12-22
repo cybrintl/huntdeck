@@ -1,0 +1,142 @@
+{
+ "id": "2022-11-14-dfir-report-bumblebee-zeros-in-on-meterpreter",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "BumbleBee Zeros in on Meterpreter",
+ "url": "https://thedfirreport.com/2022/11/14/bumblebee-zeros-in-on-meterpreter/",
+ "published": "2022-11-14",
+ "summary": "In this intrusion from May 2022, the threat actors used BumbleBee as the initial access vector from a Contact Forms campaign. We have previously reported on two BumbleBee intrusions (1, 2), and this report is a continuation of a series of reports uncovering multiple TTPs seen by BumbleBee post exploitation operators. The intrusion began with […]",
+ "techniques": [
+  "T1204.002",
+  "T1059.003",
+  "T1059.001",
+  "T1055",
+  "T1070.004",
+  "T1003.001",
+  "T1068",
+  "T1570",
+  "T1078",
+  "T1569.002",
+  "T1021.002",
+  "T1018",
+  "T1057",
+  "T1069.002",
+  "T1218.011",
+  "T1087.002",
+  "T1082",
+  "T1003.002",
+  "T1135",
+  "T1550.002",
+  "T1553.005",
+  "T1548.002",
+  "T1071.001",
+  "T1566.002",
+  "T1036"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "%windir%\\system32\\cmd.exe /c start rundll32.exe mkl2n.dll,kXlNkCKgFC",
+   "program": "cmd.exe",
+   "section": "Initial Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c echo wafrms > \\\\.\\pipe\\wafrms",
+   "program": "cmd.exe",
+   "section": "Privilege Escalation"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Privilege Escalation"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\svchost.exe",
+   "section": "Process Injection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "procdump64.exe -accepteula -ma lsass.exe C:\\ProgramData\\lsass.dmp",
+   "program": "procdump64.exe",
+   "section": "LSASS Dump"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C reg.exe save hklm\\sam c:\\ProgramData\\sam.hive",
+   "program": "cmd.exe",
+   "section": "Registry Hives Dump"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe C:\\Windows\\system32\\cmd.exe /C reg.exe save hklm\\security c:\\ProgramData\\security.save",
+   "program": "cmd.exe",
+   "section": "Registry Hives Dump"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe C:\\Windows\\system32\\cmd.exe /C reg.exe save hklm\\system c:\\ProgramData\\system.save",
+   "program": "cmd.exe",
+   "section": "Registry Hives Dump"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /dclist:DOMAIN",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Computers\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "whoami /groups",
+   "program": "whoami.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo %USERDOMAIN%",
+   "program": "echo",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c rundll32.exe C:\\ProgramData\\n23.dll,AddProgram",
+   "program": "cmd.exe",
+   "section": "Lateral Movement"
+  }
+ ]
+}

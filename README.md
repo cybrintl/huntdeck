@@ -1,56 +1,109 @@
 # HuntDeck
 
-HuntDeck is a public, browser-based threat-hunting and threat-intelligence reference. It is designed for hunting teams, threat intelligence analysts, detection engineers, and SOC analysts—not as a personal hunt tracker.
+Threat reports publish the commands attackers ran. HuntDeck replays each one against the logic of 2,300+ public Sigma rules and shows which ones trigger nothing. Those are worth a hunt.
 
-The site is static: no account, application server, analytics, or server-side user data. The browser reads published JSON snapshots. IOC text submitted to the triage page is processed in memory in that browser and is not uploaded. The only saved browser preference is the selected visual theme.
+[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Replay your own commands](https://cybrintl.github.io/huntdeck/replay/) | [Method](https://cybrintl.github.io/huntdeck/method/)
 
-HuntDeck takes product inspiration from [OffSec Radar](https://radar.offseq.com/) and other public threat-intelligence tools. Its priority is actionable hunting context: hypotheses, telemetry guidance, reusable queries, ATT&CK references, detection content, and supporting vulnerability, indicator, and threat-report data.
+```text
+$ npx tsx src/cli/main.ts check commands.txt
 
-## What it provides
+SILENT       reg add "HKLM\System\CurrentControlSet\Services\WdFilter" /v "Start" /t REG_DWORD /d "4" /f
+             nearest  Security Service Disabled Via Reg.EXE, wants CommandLine contains v Start and d 4
+```
 
-- **Daily brief:** current snapshot counts and freshness, high-priority hunt ideas, KEV/EPSS context, and recent threat-report leads.
-- **Hunt library:** searchable hypotheses with ATT&CK mappings, telemetry guidance, investigation pivots, validation caveats, false-positive considerations, and KQL/SPL/Elastic/Sigma examples. Export the currently filtered hunts as a portable Markdown hunt pack.
-- **Technique map:** ATT&CK techniques linked to indexed hypotheses and detection rules. This is a content index, not a claim about any organization's deployed coverage.
-- **IOC intelligence and triage:** browse and filter the published multi-feed IOC snapshot, export a filtered CSV, or extract and compare indicators from local text; export matches as CSV or STIX 2.1.
-- **Detection rules and hunt queries:** search native KQL, Splunk SPL, Elastic KQL, and Sigma content. Filter by platform, source, ATT&CK technique, severity, and telemetry.
-- **Intel leads:** research headlines from OffSec Radar, SANS Internet Storm Center, Cisco Talos, Microsoft Security, Palo Alto Networks Unit 42, and Kaspersky Securelist, with source status, summaries, severity/CVSS, CVEs, and links. Extracted ATT&CK references link to matching hypotheses when available.
-- **Themes:** Light, Dark, Ocean, and Forest, with the selected appearance stored only in local browser preferences.
+That command turns off a Microsoft Defender driver. It comes from a [2021 ransomware intrusion](https://thedfirreport.com/2021/10/18/icedid-to-xinglocker-ransomware-in-24-hours/). Sigma has a rule for it, but the rule looks for `v Start` and `d 4`, and the operators put quotes around both values. Reading the report next to an ATT&CK matrix would not show that.
 
-Data is informational and may be incomplete. Verify source reports, validate query fields against your own telemetry, and do not treat an IOC absent from a snapshot as safe.
+## The problem
 
-## Run locally
+A hunting team reads a report and has to decide what to look for. Mapping it to ATT&CK does not settle that, because a technique can have fifty rules and still miss the one command in the report. The useful question is narrower: would any rule fire on this exact text, and if not, which rule came closest and what did it want?
+
+HuntDeck answers that by evaluation. It rebuilds the event each reported command would have produced and runs the Sigma rule logic against it.
+
+## What it has found
+
+The first run, on December 22, 2026, read 150 reports by The DFIR Report, Kaspersky and Microsoft, going back to 2020. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
+
+| | |
+| --- | --- |
+| Distinct behaviors extracted | 1,161 |
+| Trigger an alerting rule | 663 |
+| Trigger only a hunting or low-level rule | 135 |
+| Trigger nothing | 237 |
+| Median wait for a rule, where it came after the report | 262 days, for 131 behaviors |
+
+The rest are everyday commands, depend on detail the report leaves out, or are cut short in the report. Rule dates come from the rules themselves.
+
+## What it does each day
+
+1. Reads 16 vendor and research feeds.
+2. Extracts commands, PowerShell, registry paths and named pipes. Sections with defender advice are skipped.
+3. Evaluates each one against the current SigmaHQ rules and gives a verdict: fires, weak, depends, silent, routine or inconclusive.
+4. Looks up Elastic, Splunk and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
+5. Updates a ledger in Git, so the day a gap closes is on record.
+6. Writes one brief, if there is something to say, and publishes the site.
+
+It runs on GitHub Actions and GitHub Pages. There is no server, database or paid service.
+
+## What it will not do
+
+It never generates a query, a rule or a verdict with a language model. If a report ships queries, HuntDeck names them and links to the publisher.
+
+A model may draft one paragraph per brief, the summary of the source report. The draft is thrown away if it contains a name, number or file name that the source does not. The brief says when a model was used. Without a model key, the brief quotes the publisher instead.
+
+## How the engine is tested
+
+SigmaHQ publishes recorded attack events with the rule each must trigger. CI replays all of them that fall in a supported category, 431 at the time of writing, and fails if one is missed.
+
+The evaluator uses three-valued logic. Reports quote fragments, so a test on something the report does not mention is undecided. It is never counted as a miss.
+
+## Run it
+
+Node 22 or later and Git are required.
 
 ```sh
 npm ci
-npm run dev
+npm run corpus                                   # download the rule repositories
+npm run huntdeck -- check report.html            # a file, a URL or - for standard input
+npm run huntdeck -- check --json - < commands.txt
+npm test && npm run lint:prose && npm run build
 ```
 
-Quality checks:
+| Command | Purpose |
+| --- | --- |
+| `check` | Replay one report or a list of commands |
+| `corpus` | Download and compile the rule repositories |
+| `ingest --pages 10` | Read the feeds, going back through archives where the feed allows it |
+| `daily` | Update the ledger and write the brief |
+| `publish` | Send the newest brief to configured platforms |
+| `site` | Build `dist/` |
+| `lint` | Check all prose against the house style |
 
-```sh
-npm test
-npm run validate:snapshots
-npm run typecheck
-npm run build
+## Layout
+
+```text
+src/engine/      Sigma compiler, evaluator, extraction. Runs in Node and the browser
+src/pipeline/    Feeds, rule repositories, ledger, syndication
+src/editorial/   Topic choice, brief composition, house style, grounding checks
+src/site/        Static site generator
+knowledge/       Analyst notes on programs and telemetry. The pipeline never edits them
+content/briefs/  Published briefs
+data/            Reports, seen URLs and the verdict ledger
 ```
 
-## Static data and deployment
+Setup for your own copy, including syndication, is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a source, a note or a fix, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The client uses only static JSON from `public/data/`; it makes no runtime intelligence-feed API calls. Report-to-hypothesis relationships are derived in the browser from exact ATT&CK technique IDs in the snapshots; no backend or user tracking is involved. The **Build Data** GitHub Actions workflow runs daily at 00:00 UTC or can be started manually. It fetches KEV, EPSS, ATT&CK, IOC feeds, Sigma rules, Microsoft Sentinel hunting queries, Splunk Security Content, and the RSS sources above; generates hunt templates and the manifest; validates the snapshots; and publishes the static site. Feed statuses and warnings are visible in the relevant workspaces. If a source is unavailable, the workflow retains last-good data where available.
+## Related work
 
-Feed breadth is curated rather than unlimited: some intelligence APIs require keys or accounts, and bulk blocklists can be stale, noisy, or restricted by their terms. HuntDeck does not query vendor APIs from the visitor's browser.
+- [HEARTH](https://github.com/THORCollective/HEARTH) collects hunt hypotheses. HuntDeck links to them where they match.
+- [TI Mindmap HUB](https://ti-mindmap-hub.com) summarizes and structures threat reports.
+- [RSigma](https://github.com/timescale/rsigma) evaluates Sigma rules against your logs. HuntDeck evaluates them against published reporting.
 
-Changes pushed to `main` run CI and the GitHub Pages deployment workflow. Configure Pages to use **GitHub Actions** as its source.
+## Limits
 
-## Privacy and licensing
+- Commands shown only in screenshots are missed.
+- Cloud, identity and network rules are not evaluated yet.
+- Silent means that no public Sigma rule fires on the text. Commercial and private rules are outside the test.
 
-The service worker caches the application shell and public data for offline use. Theme preference is stored in this browser only. Triage input is not persisted or sent to HuntDeck. Feed and detection data have their own attribution and reuse terms; check [docs/ATTRIBUTION.md](./docs/ATTRIBUTION.md) before redistribution or commercial use.
+## License
 
-HuntDeck's own code is licensed under [Apache-2.0](./LICENSE). This does not relicense third-party snapshots, feeds, or detection content.
-
-## Inspiration
-
-- [OffSec Radar](https://radar.offseq.com/) — threat context and the RSS feed used by HuntDeck.
-- [ThreatFeed](https://github.com/jozeta/ThreatFeed) — client-side intelligence briefing concept.
-- [KQL threat-hunting queries](https://github.com/cyb3rmik3/KQL-threat-hunting-queries) — query-library direction.
-- [IntelOwl](https://github.com/intelowlproject/IntelOwl) — public threat-intelligence workflow ideas.
+Code is under [Apache-2.0](LICENSE). Sigma rules belong to their authors under the [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License). Reports belong to their publishers. HuntDeck stores short quotations and links, never articles. See [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md).

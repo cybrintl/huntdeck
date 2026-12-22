@@ -1,42 +1,39 @@
 {
   "name": "huntdeck",
-  "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Replays the tradecraft published in threat reports against public Sigma rules and shows hunters what nothing fires on.",
   "license": "Apache-2.0",
   "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "huntdeck": "bin/huntdeck.mjs"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/copy-spa-fallback.mjs",
-    "preview": "vite preview",
-    "test": "tsx --test src/utils/*.test.ts scripts/*.test.ts",
-    "validate:snapshots": "tsx scripts/validate-snapshots.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "fetch:all": "tsx scripts/fetch-kev.ts && tsx scripts/fetch-epss.ts && tsx scripts/fetch-attack.ts && tsx scripts/fetch-iocs.ts && tsx scripts/fetch-rules.ts && tsx scripts/fetch-news.ts",
-    "fetch:news": "tsx scripts/fetch-news.ts",
-    "build:data": "tsx scripts/build-hypotheses.ts && tsx scripts/build-snapshot.ts && tsx scripts/validate-snapshots.ts"
+    "huntdeck": "tsx src/cli/main.ts",
+    "corpus": "tsx src/cli/main.ts corpus",
+    "daily": "tsx src/cli/main.ts daily",
+    "build": "tsx src/cli/main.ts site",
+    "lint:prose": "tsx src/cli/main.ts lint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "serve": "npx --yes serve dist"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.80.7",
-    "lucide-react": "^0.513.0",
-    "minisearch": "^7.1.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.6.1"
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "fast-xml-parser": "^5.12.1",
+    "linkedom": "^0.18.15",
+    "marked": "^18.4.2",
+    "smol-toml": "^1.9.1",
+    "tsx": "^4.23.16",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.3",
-    "autoprefixer": "^10.4.21",
-    "fast-xml-parser": "^5.11.2",
-    "oxlint": "^0.9.10",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10",
-    "yaml": "^2.9.1"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }

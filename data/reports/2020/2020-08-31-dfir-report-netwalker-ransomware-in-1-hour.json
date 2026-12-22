@@ -1,0 +1,57 @@
+{
+ "id": "2020-08-31-dfir-report-netwalker-ransomware-in-1-hour",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "NetWalker Ransomware in 1 Hour",
+ "url": "https://thedfirreport.com/2020/08/31/netwalker-ransomware-in-1-hour/",
+ "published": "2020-08-31",
+ "summary": "The threat actor logged in through RDP, attempted to run a Cobalt Strike Beacon, and then dumped memory using ProcDump and Mimikatz. Next, they RDPed into a Domain Controller, minutes before using PsExec to run the NetWalker ransomware payload on all Domain joined systems. The entire intrusion took ~1 hour. What is NetWalker? NetWalker, as […]",
+ "techniques": [
+  "T1018"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Detects AdFind usage from our case",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /dclist:",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Computers\" /DOMAIN",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user Administrator",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "procdump64.exe -ma lsass.exe lsass.dmp",
+   "program": "procdump64.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\psexec.exe @ip-list.txt -d",
+   "program": "psexec.exe",
+   "section": "Objectives"
+  }
+ ]
+}

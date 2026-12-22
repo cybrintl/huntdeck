@@ -1,0 +1,26 @@
+{
+ "id": "2026-05-28-securelist-pirates-in-the-crosshairs-how-one-cybercrime-gang-has-been",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Pirates in the crosshairs: how one cybercrime gang has been infecting book, movie, and TV show fans for years",
+ "url": "https://securelist.com/video-books-pirates-miners-rat/119943/",
+ "published": "2026-05-28",
+ "summary": "Our experts continue to track attacks targeting consumers of pirated content, both books and movies. 2026 saw the discovery of new target sites with tens of millions of visitors, while the miner gained a RAT module.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Policies\\Microsoft\\MRT",
+   "section": "Main module"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Main module"
+  }
+ ]
+}

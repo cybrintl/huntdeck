@@ -1,0 +1,165 @@
+{
+ "id": "2026-04-16-microsoft-dissecting-sapphire-sleets-macos-intrusion-from-lure-to",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Dissecting Sapphire Sleet’s macOS intrusion from lure to compromise",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/",
+ "published": "2026-04-16",
+ "summary": "The Microsoft Defender Security Research Team uncovered a sophisticated macOS intrusion campaign attributed to the North Korean threat actor Sapphire Sleet that abuses user driven execution and social engineering to bypass macOS security protections and steal credentials, cryptocurrency assets, and sensitive data.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Suspicious osascript execution with curl piping",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Suspicious curl activity with campaign user-agent strings",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Search for network connections to the Sapphire Sleet C2 domains and IP addresses used in this campaign",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "TCC database manipulation detection",
+   "tables": [
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "/Library/LaunchDaemons",
+   "tables": [
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Application Support",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "systemupdate.app",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Search for network connections to Telegram Bot API endpoints, used by this campaign to exfiltrate stolen credentials",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Search for evidence of reflective Mach-O loading, the technique used by the icloudz backdoor to execute code in memory",
+   "tables": [
+    "DeviceEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Suspicious caffeinate and sleep prevention activity",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Search for the specific malicious file hashes associated with this Sapphire Sleet campaign across file events",
+   "tables": [
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Data staging and exfiltration activity",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Script Editor launching suspicious child processes",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "The following query checks for connections to the Sapphire Sleet C2 domains and IP addresses across network session data",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Detect Microsoft Defender Antivirus detections related to Sapphire Sleet",
+   "tables": [
+    "DeviceInfo"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "sysctl hw.model",
+   "program": "sysctl",
+   "section": "Reconnaissance and C2 registration"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/lg4err",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "sysctl -n hw.model",
+   "program": "sysctl",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchDaemons",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "sw_vers -productVersion",
+   "program": "sw_vers",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com.apple.identification.plist",
+   "section": ".google.docs"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchDaemons/com.google.webkit.service.plist",
+   "section": ".google.docs"
+  }
+ ]
+}

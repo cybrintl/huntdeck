@@ -1,0 +1,26 @@
+{
+ "id": "2026-09-04-securelist-angry-birds-toy-ghouls-new-toys",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Angry Birds: Toy Ghouls’ new toys",
+ "url": "https://securelist.com/toy-ghouls-new-hivemq-and-element-backdoors/121270/",
+ "published": "2026-09-04",
+ "summary": "Kaspersky GERT experts have discovered new backdoors used by the Toy Ghouls group. One version of the backdoor uses the HiveMQ MQTT broker as its command-and-control server; the other uses the Matrix-based Element messenger.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Cryptography\\MachineGuid",
+   "section": "Installation"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\synapse\\Config\\SealedConfig",
+   "section": "Installation"
+  }
+ ]
+}

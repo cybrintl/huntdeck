@@ -1,0 +1,51 @@
+{
+ "id": "2026-11-17-securelist-operation-shadowcloud-cloud-servicebased-backdoors-targeting",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Operation ShadowCloud: cloud service–based backdoors targeting government networks in Asia and Africa. Part 1",
+ "url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/",
+ "published": "2026-11-17",
+ "summary": "In part 1 of our analysis of the recently uncovered Operation ShadowCloud, we discuss the initial infection stage, the GitDoor backdoor using GitHub as a C2, and the shellcode families it loads.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\system32\\start.exe",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\system32\\sbiedll.dll",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\dts\\pc\\apo4x\\dtsapo4service.exe",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\dts\\pc\\apo4x\\python39.dll",
+   "section": "Initial infection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "whoami /groups",
+   "program": "whoami.exe",
+   "section": "Custom shellcodes"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\Microsoft\\SystemCertificates\\Cache\\logs.dat",
+   "section": "Custom shellcodes"
+  }
+ ]
+}

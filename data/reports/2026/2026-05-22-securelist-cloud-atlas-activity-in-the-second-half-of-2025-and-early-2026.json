@@ -1,0 +1,23 @@
+{
+ "id": "2026-05-22-securelist-cloud-atlas-activity-in-the-second-half-of-2025-and-early-2026",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Cloud Atlas activity in the second half of 2025 and early 2026: new tools and a new payload",
+ "url": "https://securelist.com/cloud-atlas-2026/119895/",
+ "published": "2026-05-22",
+ "summary": "Cloud Atlas attacks the public sector and diplomatic structures of Russia and Belarus, using ReverseSocks, SSH, and Tor for persistence in infected systems and its new tool, PowerCloud.",
+ "techniques": [],
+ "cves": [
+  "CVE-2018-0802"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "taskkill.exe /F /Im winrar.exe",
+   "program": "taskkill.exe",
+   "section": "Initial infection"
+  }
+ ]
+}

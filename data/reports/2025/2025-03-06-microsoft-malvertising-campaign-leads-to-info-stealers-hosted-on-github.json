@@ -1,0 +1,99 @@
+{
+ "id": "2025-03-06-microsoft-malvertising-campaign-leads-to-info-stealers-hosted-on-github",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Malvertising campaign leads to info stealers hosted on GitHub",
+ "url": "https://www.microsoft.com/en-us/security/blog/2025/03/06/malvertising-campaign-leads-to-info-stealers-hosted-on-github/",
+ "published": "2025-03-06",
+ "summary": "Microsoft detected a large-scale malvertising campaign in early December 2024 that impacted nearly one million devices globally. The attack originated from illegal streaming websites embedded with malvertising redirectors and ultimately redirected users to GitHub to deliver initial access payloads as the start of a modular and multi-stage attack chain.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Github-hosted first-stage payload certificate serial numbers",
+   "tables": [
+    "DeviceFileCertificateInfo",
+    "DeviceTvmCertificateInfo"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Dropbox-hosted first-stage payload certificate serial number",
+   "tables": [
+    "DeviceFileCertificateInfo",
+    "DeviceTvmCertificateInfo"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Surface devices that may have communicated with second stage C2 IP addresses related to this activity",
+   "tables": [
+    "IdentityQueryEvents",
+    "CloudAppEvents",
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Surface devices that may have communicated with fourth stage C2 IP addresses related to this activity",
+   "tables": [
+    "IdentityQueryEvents",
+    "CloudAppEvents",
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify AutoIT scripts launching chromium-based browsers (such as chrome.exe, msedge.exe, brave.exe) in remote debugging mode",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify DPAPI decryption activity originating from AutoIT scripts",
+   "tables": [
+    "DeviceEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify DPAPI decryption activity originating from LOLBAS binaries (RegAsm.exe and MSBuild.exe)",
+   "tables": [
+    "DeviceEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify AutoIT scripts (renamed or otherwise) accessing sensitive browser files",
+   "tables": [
+    "DeviceEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify LOLBAS binaries (RegAsm.exe and MSBuild.exe) accessing sensitive browser files",
+   "tables": [
+    "DeviceEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /d /s /c \"\"C:Users<user>AppDataLocalTempApproachAllan.exe\"\"",
+   "program": "cmd.exe",
+   "section": "Third-stage .exe analysis"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe\" /c copy Beauty Beauty.cmd && Beauty.cmd",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Third-stage .exe analysis"
+  }
+ ]
+}

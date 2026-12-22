@@ -1,0 +1,35 @@
+{
+ "id": "2026-11-06-securelist-virtualization-security-attack-layers-and-misconfiguration",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Virtualization security: attack layers and misconfiguration impact",
+ "url": "https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819/",
+ "published": "2026-11-06",
+ "summary": "A detailed breakdown of misconfigurations in virtual environment cybersecurity as shown by examples of ransomware cases on ESXi and Proxmox environments.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-22224",
+  "CVE-2026-31431",
+  "CVE-2024-21626",
+  "CVE-2026-41567",
+  "CVE-2026-41568",
+  "CVE-2026-42306"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chmod a+x esx && chmod 777 esx",
+   "program": "chmod",
+   "section": "Case #1: From network monitoring to ESXi encryption"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "nohup ./esx /p /vmfs/ /depth 5 /log /wipe",
+   "program": "nohup",
+   "section": "Case #1: From network monitoring to ESXi encryption"
+  }
+ ]
+}

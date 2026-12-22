@@ -1,0 +1,27 @@
+{
+ "id": "2026-02-05-securelist-stan-ghouls-targeting-russia-and-uzbekistan-with-netsupport-rat",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Stan Ghouls targeting Russia and Uzbekistan with NetSupport RAT",
+ "url": "https://securelist.com/stan-ghouls-in-uzbekistan/118738/",
+ "published": "2026-02-05",
+ "summary": "We analyze the recent Stan Ghouls campaign targeting organizations in Russia and Uzbekistan: Java-based loaders, the NetSupport RAT, and a potential interest in IoT.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\malicious_key_name",
+   "section": "The malicious loader"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks Create /TN \"[malicious_task_name]\" /TR \"[path_to_run.bat]\" /SC ONLOGON /RL LIMITED /F /RU \"[%USERNAME%]\"",
+   "program": "schtasks.exe",
+   "section": "The malicious loader"
+  }
+ ]
+}

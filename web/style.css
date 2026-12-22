@@ -1,0 +1,116 @@
+@font-face { font-family: Schibsted; src: url(fonts/schibsted.woff2) format('woff2'); font-weight: 400 900; font-display: swap }
+@font-face { font-family: Spline; src: url(fonts/spline-mono.woff2) format('woff2'); font-weight: 300 700; font-display: swap }
+
+:root {
+  color-scheme: light dark;
+  --ground: #eef1ef; --sheet: #fafbfa; --ink: #15201b; --soft: #4c5a53; --rule: #cbd3ce; --link: #0b5c7a;
+  --fires: #1b7345; --weak: #6f7420; --depends: #a35c00; --silent: #bd2b17; --inconclusive: #6b7670; --routine: #6b7670;
+  --sans: Schibsted, 'Helvetica Neue', Arial, sans-serif; --mono: Spline, ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101714; --sheet: #17201c; --ink: #e4ebe7; --soft: #9caba3; --rule: #2e3b35; --link: #79c3e0;
+    --fires: #58bd86; --weak: #b9bf5a; --depends: #e2a04a; --silent: #f2806d; --inconclusive: #93a099; --routine: #93a099;
+  }
+}
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans) }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px }
+.skip { position: absolute; left: -999px }
+.skip:focus { left: 1rem; top: 1rem; background: var(--sheet); padding: .5rem 1rem }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem }
+
+header.site { border-bottom: 1px solid var(--rule) }
+header.site .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: baseline; padding-block: 1rem }
+.brand { font-weight: 850; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; margin-right: auto }
+header.site nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem }
+header.site nav a { color: var(--soft); text-decoration: none; padding: .25rem 0 }
+header.site nav a:hover, header.site nav a[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--ink) }
+
+main { padding: 2.75rem 0 4rem }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.018em; text-wrap: balance }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 820; margin: 0 0 1rem; max-width: 22ch }
+h2 { font-size: 1.5rem; font-weight: 760; margin: 3rem 0 .75rem }
+h3 { font-size: 1.125rem; font-weight: 720; margin: 2.25rem 0 .5rem }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 44rem; margin: 0 0 2rem }
+.meta { color: var(--soft); font-size: .9375rem }
+
+code, pre, .mono { font-family: var(--mono); font-size: .875em }
+code { overflow-wrap: anywhere }
+pre { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--ink); padding: .875rem 1rem; overflow-x: auto; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere }
+pre code { font-size: 1em }
+
+/* One tick per tracked behavior, in ledger order. Height repeats what color says. */
+.strip { display: flex; align-items: flex-end; gap: 2px; height: 4.5rem; margin: 0 0 .75rem; padding: 0; list-style: none; border-bottom: 1px solid var(--ink) }
+.strip li { flex: 1 1 0; min-width: 1px; max-width: 14px; height: 100% }
+.strip a { display: block; height: 100%; position: relative }
+.strip a::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: var(--fires) }
+.strip .v-weak::after { height: 40%; background: var(--weak) }
+.strip .v-depends::after { height: 62%; background: var(--depends) }
+.strip .v-silent::after { height: 100%; background: var(--silent) }
+.strip .v-routine::after { height: 10%; background: var(--routine) }
+.strip .v-inconclusive::after { height: 10%; background: var(--inconclusive) }
+@media (max-width: 45rem) { .strip { gap: 1px } .strip li:nth-last-child(n+111) { display: none } }
+.strip a:hover::after { background: var(--ink) }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; margin: 0 0 2.5rem; list-style: none; color: var(--soft); font-size: .9375rem }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums }
+.legend li::before { content: ''; display: inline-block; width: .625rem; height: .625rem; margin-right: .5rem; background: currentColor }
+.legend .v-fires::before { color: var(--fires) } .legend .v-weak::before { color: var(--weak) }
+.legend .v-depends::before { color: var(--depends) } .legend .v-silent::before { color: var(--silent) }
+.legend .v-routine::before { color: var(--routine) }
+.legend .v-inconclusive::before { color: var(--inconclusive) }
+
+.note { color: var(--soft); max-width: 44rem; margin: -1.5rem 0 2.5rem }
+
+.verdict { font-weight: 700; font-size: .875rem; white-space: nowrap; text-transform: capitalize }
+.verdict.v-fires { color: var(--fires) } .verdict.v-weak { color: var(--weak) } .verdict.v-depends { color: var(--depends) }
+.verdict.v-silent { color: var(--silent) } .verdict.v-routine { color: var(--routine) } .verdict.v-inconclusive { color: var(--inconclusive) }
+
+.today { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 4px solid var(--ink); padding-top: 1.25rem; margin-top: 1rem }
+.today h2 { margin: .25rem 0 .5rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); max-width: 28ch }
+.today h2 a { color: inherit; text-decoration: none } .today h2 a:hover { text-decoration: underline }
+.today p { max-width: 44rem; margin: 0 }
+
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: .9375rem }
+th { text-align: left; font-weight: 650; color: var(--soft); border-bottom: 1px solid var(--ink); padding: .5rem 1rem .5rem 0; vertical-align: bottom }
+td { border-bottom: 1px solid var(--rule); padding: .625rem 1rem .625rem 0; vertical-align: top }
+td:last-child, th:last-child { padding-right: 0 }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums }
+td a.artifact { color: var(--ink); text-decoration-color: var(--rule) }
+
+.list { list-style: none; padding: 0; margin: 0 }
+.list li { border-bottom: 1px solid var(--rule); padding: .875rem 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .25rem 1.25rem }
+.list a { font-weight: 650; color: var(--ink) }
+.list p { margin: .125rem 0 0; color: var(--soft); font-size: .9375rem }
+@media (max-width: 40rem) { .source { display: none } header.site nav { gap: 0 1rem } .brand { width: 100% } }
+@media (max-width: 40rem) { .list li { grid-template-columns: minmax(0, 1fr) } }
+
+.article { max-width: 46rem }
+.article h1 { max-width: none }
+.article blockquote { margin: 1rem 0; padding-left: 1.125rem; border-left: 4px solid var(--rule); color: var(--soft) }
+.article li { margin: .25rem 0 }
+.article table { display: block; overflow-x: auto }
+.article td { min-width: 6rem }
+.article td:nth-child(2) { min-width: 12rem }
+
+form.filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin: 0 0 1rem }
+form.filters[hidden] { display: none }
+label { display: grid; gap: .25rem; font-size: .9375rem; color: var(--soft) }
+input, select, textarea, button { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--soft); border-radius: 3px; padding: .5rem .625rem }
+textarea { width: 100%; min-height: 11rem; font-family: var(--mono); font-size: .9375rem; line-height: 1.5; resize: vertical }
+button { background: var(--ink); color: var(--ground); border-color: var(--ink); font-weight: 650; padding: .5rem 1.25rem; cursor: pointer }
+button:disabled { opacity: .55; cursor: progress }
+.run { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .75rem 0 2rem }
+.result { border-top: 1px solid var(--rule); padding: 1rem 0 }
+.result-head { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline }
+.plain { list-style: none; padding: 0; margin: .5rem 0 0; font-size: .9375rem; color: var(--soft) }
+@media (min-width: 40rem) { .result .plain { margin-left: 8.5rem } }
+@media (max-width: 40rem) { .result-head { grid-template-columns: minmax(0, 1fr); gap: .125rem } }
+
+footer.site { border-top: 1px solid var(--rule); color: var(--soft); font-size: .9375rem; padding: 1.5rem 0 2.5rem }
+footer.site p { max-width: 46rem; margin: 0 0 .5rem }

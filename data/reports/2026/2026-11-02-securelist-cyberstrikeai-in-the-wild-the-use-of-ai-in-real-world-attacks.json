@@ -1,0 +1,20 @@
+{
+ "id": "2026-11-02-securelist-cyberstrikeai-in-the-wild-the-use-of-ai-in-real-world-attacks",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations",
+ "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/",
+ "published": "2026-11-02",
+ "summary": "We analyze a series of attacks on educational institutions that were fully automated during the post-exploitation phase using the CyberStrikeAI penetration testing framework.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Persistence"
+  }
+ ]
+}

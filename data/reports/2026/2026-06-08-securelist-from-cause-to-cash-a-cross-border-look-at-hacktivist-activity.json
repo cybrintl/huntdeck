@@ -1,0 +1,40 @@
+{
+ "id": "2026-06-08-securelist-from-cause-to-cash-a-cross-border-look-at-hacktivist-activity",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "From cause to cash: a cross-border look at hacktivist activity",
+ "url": "https://securelist.com/tr/hacktivists-broaden-attack-geography/120115/",
+ "published": "2026-06-08",
+ "summary": "Hacktivist outfits, namely 4BID, Hakerskii Kit, and C.A.S., are now targeting organizations across Kazakhstan, the UAE, Egypt, and Syria.",
+ "techniques": [],
+ "cves": [
+  "CVE-2023-44976"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Additional functionality"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\ClearWater_x64.exe",
+   "section": "Additional functionality"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PersonalizationCSP",
+   "section": "Additional functionality"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-Process|Where-Object{$w -notcontains $_.Name.ToLower()}|Stop-Process -Force",
+   "section": "Additional functionality"
+  }
+ ]
+}

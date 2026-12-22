@@ -1,0 +1,218 @@
+{
+ "id": "2026-12-03-securelist-from-eagerbee-to-phantomnet-2026-tracing-the-links-between",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia",
+ "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+ "published": "2026-12-03",
+ "summary": "How the PhantomNet, EAGERBEE, and ShadowRelay modular backdoors are connected to each other and to the HelloNet campaign. We break down the architecture of new plugins, previously undocumented loaders, and attack chains in Russia.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\svchost.exe",
+   "section": "Phase 1. EAGERBEE activity and a new plugin"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\imsman.dll",
+   "section": "Phase 1. EAGERBEE activity and a new plugin"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Taxcom\\CryptoAxw.exe",
+   "section": "ShadowRelay loader"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c call <path to .bat file>",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "ShadowRelay file plugin"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\ServerManager\\EventMt.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Search\\EventMg.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\zomnet.dll",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc create Ntmssvc binpath= \"C:\\Windows\\System32\\svchost.exe -k netsvcs\" type= share start= auto displayname= \"Network Monitor Serial Service\"",
+   "program": "sc.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc failure Ntmssvc reset= 0 actions= restart/0",
+   "program": "sc.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\Ntmssvc\\Parameters /v ServiceDll /t REG_EXPAND_SZ /d C:\\Windows\\System32\\zomnet.dll",
+   "program": "reg.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\Ntmssvc\\Parameters /v ServiceMain /t REG_SZ /d ServiceMain",
+   "program": "reg.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\Ntmssvc\\Parameters /v ServiceDllUnloadOnStop /t REG_DWORD /d 1",
+   "program": "reg.exe",
+   "section": "Links between ShadowRelay, EAGERBEE, and the HelloNet campaign"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net user <username> /do",
+   "program": "net.exe",
+   "section": "Reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group <group name> /do",
+   "program": "net.exe",
+   "section": "Reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netstat -ano >>$temp\\tmp.ini",
+   "program": "netstat.exe",
+   "section": "Reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "psping.exe -accepteula <ip>",
+   "program": "psping.exe",
+   "section": "Reconnaissance"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /Create /S <ip> /U <username> /P <password> /SC ONCE /ST 19:00 /TN docker /TR <cmd> /RU system",
+   "program": "schtasks.exe",
+   "section": "Lateral movement"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /run /S <ip> /U <username> /P <password> /TN docker",
+   "program": "schtasks.exe",
+   "section": "Lateral movement"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic /node:<ip> /user:<username> /password:<password> process call create <cmd>",
+   "program": "wmic.exe",
+   "section": "Lateral movement"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic RDTOGGLE WHERE ServerName=<domain name> call SetAllowTSConnections 1",
+   "program": "wmic.exe",
+   "section": "Lateral movement"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest /v UseLogonCredential /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Credential extraction"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg save hklm\\sam sabg.log",
+   "program": "reg.exe",
+   "section": "Credential extraction"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\tasks\\1.dmp",
+   "section": "Credential extraction"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic process call create \"cmd /c c:\\progra~1\\sobol\\SblUpdate64.exe 0087aefedb61f3a53b2c\"",
+   "program": "wmic.exe",
+   "section": "Second incident"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\data.dat",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\mscoree.dll",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\clrver.exe",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\AutoIt3.exe",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\cf_%08x.dat",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%PUBLIC%\\Libraries\\cache.dat",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\SysConfig.dat",
+   "section": "Phase 4. New version of PhantomNet backdoor"
+  }
+ ]
+}

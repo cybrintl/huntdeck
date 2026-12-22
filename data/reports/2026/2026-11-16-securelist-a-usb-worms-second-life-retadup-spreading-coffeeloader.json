@@ -1,0 +1,33 @@
+{
+ "id": "2026-11-16-securelist-a-usb-worms-second-life-retadup-spreading-coffeeloader",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "A USB worm’s second life: Retadup spreading CoffeeLoader",
+ "url": "https://securelist.com/retadup-delivers-coffeeloader/121908/",
+ "published": "2026-11-16",
+ "summary": "A new version of CoffeeLoader is spreading through Retadup, an old USB worm whose infrastructure was seized by law enforcement back in 2019.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "SPL",
+   "title": "New Armoury variant",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\b79faace\\b79faace.dll",
+   "section": "CoffeeLoader downloader"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe \"C:\\ProgramData\\b79faace\\b79faace.dll\",SetCodecs",
+   "program": "rundll32.exe",
+   "section": "CoffeeLoader downloader"
+  }
+ ]
+}

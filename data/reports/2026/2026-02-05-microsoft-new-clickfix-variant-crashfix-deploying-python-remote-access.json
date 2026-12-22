@@ -1,0 +1,70 @@
+{
+ "id": "2026-02-05-microsoft-new-clickfix-variant-crashfix-deploying-python-remote-access",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "New Clickfix variant ‘CrashFix’ deploying Python Remote Access Trojan",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/02/05/clickfix-variant-crashfix-deploying-python-rat-trojan/",
+ "published": "2026-02-05",
+ "summary": "CrashFix crashes browsers to coerce users into executing commands that deploy a Python RAT, abusing finger.exe and portable Python to evade detection and persist on high‑value systems.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Use the below query to identify the presence of Malicious chrome Extension",
+   "tables": [
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Identify the malicious to identify Network connection related to Chrome Extension",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Use the below query to identify the abuse of LOLBIN Finger.exe",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Use the below query to Identify the network connection to malicious IP address",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Use the below query to identify the network connection to Beacon IP address",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Use the below query to identify the Registry RUN persistence",
+   "tables": [
+    "DeviceRegistryEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Use the below query to identify the scheduled task persistence",
+   "tables": [
+    "DeviceEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Technical Overview"
+  }
+ ]
+}

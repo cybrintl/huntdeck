@@ -1,0 +1,182 @@
+{
+ "id": "2020-11-05-dfir-report-ryuk-speed-run-2-hours-to-ransom",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Ryuk Speed Run, 2 Hours to Ransom",
+ "url": "https://thedfirreport.com/2020/11/05/ryuk-speed-run-2-hours-to-ransom/",
+ "published": "2020-11-05",
+ "summary": "Intro Since the end of September Ryuk has been screaming back into the news. We’ve already covered 2 cases in that timeframe. We’ve seen major healthcare providers, managed service providers, and furniture manufactures all reportedly being hit. The Cyber Security and Infrastructure Security Agency (CISA) released an advisory claiming that a mass Ryuk campaign against […]",
+ "techniques": [
+  "T1018",
+  "T1566.002",
+  "T1059.001",
+  "T1059",
+  "T1204",
+  "T1055",
+  "T1068",
+  "T1482",
+  "T1069.002",
+  "T1087.002",
+  "T1021.002",
+  "T1021.001",
+  "T1560",
+  "T1048.003",
+  "T1071",
+  "T1043",
+  "T1486",
+  "T1553.002",
+  "T1569.002",
+  "T1053.005",
+  "T1547.001",
+  "T1558.003"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Detects AdFind usage from a past case",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\services.exe",
+   "section": "Execution"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Services\\ff49429\\ImagePath",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\System32\\schtasks.exe\" /CREATE /SC ONSTART /TN jf0c /TR \"'C:\\Users\\pagefilerpqy.exe'\" /f /RL HIGHEST",
+   "program": "schtasks.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\System32\\schtasks.exe\" /CREATE /SC ONCE /ST 17:21:58 /TN 9T6ukfi6 /TR \"'C:\\Users\\pagefilerpqy.exe'\" /f /RL HIGHEST",
+   "program": "schtasks.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "REG ADD \"HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /V \\\"microsoft update\\\" /t REG_SZ /F /D \"SCHTASKS /run /tn 9T6ukfi6\"",
+   "program": "reg.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup \"administrator\"",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"domain admins\" /dom",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -f \"(objectcategory=person)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -f \"(objectcategory=computer)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -f \"(objectcategory=organizationalUnit)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -subnets -f \"(objectCategory=subnet)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -f \"(objectcategory=group)\"",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "AdFind.exe -gcb -sc trustdmp",
+   "program": "adfind.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\net.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\taskkill.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\taskmgr.exe",
+   "section": "Impact"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\wbem\\wmiprvse.exe",
+   "section": "Impact"
+  }
+ ]
+}

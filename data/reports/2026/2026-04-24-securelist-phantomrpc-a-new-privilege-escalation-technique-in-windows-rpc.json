@@ -1,0 +1,27 @@
+{
+ "id": "2026-04-24-securelist-phantomrpc-a-new-privilege-escalation-technique-in-windows-rpc",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "PhantomRPC: A new privilege escalation technique in Windows RPC",
+ "url": "https://securelist.com/phantomrpc-rpc-vulnerability/119428/",
+ "published": "2026-04-24",
+ "summary": "Kaspersky researcher discovered a vulnerability in RPC architecture that enables an attacker to create a fake RPC server and escalate their privileges.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "gpupdate.exe /force",
+   "program": "gpupdate.exe",
+   "section": "Coercing the Group Policy service"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\w32tm.exe",
+   "section": "Abusing Time"
+  }
+ ]
+}

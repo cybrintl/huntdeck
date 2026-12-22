@@ -1,0 +1,136 @@
+{
+ "id": "2025-05-19-dfir-report-another-confluence-bites-the-dust-falling-to-elpaco-team",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Another Confluence Bites the Dust: Falling to ELPACO-team Ransomware",
+ "url": "https://thedfirreport.com/2025/05/19/another-confluence-bites-the-dust-falling-to-elpaco-team-ransomware/",
+ "published": "2025-05-19",
+ "summary": "Key Takeaways The DFIR Report Services Table of Contents: Case Summary In late June 2024, an unpatched Confluence server was compromised via CVE-2023-22527, a template injection vulnerability, first from IP address 45.227.254[.]124, which just ran whoami and exited. Shortly thereafter, a different IP address used the same exploit, running curl to deploy a Metasploit payload […]",
+ "techniques": [
+  "T1071",
+  "T1136",
+  "T1134.002",
+  "T1486",
+  "T1562.004",
+  "T1562.001",
+  "T1068",
+  "T1190",
+  "T1105",
+  "T1136.001",
+  "T1003.001",
+  "T1112",
+  "T1003.003",
+  "T1059.001",
+  "T1057",
+  "T1012",
+  "T1219",
+  "T1021.001",
+  "T1018",
+  "T1016",
+  "T1059.003",
+  "T1047",
+  "T1543.003"
+ ],
+ "cves": [
+  "CVE-2023-22527",
+  "CVE-2020-1472",
+  "CVE-2021-34527",
+  "CVE-2023-22518"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SERVIC~1\\NETWOR~1\\AppData\\Local\\Temp\\nbjlop.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SERVIC~1\\NETWOR~1\\AppData\\Local\\Temp\\npixmw.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SERVIC~1\\NETWOR~1\\AppData\\Local\\Temp\\cjlodi.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SERVIC~1\\NETWOR~1\\AppData\\Local\\Temp\\wucnic.dll",
+   "section": "Execution"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "ANYDESK.EXE --GET-ID",
+   "program": "anydesk.exe",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "zero.exe [TARGET_DC_NETBIOS_NAME] [TARGET_DC_MACHINE_ACCOUNT$] administrator -c \"whoami\"",
+   "program": "zero.exe",
+   "section": "Privilege Escalation"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg query \"HKLM\\System\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp\" /v PortNumber",
+   "program": "reg.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\" /v fDenyTSConnections /t REG_DWORD /d 0",
+   "program": "reg.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh advfirewall firewall set rule group=\"remote desktop\" new enable=yes",
+   "program": "netsh.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh advfirewall firewall add rule name=\"allow RDP\" dir=in protocol=TCP localport=3389 action=allow",
+   "program": "netsh.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe secretsdump.exe -hashes :[HASH REDACTED] [USERNAME REDACTED]@[IP ADDRESS REDACTED]",
+   "program": "cmd.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe wmiexec.exe :NTLM_HASH domain_admind@dc_ip",
+   "program": "cmd.exe",
+   "section": "Lateral Movement"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"%WINDIR%\\system32\\NOTEPAD.EXE\" C:\\Decryption_INFO.txt",
+   "program": "notepad.exe",
+   "section": "Impact"
+  }
+ ]
+}

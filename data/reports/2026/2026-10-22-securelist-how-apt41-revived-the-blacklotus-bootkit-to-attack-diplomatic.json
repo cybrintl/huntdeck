@@ -1,0 +1,28 @@
+{
+ "id": "2026-10-22-securelist-how-apt41-revived-the-blacklotus-bootkit-to-attack-diplomatic",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "How APT41 revived the BlackLotus bootkit to attack diplomatic organizations in Central Asia",
+ "url": "https://securelist.com/uefi-bootkit-blackx/121539/",
+ "published": "2026-10-22",
+ "summary": "Kaspersky GReAT experts discovered a new UEFI bootkit, BlackX. It exploits the Baton Drop vulnerability (CVE-2022-21894) and is similar to the BlackLotus bootkit.",
+ "techniques": [],
+ "cves": [
+  "CVE-2022-21894"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Intel\\inst.exe",
+   "section": "The return of the infamous bootkit"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Secureboot",
+   "section": "Why did the target organizations get infected?"
+  }
+ ]
+}

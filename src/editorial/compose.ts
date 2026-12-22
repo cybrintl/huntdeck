@@ -1,0 +1,440 @@
+import type { Outcome, RuleHit, RuleRef } from '../engine/types.ts'
+import { isAlerting } from '../engine/verdict.ts'
+import { tokenize } from '../engine/events.ts'
+import { SUBCOMMANDS } from '../engine/programs.ts'
+import { anchors, shape } from '../engine/shape.ts'
+import type { Knowledge } from '../pipeline/knowledge.ts'
+import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
+import type { ReportRecord } from '../pipeline/store.ts'
+import { plainTypography } from './style.ts'
+import { Count, cell, code, count, linkText, list, longDate, pick, plural, verb } from './words.ts'
+
+/**
+ * Turns computed results into a brief. Every sentence is fixed here in code,
+ * with slots for facts. The slots are filled from verdicts, never from a model,
+ * apart from the optional `summary`, which has passed `checkGrounding`.
+ */
+
+export type Edition =
+  | { type: 'report' | 'backlog'; report: ReportRecord; behaviours: Behaviour[]; summary?: string }
+  | { type: 'program'; program: string; behaviours: Behaviour[] }
+  | { type: 'closure'; behaviours: Behaviour[] }
+  | { type: 'review'; stats: Stats; open: Behaviour[]; busiest: [program: string, total: number][] }
+
+export interface Context {
+  date: string
+  site: { url: string; repository: string }
+  rules: number
+  sigmaCommit: string
+  knowledge: Knowledge
+}
+
+export interface Brief {
+  title: string
+  description: string
+  tags: string[]
+  reports: string[]
+  programs: string[]
+  body: string
+}
+
+export const ruleUrl = (rule: Pick<RuleRef, 'path'>, commit = 'master'): string =>
+  `https://github.com/SigmaHQ/sigma/blob/${commit}/${rule.path}`
+
+const ruleLink = (rule: RuleRef, context: Context): string =>
+  `[${linkText(plainTypography(rule.title))}](${ruleUrl(rule, context.sigmaCommit)})`
+
+const isGap = (b: Behaviour): boolean => ['silent', 'depends', 'weak', 'inconclusive'].includes(b.verdict.outcome)
+const isOpen = (b: Behaviour): boolean => b.verdict.outcome === 'silent' || b.verdict.outcome === 'depends'
+
+const SHELLS = /^(?:cmd|powershell|pwsh)\.exe$|^(?:sh|bash|zsh|echo)$/
+
+/** How much a hunter gets from reading about this behaviour. Orders sections and picks the headline. */
+export function salience(b: Behaviour): number {
+  const base: Record<Outcome, number> = { silent: 6, depends: 4, weak: 2, inconclusive: 0, routine: 0, fires: 0 }
+  const rulesElsewhere = b.related.some(item => item.type === 'rule')
+  return base[b.verdict.outcome] + Math.min(b.reports.length - 1, 2) + (b.verdict.near.length ? 1 : 0) +
+    (rulesElsewhere ? 1 : 0) + (b.related.length ? 1 : 0) - (SHELLS.test(b.artifact.program ?? '') ? 4 : 0)
+}
+
+export const byInterest = (a: Behaviour, b: Behaviour): number =>
+  salience(b) - salience(a) || a.key.localeCompare(b.key)
+
+/** Short name for a behaviour, used in headings and titles. */
+export function label(behaviour: Behaviour): string {
+  const { artifact } = behaviour
+  if (artifact.kind === 'registry') return artifact.raw.split('\\').filter(Boolean).slice(-2).join('\\')
+  if (artifact.kind === 'pipe') return artifact.raw.replace(/^\\\\\.\\/, '')
+  if (artifact.kind === 'script') return /\b[A-Z][a-z]+-[A-Z]\w+/.exec(artifact.raw)?.[0] ?? 'PowerShell'
+  if (artifact.kind === 'file') return artifact.raw.split(/[\\/]/).pop() ?? artifact.raw
+  const program = (artifact.program ?? '').replace(/\.exe$/, '')
+  const cmdlet = /^(?:powershell|pwsh|cmd)$/.test(program) && /\b[A-Z][a-z]+-[A-Z][A-Za-z]{2,}/.exec(artifact.raw)?.[0]
+  if (cmdlet) return cmdlet
+  const [, ...args] = tokenize(artifact.raw.replace(/\s+[|>].*$/, '')).map(token => token.replace(/^["']|["']$/g, ''))
+  if (SUBCOMMANDS[program] && args[0] && /^[\w/-]+$/.test(args[0])) {
+    const target = (args[1] ?? '').split('\\').pop()!.trim()
+    const usable = /^[A-Za-z][\w -]{2,30}$/.test(target) && !shape(target).includes('*') && !/user(?:name)?\b/i.test(target)
+    return usable ? `${program} ${args[0]} ${target}` : `${program} ${args[0]}`
+  }
+  if (/^[-/]\w{3,}$/.test(args[0] ?? '') && program !== 'cmd') return `${program} ${args[0]}`
+  const words = anchors(artifact.raw).filter(anchor =>
+    !anchor.includes(program) && !/[\\/:.$]\w|^\w+\.\w+$/.test(anchor.replace(/^[-/]+/, '')) && anchor.length < 24)
+  // Prefer the argument that other publishers also key on.
+  const known = new Set(behaviour.related.flatMap(item => item.shared))
+  const file = args.map(arg => arg.replace(/,.*$/, '').split(/[\\/]/).pop()!).find(name => /^[\w-]{2,24}\.\w{2,4}$/.test(name) && !name.toLowerCase().startsWith(program))
+  const detail = words.find(word => known.has(word.replace(/^[-/]+/, ''))) ?? file ?? words[0]
+  return detail ? `${program} ${detail}` : program
+}
+
+/** Program plus the two most telling arguments, quoted the way a log would show them. */
+function searchTerms(b: Behaviour): string[] {
+  const [first = '', ...rest] = tokenize(b.artifact.raw)
+  const clean = (token: string): string => token.replace(/^["'({]+|["'),;}]+$/g, '')
+  const tail = (token: string): string => (token.split('\\').length > 3 ? token.split('\\').slice(-2).join('\\') : token)
+  const args = rest.map(token => tail(clean(token)))
+    .filter(token => token.length >= 4 && token.length <= 60 && !/^[|<>&%$]|redacted|placeholder|<|\[/i.test(token) && !shape(token).includes('*'))
+  const telling = [...new Set(args)].sort((a, b) => b.length - a.length).slice(0, 2)
+  return [tail(clean(first)).split('\\').pop()!, ...telling].filter(Boolean)
+}
+
+function shared(prefix: string, rule: RuleRef, context: Context): string {
+  return `${prefix} ${ruleLink(rule, context)} by ${linkText(plainTypography(rule.author.split(',')[0]!.replace(/\s*[('"]*@\w+[)'"]*/g, '').trim() || rule.author))}`
+}
+
+const FIELD: Record<string, string> = {
+  CommandLine: 'the command line',
+  Image: 'the program path',
+  ParentImage: 'the parent process',
+  ParentCommandLine: 'the parent command line',
+  OriginalFileName: 'the original file name',
+  TargetObject: 'the full registry path',
+  Details: 'the value written',
+  ScriptBlockText: 'the rest of the script',
+  User: 'the account',
+  IntegrityLevel: 'the integrity level',
+  CurrentDirectory: 'the working directory',
+}
+const field = (name: string): string => FIELD[name] ?? `the ${name} field`
+
+const OPERATOR: Record<string, string> = {
+  contains: 'to contain', endswith: 'to end with', startswith: 'to start with', eq: 'to equal', re: 'to match',
+}
+
+function explain(b: Behaviour, context: Context, several = false): string[] {
+  const { outcome, hits, depends, near } = b.verdict
+  const out: string[] = []
+  if (outcome === 'depends' && depends[0]) {
+    const rule = depends.find(isAlerting) ?? depends[0]
+    out.push(`${shared('This one is conditional.', rule, context)} may fire, but the answer turns on ${list((rule.needs ?? []).slice(0, 2).map(field))}, which the report does not give.`)
+  } else if (outcome === 'weak' && hits[0]) {
+    const reason = hits[0].set === 'hunting' ? 'is published as a hunting rule' : `carries a level of ${hits[0].level}`
+    out.push(`${shared('Only', hits[0], context)} fires, and it ${reason}. It will not page anyone in a normal deployment.`)
+  } else if (outcome === 'inconclusive') {
+    out.push('The report shortens this command, so a miss here proves nothing. Treat it as a lead and read the original.')
+  } else {
+    out.push(several ? 'No rule in the public set fires on any of these.' : pick(b.key, [
+      `Replayed against ${context.rules.toLocaleString('en-US')} rules, this triggers none of them.`,
+      'No rule in the public set fires on this as reported.',
+      'This passes through the public rule set without a match.',
+    ]))
+    const [parent] = b.verdict.underParent
+    if (parent) {
+      const total = b.verdict.underParent.length
+      out.push(total === 1
+        ? `${ruleLink(parent, context)} would, but only under a specific parent process that the report does not name.`
+        : `${Count(total)} rules would, but only under specific parent processes that the report does not name. ${ruleLink(parent, context)} is one.`)
+    }
+  }
+  const closest = near[0]
+  const test = closest?.expected[0]
+  if (closest && test?.values.length && outcome !== 'depends') {
+    const wanted = test.values.slice(0, 3).map(value => code(value, 60))
+    const extra = test.values.length > 3
+    const values = test.every
+      ? `${wanted.length > 1 ? 'all of ' : ''}${list(wanted)}${extra ? ' and more' : ''}`
+      : `${wanted.join(', ')}${extra ? ' or another string from its list' : ''}`.replace(/, ([^,]*)$/, extra ? ', $1' : ' or $1')
+    out.push(`${shared('The nearest rule is', closest, context)}. It wants ${field(test.field)} ${OPERATOR[test.op] ?? 'to match'} ${values}${test.every ? ', which the reported text lacks' : ', and the reported text does not'}.`)
+  }
+  return out
+}
+
+function pointers(b: Behaviour): string[] {
+  const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH' } as const
+  return b.related.slice(0, 4).map(item => {
+    const title = plainTypography(item.title)
+    const short = title.length > 120 ? `${title.slice(0, 117).replace(/\s\S*$/, '')}...` : title
+    return `- ${names[item.source]} ${item.type}: [${linkText(short)}](${item.url}), which also names ${list(item.shared.slice(0, 2).map(term => code(term, 50)))}`
+  })
+}
+
+/** Commands that miss for the same reason are one gap, shown once. */
+const groupGaps = (gaps: Behaviour[]): Behaviour[][] =>
+  [...Map.groupBy(gaps, b => `${b.artifact.program ?? b.artifact.kind}|${b.verdict.outcome}|${(b.verdict.hits[0] ?? b.verdict.depends[0] ?? b.verdict.near[0])?.id ?? label(b)}`).values()]
+
+function gapSection(group: Behaviour[], context: Context, options: { source?: boolean; seen?: Set<string> } = {}): string {
+  const b = group[0]!
+  const lines = [`### ${label(b)}`, '', '```text', ...group.slice(0, 4).map(item => item.artifact.raw.slice(0, 600)), '```', '']
+  if (options.source) {
+    lines.push(`Reported in ${list(b.reports.slice(0, 3).map(report => `[${linkText(plainTypography(report.title))}](${report.url}) (${report.sourceName}, ${longDate(report.published)})`))}.`, '')
+  }
+  const repeat = !options.source && b.reports.length > 1
+    ? ` HuntDeck has it from ${count(b.reports.length)} reports, the first from ${longDate(b.firstReported)}.` : ''
+  lines.push(`${explain(b, context, group.length > 1).join(' ')}${repeat}`, '')
+
+  const note = context.knowledge.program(b.artifact)
+  if (note) lines.push(`**Baseline.** ${note.normal}`, '', `**Worth a look.** ${note.odd}`, '')
+
+  const telemetry = context.knowledge.telemetry(b.artifact)
+  const terms = searchTerms(b)
+  const search = terms.length > 1 ? `Strings worth searching together: ${list(terms.map(term => code(term, 60)))}.` : ''
+  // Say where a log lives once per brief, not once per command.
+  if (telemetry && !options.seen?.has(telemetry.what)) {
+    options.seen?.add(telemetry.what)
+    lines.push(`**Where to look.** You need ${telemetry.what}: ${telemetry.sources.join('; ')}. ${telemetry.gap}${search && ` ${search}`}`, '')
+  } else if (search) lines.push(`**Where to look.** Same telemetry as above. ${search}`, '')
+  const links = pointers(b)
+  if (links.length) lines.push('Published content on the same behavior, matched by text and not evaluated here:', '', ...links, '')
+  return lines.join('\n')
+}
+
+function coveredTable(covered: Behaviour[], context: Context): string {
+  const byRule = [...Map.groupBy(covered, b => b.coveredBy!.id).values()].slice(0, 10)
+  const rows = byRule.map(group => {
+    const [b] = group as [Behaviour]
+    const rule = b.coveredBy as RuleHit
+    const similar = group.length > 1 ? ` and ${count(group.length - 1)} similar` : ''
+    return `| ${cell(code(b.artifact.raw, 80))}${similar} | ${cell(ruleLink(rule, context))} | ${rule.level} | ${rule.date} |`
+  })
+  return ['| Reported | Earliest rule that fires | Level | Rule created |', '| --- | --- | --- | --- |', ...rows].join('\n')
+}
+
+/** "Of those, five trigger an alerting rule, two trigger nothing and one ..." */
+function tally(behaviours: Behaviour[]): string {
+  const total = (outcome: Outcome): number => behaviours.filter(b => b.verdict.outcome === outcome).length
+  const n = behaviours.length
+  const phrases: [number, string, string][] = [
+    [total('fires'), 'triggers an alerting rule', 'trigger an alerting rule'],
+    [total('weak'), 'triggers only a low-level or hunting rule', 'trigger only low-level or hunting rules'],
+    [total('silent'), 'triggers nothing', 'trigger nothing'],
+    [total('routine'), 'is an everyday command that no rule should alert on', 'are everyday commands that no rule should alert on'],
+    [total('depends'), 'depends on detail the report leaves out', 'depend on detail the report leaves out'],
+    [total('inconclusive'), 'is cut too short in the report to test', 'are cut too short in the report to test'],
+  ]
+  const present = phrases.filter(([value]) => value > 0)
+  if (present.length === 1) {
+    const [, single, many] = present[0]!
+    return n === 1 ? `It ${single}.` : `All ${count(n)} ${many}.`
+  }
+  return `Of those, ${list(present.map(([value, single, many]) => `${count(value)} ${verb(value, single, many)}`))}.`
+}
+
+const firstSentences = (text: string, max: number): string => {
+  let out = ''
+  for (const sentence of text.split(/(?<=[.?!])\s+(?=[A-Z])/)) {
+    if (out && out.length + sentence.length > max) break
+    out = out ? `${out} ${sentence}` : sentence
+  }
+  return /[.?!]$/.test(out) ? out : ''
+}
+
+function closing(context: Context, assisted: boolean): string {
+  const note = pick(context.date, [
+    'A match means the rule logic is true for the text in the report. It does not mean the rule is deployed, tuned or enabled where you work.',
+    'A miss means no rule in the public Sigma set fires on the text as reported. Commercial content and private rules are outside the test.',
+    'These results describe rule logic against reported text. Your field mappings, exclusions and log coverage decide what happens in production.',
+  ])
+  const parts = [
+    '## Limits', '', note,
+    '',
+    `Compiled by [HuntDeck](${context.site.url}/), an open-source pipeline, from public reporting and [SigmaHQ commit ${context.sigmaCommit.slice(0, 7)}](https://github.com/SigmaHQ/sigma/tree/${context.sigmaCommit}). Sigma rules are credited to their authors under the Detection Rule License. The [method](${context.site.url}/method/) explains how each verdict is reached.${assisted ? ' The summary of the source report was drafted by a language model and checked against the original text.' : ''}`,
+  ]
+  return parts.join('\n')
+}
+
+const tagsFor = (behaviours: Behaviour[]): string[] => {
+  const platforms = new Set<string>(behaviours.map(b => b.artifact.platform))
+  return ['cybersecurity', 'threathunting', ...['windows', 'linux', 'macos'].filter(p => platforms.has(p))].slice(0, 4)
+}
+
+const techniquesOf = (behaviours: Behaviour[]): string[] => [...new Set(behaviours.flatMap(b =>
+  [...b.verdict.hits, ...b.verdict.depends].slice(0, 3).flatMap(rule => rule.techniques)))].sort()
+
+function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, context: Context): Brief {
+  const { report, summary } = edition
+  const tracked = edition.behaviours.filter(b => isTracked(b.artifact)).sort(byInterest)
+  const covered = tracked.filter(b => b.verdict.outcome === 'fires')
+  const routine = tracked.filter(b => b.verdict.outcome === 'routine')
+  const gaps = groupGaps(tracked.filter(b => isGap(b) && b.verdict.outcome !== 'inconclusive'))
+  const title = plainTypography(report.title)
+  const lead = gaps.map(group => group[0]!).find(b => isOpen(b) && salience(b) >= 5)
+  const n = tracked.length
+
+  const missed = lead?.verdict.outcome === 'depends' ? 'only partly covered by' : 'missed by'
+  const heading = !gaps.length ? `Public Sigma rules already cover this ${report.sourceName} report`
+    : lead ? pick(`${context.date}t`, [
+      `${label(lead)}: reported by ${report.sourceName}, ${missed} public Sigma rules`,
+      `Hunting for ${label(lead)}, a behavior ${missed} public Sigma rules`,
+      `Rule check: ${title}`,
+    ]) : `Rule check: ${title}`
+
+  const replayed = pick(`${context.date}r`, [
+    `HuntDeck found ${count(n)} ${plural(n, 'behavior')} in it that can be tested, and replayed ${n === 1 ? 'it' : 'them'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
+    `It quotes ${count(n)} ${plural(n, 'command, script or registry change', 'commands, scripts and registry changes')}. HuntDeck replayed ${n === 1 ? 'it' : 'each one'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
+  ])
+  const published = `${report.sourceName} published [${linkText(title)}](${report.url}) on ${longDate(report.published)}.`
+  const intro = edition.type === 'report' ? published : `${published} ${pick(`${context.date}b`, [
+    'The report is not new, but the gap it leaves in public rules is still open.',
+    'Time has passed since then and part of it still has no public rule.',
+    'It is worth returning to, because the rules have not caught up with all of it.',
+  ])}`
+
+  const body = [`${intro} ${replayed} ${tally(tracked)}`, '']
+  const quote = firstSentences(plainTypography(report.summary).replace(/^(?:Key Takeaways|Executive Summary|Introduction|Intro|Overview|Summary)\b[:\s]*/i, ''), 320)
+  if (summary) body.push('## What was reported', '', summary, '')
+  else if (quote.length > 60) body.push('## What was reported', '', `In the publisher's words:`, '', `> ${quote}`, '')
+  if (gaps.length) {
+    const shown = gaps.slice(0, 4)
+    const seen = new Set<string>()
+    body.push('## What public rules miss', '')
+    if (gaps.length > shown.length) {
+      body.push(`${Count(shown.length)} of the ${count(gaps.length)} are below. The full list is on the [evidence page](${context.site.url}/reports/${report.id}/).`, '')
+    }
+    body.push(...shown.map(group => gapSection(group, context, { seen })))
+  }
+  if (covered.length) {
+    body.push(`## What public rules catch`, '', gaps.length
+      ? 'Check that these are deployed before spending time on the gaps.'
+      : 'There is no gap to hunt here. The useful check is whether these rules are deployed and whether the log source behind each one is collected.', '', coveredTable(covered, context), '')
+  }
+  if (routine.length) {
+    body.push('## Everyday commands', '', `The report also shows ${list(routine.slice(0, 4).map(b => code(b.artifact.raw, 70)))}${routine.length > 4 ? ' among others' : ''}. ${pick(`${context.date}e`, [
+      'Nothing fires on commands like these, and an alert would be noise. Their use is in the timeline: who ran them, from where, and what came next.',
+      'Administrators run commands like these all day, so a rule on them would drown the queue. They help once a host is already suspect.',
+    ])}`, '')
+  }
+  if (report.queries.length) {
+    const total = report.queries.length
+    body.push('## Queries from the publisher', '', `The report includes ${count(total)} ${plural(total, 'query', 'queries')} written by ${report.sourceName}. Take ${verb(total, 'it', 'them')} from [the source](${report.url}), where any later correction will appear.`, '')
+    const byTitle = [...Map.groupBy(report.queries, query => `${query.language}: ${plainTypography(query.title)}`)]
+    body.push(...byTitle.slice(0, 10).map(([name, group]) => {
+      const tables = [...new Set(group.flatMap(query => query.tables))].slice(0, 4)
+      return `- ${linkText(name).replace(/[*_]/g, '')}${group.length > 1 ? `, ${count(group.length)} queries` : ''}${tables.length ? ` (${tables.map(table => code(table)).join(', ')})` : ''}`
+    }), '')
+  }
+  const techniques = report.techniques.length ? report.techniques : techniquesOf(tracked)
+  if (techniques.length) {
+    const origin = report.techniques.length ? 'cited by the report' : 'taken from the tags on the matching Sigma rules'
+    body.push(`ATT&CK techniques ${origin}: ${techniques.slice(0, 12).map(id => `[${id}](https://attack.mitre.org/techniques/${id.replace('.', '/')}/)`).join(', ')}.`, '')
+  }
+  body.push(closing(context, Boolean(summary)))
+
+  return {
+    title: heading,
+    description: `${Count(n)} ${plural(n, 'behavior')} from ${report.sourceName}, replayed against public Sigma rules. ${!gaps.length ? 'No gap found.' : `${Count(n - covered.length - routine.length)} without an alerting rule.`}`,
+    tags: tagsFor(tracked),
+    reports: [report.id],
+    programs: [...new Set(tracked.flatMap(b => (b.artifact.program ? [b.artifact.program] : [])))],
+    body: body.join('\n'),
+  }
+}
+
+function programBrief(edition: Extract<Edition, { type: 'program' }>, context: Context): Brief {
+  const items = [...edition.behaviours].sort(byInterest)
+  const name = edition.program.replace(/\.exe$/, '')
+  const covered = items.filter(b => b.verdict.outcome === 'fires')
+  const gaps = groupGaps(items.filter(isGap))
+  const reports = [...new Map(items.flatMap(b => b.reports).map(report => [report.id, report])).values()]
+  const dates = reports.map(report => report.published).sort()
+  const body = [
+    `${Count(items.length)} different uses of ${code(name)} appear in ${count(reports.length)} public reports published between ${longDate(dates[0]!)} and ${longDate(dates.at(-1)!)}. Put side by side, they show which habits public Sigma rules were written for and which ones slip past. ${covered.length ? `${Count(covered.length)} of the ${count(items.length)} ${verb(covered.length, 'triggers', 'trigger')} an alerting rule.` : 'None of them triggers an alerting rule.'}`,
+    '',
+  ]
+  const note = context.knowledge.program(items[0]!.artifact)
+  if (note) body.push('## What normal looks like', '', `${note.normal} ${note.odd}`, '')
+  if (gaps.length) {
+    // The program note already opened the brief.
+    const quiet: Context = { ...context, knowledge: { ...context.knowledge, program: () => undefined } }
+    const seen = new Set<string>()
+    body.push('## What public rules miss', '', ...gaps.slice(0, 4).map(group => gapSection(group, quiet, { source: true, seen })))
+  }
+  if (covered.length) body.push('## What public rules catch', '', coveredTable(covered, context), '')
+  body.push('## Reports used', '', ...reports.slice(0, 12).map(report =>
+    `- [${linkText(plainTypography(report.title))}](${report.url}), ${report.sourceName}, ${longDate(report.published)}`), '')
+  body.push(closing(context, false))
+  return {
+    title: pick(`${context.date}p`, [
+      `${name} across ${count(reports.length)} intrusion reports: what public rules catch and miss`,
+      `How attackers used ${name} in ${count(reports.length)} public reports, and which rules notice`,
+    ]),
+    description: `${Count(items.length)} reported uses of ${name}, tested against public Sigma rules. ${Count(items.length - covered.length)} without an alerting rule.`,
+    tags: tagsFor(items),
+    reports: [],
+    programs: [edition.program],
+    body: body.join('\n'),
+  }
+}
+
+function closureBrief(edition: Extract<Edition, { type: 'closure' }>, context: Context): Brief {
+  const items = edition.behaviours
+  const n = items.length
+  const body = [
+    `${Count(n)} ${plural(n, 'behavior')} that had no alerting rule at the last check now ${verb(n, 'has', 'have')} one. The change comes from the public Sigma repository, so the only work left is to deploy it and see what it says about the past.`,
+    '', '## What changed', '',
+    ...items.slice(0, 8).flatMap(b => {
+      const rule = b.coveredBy as RuleHit
+      const lag = b.lag ?? 0
+      return [
+        `### ${label(b)}`, '', '```text', b.artifact.raw.slice(0, 600), '```', '',
+        `${shared('Now covered by', rule, context)}, level ${rule.level}, created ${longDate(rule.date)}. ${lag > 0 ? `The behavior was first reported on ${longDate(b.firstReported)}, ${count(lag)} ${plural(lag, 'day')} before the rule.` : 'The rule is older than the report, so an edit to its logic closed the gap.'}`, '',
+      ]
+    }),
+    '## Look back', '',
+    'A new rule only watches forward. Run its logic over stored telemetry from the date of the first report to today. That window is where a missed intrusion would sit.', '',
+    closing(context, false),
+  ]
+  return {
+    title: n === 1 ? `A public Sigma rule now covers ${label(items[0]!)}` : `Public Sigma rules closed ${count(n)} open gaps`,
+    description: `${Count(n)} reported ${plural(n, 'behavior')} gained a public Sigma rule. Rules, dates and what to search in stored logs.`,
+    tags: tagsFor(items), reports: [], programs: [], body: body.join('\n'),
+  }
+}
+
+function reviewBrief(edition: Extract<Edition, { type: 'review' }>, context: Context): Brief {
+  const { stats, open, busiest } = edition
+  const seen = new Set<string>()
+  const { fires, weak, depends, silent, routine, inconclusive } = stats.outcomes
+  const share = Math.round((fires / Math.max(1, stats.behaviours)) * 100)
+  const body = [
+    `The ledger holds ${count(stats.behaviours)} distinct behaviors from ${count(stats.reports)} public reports by ${count(stats.sources)} ${plural(stats.sources, 'publisher')}. Public Sigma rules raise an alert on ${share} percent of them. This is the weekly count, with the longest-standing gaps listed below it.`,
+    '', '## The count', '',
+    '| Verdict | Behaviors | Meaning |', '| --- | --- | --- |',
+    `| Fires | ${fires} | At least one rule of medium level or higher matches |`,
+    `| Weak | ${weak} | Only a hunting, low or informational rule matches |`,
+    `| Depends | ${depends} | A rule may match, subject to something the report leaves out |`,
+    `| Silent | ${silent} | Nothing matches |`,
+    `| Routine | ${routine} | Nothing matches, and an alert would be noise |`,
+    `| Inconclusive | ${inconclusive} | The report shortens the text too much to say |`, '',
+    stats.coveredAfter > 0
+      ? `For ${count(stats.coveredBefore)} of the covered behaviors the rule already existed when the report came out. For ${count(stats.coveredAfter)} it arrived later, by a median of ${count(stats.medianLagAfter!)} ${plural(stats.medianLagAfter!, 'day')}.`
+      : `In every covered case the rule already existed when the report came out. The covered group is old tradecraft that old rules still catch. The silent group is where a hunt has something to add.`,
+    '',
+    ...(busiest.length ? ['## Programs that keep coming back', '', `${list(busiest.slice(0, 5).map(([program, total]) => `${code(program.replace(/\.exe$/, ''))} (${total})`))} account for the most distinct entries.`, ''] : []),
+    ...(open.length ? ['## Longest open', '', ...groupGaps(open).slice(0, 3).map(group => gapSection(group, context, { source: true, seen }))] : []),
+    closing(context, false),
+  ]
+  return {
+    title: `Public rule coverage, week ending ${longDate(context.date)}: ${silent} reported behaviors still trigger nothing`,
+    description: `${share} percent of ${stats.behaviours} reported behaviors trigger a public Sigma rule. ${silent} trigger nothing.`,
+    tags: ['cybersecurity', 'threathunting', 'detection', 'sigma'], reports: [], programs: [], body: body.join('\n'),
+  }
+}
+
+export function compose(edition: Edition, context: Context): Brief {
+  switch (edition.type) {
+    case 'report':
+    case 'backlog': return reportBrief(edition, context)
+    case 'program': return programBrief(edition, context)
+    case 'closure': return closureBrief(edition, context)
+    case 'review': return reviewBrief(edition, context)
+  }
+}

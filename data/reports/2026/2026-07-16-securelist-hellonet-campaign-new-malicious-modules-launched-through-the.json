@@ -1,0 +1,64 @@
+{
+ "id": "2026-07-16-securelist-hellonet-campaign-new-malicious-modules-launched-through-the",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "HelloNet campaign: new malicious modules launched through the ViPNet update system",
+ "url": "https://securelist.com/tr/hellonet-vipnet/120700/",
+ "published": "2026-07-16",
+ "summary": "We identified targeted infection attempts against large Russian organizations using the ViPNet update system (a software suite for creating secure networks).",
+ "techniques": [
+  "T1569.002",
+  "T1016",
+  "T1049",
+  "T1018",
+  "T1082",
+  "T1057",
+  "T1007",
+  "T1083",
+  "T1005",
+  "T1074.001",
+  "T1070.004",
+  "T1543.003",
+  "T1112",
+  "T1036",
+  "T1059.003",
+  "T1105",
+  "T1562.001",
+  "T1059",
+  "T1218",
+  "T1572",
+  "T1090",
+  "T1021.004"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group /do",
+   "program": "net.exe",
+   "section": "HelloProxy: a tool for traffic proxying and launching new malicious payloads"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\users\\public\\music\\frontpage.exe",
+   "section": "HelloProxy: a tool for traffic proxying and launching new malicious payloads"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc stop iplircontrol >nul",
+   "program": "sc.exe",
+   "section": "HelloBackdoor: a Rust-based backdoor for file system manipulations"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc start iplircontrol > nul",
+   "program": "sc.exe",
+   "section": "HelloBackdoor: a Rust-based backdoor for file system manipulations"
+  }
+ ]
+}
