@@ -1,0 +1,91 @@
+{
+ "id": "2026-07-31-microsoft-captivecrunch-midnight-blizzard-targets-travelers-worldwide-for",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "CaptiveCrunch: Midnight Blizzard targets travelers worldwide for malware delivery and credential theft",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/",
+ "published": "2026-07-31",
+ "summary": "Storm-2945, a sub-cluster of the Russian threat actor Midnight Blizzard, has been observed compromising the sign-in portals of hospitality-related organizations such as hotels since May 2026 in order to deliver malware to travelers and steal credentials in an operation we call CaptiveCrunch.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Detect connectivity to Storm-2945 updated infrastructure",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Detect file creation after Wi-Fi connectivity test on devices",
+   "tables": [
+    "DeviceNetworkEvents",
+    "DeviceFileEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "The following query checks for connectivity to Storm-2945 infrastructure observed in this attack activity",
+   "tables": [
+    "DeviceNetworkEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "The following query checks for the presence of the CornFlake RAT binary",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "The following query checks for the CornFlake RAT Windows service registration",
+   "tables": [
+    "DeviceRegistryEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "IP list and domain list- _Im_NetworkSession",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "IP list - _Im_WebSession",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "ChocoShell C2 communications",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\svchost32\\svchost32.exe",
+   "section": "CornFlake: Remote access and infostealer implant"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Classes\\Folder\\shell\\open\\command",
+   "section": "ChocoShell: PowerShell infostealer"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Start-Process -Verb RunAs",
+   "section": "ChocoShell: PowerShell infostealer"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh wlan show profile",
+   "program": "netsh.exe",
+   "section": "ChocoShell: PowerShell infostealer"
+  }
+ ]
+}

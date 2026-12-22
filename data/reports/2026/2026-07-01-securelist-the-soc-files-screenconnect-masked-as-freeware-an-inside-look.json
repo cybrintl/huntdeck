@@ -1,0 +1,41 @@
+{
+ "id": "2026-07-01-securelist-the-soc-files-screenconnect-masked-as-freeware-an-inside-look",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "The SOC Files: ScreenConnect masked as freeware. An inside look at a large-scale campaign",
+ "url": "https://securelist.com/tr/the-soc-files-screenconnect-campaign-with-asyncrat/120472/",
+ "published": "2026-07-01",
+ "summary": "Kaspersky experts have uncovered a malicious network infrastructure for delivering AsyncRAT. The Trojan is dropped via compromised ScreenConnect software. In this post, we break down the infection chain and analyze the C2 infrastructure.",
+ "techniques": [
+  "T1055.012"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Detection by Kaspersky solutions",
+   "tables": []
+  },
+  {
+   "language": "Sigma",
+   "title": "Detection by Kaspersky solutions",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"schtasks\" /Create /TN \"MasterPackager.Updater\" /TR \"wscript.exe \"C:\\Users\\Public\\script.vbs\" \" /SC MINUTE /MO 2 /F",
+   "program": "schtasks.exe",
+   "section": "Initial incident investigation"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "msiexec.exe /i \"C:\\Temp\\OBS-Studio-Windows-x64\\Assets\\x86\\vcredist_x64.dll\" /qn /norestart",
+   "program": "msiexec.exe",
+   "section": "How ScreenConnect entered the system"
+  }
+ ]
+}

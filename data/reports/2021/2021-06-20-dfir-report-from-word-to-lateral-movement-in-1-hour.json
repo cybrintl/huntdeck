@@ -1,0 +1,108 @@
+{
+ "id": "2021-06-20-dfir-report-from-word-to-lateral-movement-in-1-hour",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "From Word to Lateral Movement in 1 Hour",
+ "url": "https://thedfirreport.com/2021/06/20/from-word-to-lateral-movement-in-1-hour/",
+ "published": "2021-06-20",
+ "summary": "Introduction In May 2021, we observed a threat actor conducting an intrusion utilizing the IcedID payloads for initial access. They later performed a number of techniques from host discovery to lateral movement, using RDP and SMB to access the file servers within an enterprise domain. IcedID (known as BokBot) first observed in 2017, continues to […]",
+ "techniques": [
+  "T1018",
+  "T1518.001",
+  "T1082",
+  "T1016",
+  "T1087.002",
+  "T1482",
+  "T1071",
+  "T1105",
+  "T1059.001",
+  "T1053",
+  "T1055",
+  "T1218.011",
+  "T1003.001",
+  "T1021.002",
+  "T1021.001"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "PowerShell Network Connections",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\WUAUCLT.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\lsass.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\KERNELBASE.dll",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WMIC /Node: localhost /Namespace: \\\\root \\SecurityCenter2 Path AntiVirusProduct Get * /Format: List",
+   "program": "wmic.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net config workstation",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /domain_trusts /all_trusts",
+   "program": "nltest.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view /all /domain",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"domain admins\" /DOMAIN",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C C:\\Recovery\\AdFind.exe -f objectcategory=computer -csv name cn OperatingSystem dNSHostName > C:\\Recovery\\DOMAIN.csv",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\halfduplux_9e",
+   "section": "Lateral Movement"
+  }
+ ]
+}

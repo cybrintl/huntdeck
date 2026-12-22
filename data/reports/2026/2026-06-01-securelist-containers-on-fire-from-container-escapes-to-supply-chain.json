@@ -1,0 +1,26 @@
+{
+ "id": "2026-06-01-securelist-containers-on-fire-from-container-escapes-to-supply-chain",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Containers on fire: from container escapes to supply chain attacks",
+ "url": "https://securelist.com/container-attack-vectors/120010/",
+ "published": "2026-06-01",
+ "summary": "We break down the primary attack vectors in containerized environments: exposed secrets, privilege misconfigurations, API compromise, and supply chain attacks.",
+ "techniques": [],
+ "cves": [
+  "CVE-2019-5736",
+  "CVE-2022-0492",
+  "CVE-2024-21626"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -k -X POST https://<kubernetes-url>/api/v1/namespaces/default/pods -H \"Authorization: Bearer <Token>\" -H \"Content-Type: application/json\" -d @pod.json",
+   "program": "curl",
+   "truncated": true,
+   "section": "Exploitation of orchestration APIs"
+  }
+ ]
+}

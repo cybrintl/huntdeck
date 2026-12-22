@@ -1,0 +1,123 @@
+{
+ "id": "2022-02-07-dfir-report-qbot-likes-to-move-it-move-it",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Qbot Likes to Move It, Move It",
+ "url": "https://thedfirreport.com/2022/02/07/qbot-likes-to-move-it-move-it/",
+ "published": "2022-02-07",
+ "summary": "Qbot (aka QakBot, Quakbot, Pinkslipbot ) has been around for a long time having first been observed back in 2007. More info on Qbot can be found at the following links: Microsoft & Red Canary In this case, from October 2021, we will break down how Qbot quickly spread across all workstations in an environment, while […]",
+ "techniques": [
+  "T1218.011",
+  "T1053.005",
+  "T1562.001",
+  "T1055",
+  "T1003.001",
+  "T1135",
+  "T1069.001",
+  "T1087.001",
+  "T1049",
+  "T1016",
+  "T1016.001",
+  "T1114",
+  "T1555.003",
+  "T1043",
+  "T1071",
+  "T1071.001",
+  "T1041"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Sigma",
+   "tables": []
+  },
+  {
+   "language": "Sigma",
+   "title": "Sigma",
+   "tables": []
+  },
+  {
+   "language": "Sigma",
+   "title": "Sigma",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "Yara",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"schtasks.exe\" /Create /RU \"NT AUTHORITY\\SYSTEM\" /tn juqpxmakfk /tr \"regsvr32.exe -s \\\"C:\\Users\\REDACTED\\ocrafh.html\\\"\" /SC ONCE /Z /ST 14:20 /ET 14:32",
+   "program": "schtasks.exe",
+   "section": "Privilege Escalation"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\reg.exe ADD \\\"HKLM\\SOFTWARE\\Microsoft\\Microsoft Antimalware\\Exclusions\\Paths\\\" /f /t REG_DWORD /v \\\"C:\\ProgramData\\Microsoft\\Oweboiqnb\\\" /d \\\"0\\\"",
+   "program": "reg.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\reg.exe ADD \\\"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\\" /f /t REG_DWORD /v \\\"C:\\ProgramData\\Microsoft\\Oweboiqnb\\\" /d \\\"0\\\"",
+   "program": "reg.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nslookup -querytype=ALL -timeout=10 _ldap._tcp.dc._msdcs.REDACTED",
+   "program": "nslookup.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net share",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net1 localgroup",
+   "program": "net1.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net localgroup",
+   "program": "net.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c rmdir /S /Q \"C:\\Users\\REDACTED\\EmailStorage_REDACTED-REDACTED_REDACTED\"",
+   "program": "cmd.exe",
+   "section": "Collection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c rmdir /S /Q \"C:\\Windows\\system32\\config\\systemprofile\\EmailStorage_REDACTED-REDACTED_REDACTED\"",
+   "program": "cmd.exe",
+   "section": "Collection"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "esentutl.exe /r V01 /l\"C:\\Users\\REDACTED\\AppData\\Local\\Microsoft\\Windows\\WebCache\" /s\"C:\\Users\\REDACTED\\AppData\\Local\\Microsoft\\Windows\\WebCache\" /d\"C:\\Users\\REDACTED\\AppData\\Local\\Microsoft\\Windows\\WebCache\"",
+   "program": "esentutl.exe",
+   "section": "Collection"
+  }
+ ]
+}

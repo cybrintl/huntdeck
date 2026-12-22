@@ -1,0 +1,70 @@
+{
+ "id": "2026-05-26-microsoft-from-poisoned-search-results-to-gpu-mining-a-cryptojacking",
+ "source": "microsoft",
+ "sourceName": "Microsoft Security",
+ "title": "From poisoned search results to GPU mining: A cryptojacking campaign abusing ScreenConnect and Microsoft .NET utilities",
+ "url": "https://www.microsoft.com/en-us/security/blog/2026/05/26/poisoned-search-results-gpu-mining-cryptojacking-campaign-abusing-screenconnect-microsoft-net-utilities/",
+ "published": "2026-05-26",
+ "summary": "Microsoft exposes a cryptojacking campaign using SEO poisoning and ScreenConnect to target high-performance PCs, with malicious sites also surfaced through AI chatbots.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "DeviceProcessEvents",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Run the below query to identify events linked to the suspicious scheduled task creation activity",
+   "tables": [
+    "DeviceProcessEvents"
+   ]
+  },
+  {
+   "language": "KQL",
+   "title": "Suspicious MSIEXEC activity associated with a binary loading a suspicious DLL",
+   "tables": [
+    "DeviceImageLoadEvents",
+    "DeviceProcessEvents"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WinSysCache",
+   "section": "Persistence"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WinSysCache",
+   "section": "Persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%AppData%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\RuntimeHost.lnk",
+   "section": "Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Add-MpPreference -ExclusionPath @(...) -ErrorAction SilentlyContinue\"",
+   "program": "powershell.exe",
+   "truncated": true,
+   "section": "Defense evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks.exe /query /tn \"<task name>\"",
+   "program": "schtasks.exe",
+   "section": "Auto-repair persistence and activity tracking"
+  }
+ ]
+}

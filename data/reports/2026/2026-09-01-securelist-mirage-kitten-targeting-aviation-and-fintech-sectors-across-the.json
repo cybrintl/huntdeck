@@ -1,0 +1,51 @@
+{
+ "id": "2026-09-01-securelist-mirage-kitten-targeting-aviation-and-fintech-sectors-across-the",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Mirage Kitten targeting aviation and FinTech sectors across the Middle East and Africa with a new malware set",
+ "url": "https://securelist.com/mirage-kitten-new-backdoors-noderabbit-pollcat/121244/",
+ "published": "2026-09-01",
+ "summary": "Kaspersky researchers have discovered new Mirage Kitten attacks using previously undocumented malware families: NodeRabbit in Node.js and PollCat in JavaScript.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MicrosoftEdgeUpdate",
+   "section": "NodeRabbit RAT: the first variant"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\Microsoft\\EdgeUpdate\\msedge_update.js",
+   "section": "NodeRabbit RAT: the first variant"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com.microsoft.edgeupdate.plist",
+   "section": "NodeRabbit RAT: the first variant"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "curl.exe --proxy-anyauth --proxy-user",
+   "program": "curl.exe",
+   "section": "NodeRabbit RAT: the second variant"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Intel\\DSA\\idriver_support.js",
+   "section": "NodeRabbit RAT: the second variant"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com.harsh.requireobject.plist",
+   "section": "PollCat RAT"
+  }
+ ]
+}

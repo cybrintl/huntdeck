@@ -1,0 +1,20 @@
+{
+ "id": "2020-04-20-dfir-report-sqlserver-or-the-miner-in-the-basement",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Sqlserver, or the Miner in the Basement",
+ "url": "https://thedfirreport.com/2020/04/20/sqlserver-or-the-miner-in-the-basement/",
+ "published": "2020-04-20",
+ "summary": "A threat actor logged into the honeypot via RDP and installed XMRig with multiple persistence mechanisms. The actor used icacls and attrib to lock down directories and files to make detection and eradication difficult. While bitcoin was at $20K, actors dropping mining software was all the rage, but with Bitcoin and most currencies less than […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Classes\\exefile\\shell\\open\\command",
+   "section": "sqlsupdater.sfx.exe"
+  }
+ ]
+}

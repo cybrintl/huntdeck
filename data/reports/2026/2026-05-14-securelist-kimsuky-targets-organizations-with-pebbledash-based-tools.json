@@ -1,0 +1,87 @@
+{
+ "id": "2026-05-14-securelist-kimsuky-targets-organizations-with-pebbledash-based-tools",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "Kimsuky targets organizations with PebbleDash-based tools",
+ "url": "https://securelist.com/kimsuky-appleseed-pebbledash-campaigns/119785/",
+ "published": "2026-05-14",
+ "summary": "Kaspersky researchers analyze a range of new PebbleDash-based tools used in recent Kimsuky campaigns and reveal their connection to the AppleSeed malware cluster.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -windowstyle hidden certutil -decode [src path] [dst path]",
+   "program": "powershell.exe",
+   "section": "Initial access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32.exe /s [file path]",
+   "program": "regsvr32.exe",
+   "section": "Initial access"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "HelloDoor: first Rust-based PebbleDash variant"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32.exe /s [current file path]",
+   "program": "regsvr32.exe",
+   "section": "HelloDoor: first Rust-based PebbleDash variant"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32.exe /s [the provided file path]",
+   "program": "regsvr32.exe",
+   "section": "HelloDoor: first Rust-based PebbleDash variant"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c \"rundll32.exe [current DLL path], load\"",
+   "program": "cmd.exe",
+   "section": "httpMalice: latest backdoor variant of PebbleDash"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c chcp 949 [command] > [temporary filename],",
+   "program": "cmd.exe",
+   "section": "httpMalice: latest backdoor variant of PebbleDash"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\programdata\\unrar.exe",
+   "section": "DWAgent"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\programdata\\1.zip",
+   "section": "DWAgent"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\programdata\\unrar.exe x C:\\programdata\\1.zip C:\\programdata\\",
+   "program": "unrar.exe",
+   "section": "DWAgent"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\programdata\\dwagent\\native\\dwagsvc.exe",
+   "section": "DWAgent"
+  }
+ ]
+}

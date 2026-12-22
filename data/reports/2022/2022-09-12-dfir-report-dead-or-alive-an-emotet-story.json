@@ -1,0 +1,193 @@
+{
+ "id": "2022-09-12-dfir-report-dead-or-alive-an-emotet-story",
+ "source": "dfir-report",
+ "sourceName": "The DFIR Report",
+ "title": "Dead or Alive? An Emotet Story",
+ "url": "https://thedfirreport.com/2022/09/12/dead-or-alive-an-emotet-story/",
+ "published": "2022-09-12",
+ "summary": "In this intrusion from May 2022, we observed a domain-wide compromise that started from a malware ridden Excel document containing the never-dying malware, Emotet. The post-exploitation started very soon after the initial compromise. The threat actors began enumerating the network once Emotet deployed a Cobalt Strike beacon on the beachhead host. After three days of […]",
+ "techniques": [
+  "T1059.006",
+  "T1055.001",
+  "T1559.001",
+  "T1059.001",
+  "T1218.010",
+  "T1550.002",
+  "T1069.002",
+  "T1087.002",
+  "T1482",
+  "T1204.002",
+  "T1021.002",
+  "T1570",
+  "T1055",
+  "T1567.002",
+  "T1055.003",
+  "T1018",
+  "T1082",
+  "T1071",
+  "T1135",
+  "T1558.003",
+  "T1003.001",
+  "T1547.001",
+  "T1566",
+  "T1566.001"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "Sigma",
+   "title": "Feel free to modify the email addresses to fit your needs",
+   "tables": []
+  },
+  {
+   "language": "Sigma",
+   "title": "https://github.com/The-DFIR-Report/Sigma-Rules/blob/main/rclone_smb_share_exfiltration.yml",
+   "tables": []
+  },
+  {
+   "language": "Sigma",
+   "title": "https://github.com/The-DFIR-Report/Sigma-Rules/blob/main/potential_smb_dll_lateral_movement.yml",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "https://github.com/The-DFIR-Report/Yara-Rules/blob/main/case_14335.yar",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\regsvr32.exe",
+   "section": "Initial Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\svchost.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32 C:\\ProgramData\\1.dll",
+   "program": "regsvr32.exe",
+   "section": "Defense Evasion"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\SearchIndexer.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\lsass.exe",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\KERNELBASE.dll",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\KERNEL32.DLL",
+   "section": "Credential Access"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group \"Domain Computers\" /domain",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group /domain \"Domain Admins\"",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net group /domain \"Enterprise Admins\"",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C net users",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe /C nltest /DOMAIN_TRUSTS",
+   "program": "cmd.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -f \"(objectcategory=person)\" > ad_users.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -f \"objectcategory=computer\" > ad_computers.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -f \"(objectcategory=organizationalUnit)\" > ad_ous.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -sc trustdmp > trustdmp.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -subnets -f (objectCategory=subnet)> subnets.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -f \"(objectcategory=group)\" > ad_group.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "find.exe -gcb -sc trustdmp > trustdmp.txt",
+   "program": "find.exe",
+   "section": "Discovery"
+  }
+ ]
+}

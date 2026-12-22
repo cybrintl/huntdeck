@@ -1,0 +1,122 @@
+{
+ "id": "2026-08-03-securelist-an-analysis-of-incidents-at-brazilian-educational-institutions",
+ "source": "securelist",
+ "sourceName": "Kaspersky Securelist",
+ "title": "An analysis of incidents at Brazilian educational institutions",
+ "url": "https://securelist.com/incidents-at-brazilian-educational-institutions/120803/",
+ "published": "2026-08-03",
+ "summary": "Kaspersky expert provides statistics and details on several incident response cases at educational institutions in Brazil, as well as tips for schools and universities on how to stay safe.",
+ "techniques": [
+  "T1586",
+  "T1056.001",
+  "T1569.002",
+  "T1574.001",
+  "T1068",
+  "T1021.001",
+  "T1219",
+  "T1052.001",
+  "T1486"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\" /v fDenyTSConnections /t REG_DWORD /d 0 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh advfirewall firewall add rule name=\"allow RemoteDesktop\" dir=in protocol=TCP localport=3389 action=allow",
+   "program": "netsh.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\" /v DisableRealtimeMonitoring /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\" /v DisableBehaviorMonitoring /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\" /v DisableOnRealTimeProtection /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\" /v DisableIOAVProtection /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\" /v DisableScriptScanning /t REG_DWORD /d 1 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet\" /v SpyNetReporting /t REG_DWORD /d 0 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet\" /v SubmitSamplesConsent /t REG_DWORD /d 2 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"SecurityHealth\" /t REG_SZ /d \"\" /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg delete \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{UUID}\" /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\" /v ServiceKeepAlive /t REG_DWORD /d 0 /f",
+   "program": "reg.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc stop WinDefend",
+   "program": "sc.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc config WinDefend start= disabled",
+   "program": "sc.exe",
+   "section": "Case 01 – Leaked LockBit builder"
+  }
+ ]
+}
