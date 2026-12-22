@@ -1,0 +1,38 @@
+{
+ "id": "2023-02-07-elastic-labs-update-to-the-ref2924-intrusion-set-and-related-campaigns",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Update to the REF2924 intrusion set and related campaigns",
+ "url": "https://www.elastic.co/security-labs/threat-command/update-to-the-REF2924-intrusion-set-and-related-campaigns",
+ "published": "2023-02-07",
+ "summary": "Elastic Security Labs is providing an update to the REF2924 research published in December of 2022. This update includes malware analysis of the implants, additional findings, and associations with other intrusions.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "The DOORME IIS module",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "The SIESTAGRAPH implant",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "The SHADOWPAD malware family",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c <command to run>",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "C - run command"
+  }
+ ]
+}

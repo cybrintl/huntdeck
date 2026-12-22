@@ -1,0 +1,32 @@
+{
+ "id": "2025-08-21-huntress-cephalus-ransomware-dont-lose-your-head",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Cephalus Ransomware: Don’t Lose Your Head",
+ "url": "https://www.huntress.com/blog/cephalus-ransomware",
+ "published": "2025-08-21",
+ "summary": "In mid-August, Huntress saw two incidents that linked back to a ransomware variant called Cephalus, which included DLL sideloading via a legitimate SentinelOne executable.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\svchost.exe",
+   "section": "DLL sideloading via SentinelOne executable"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths",
+   "section": "DLL sideloading via SentinelOne executable"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+   "section": "DLL sideloading via SentinelOne executable"
+  }
+ ]
+}

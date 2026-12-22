@@ -1,0 +1,29 @@
+{
+ "id": "2026-04-20-huntress-nightmare-eclipse-tooling-seen-in-real-world-intrusion",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Nightmare-Eclipse Tooling Seen in Real-World Intrusion",
+ "url": "https://www.huntress.com/blog/nightmare-eclipse-intrusion",
+ "published": "2026-04-20",
+ "summary": "Huntress observed in-the-wild use of Nightmare-Eclipse tooling, including BlueHammer, RedSun, and UnDefend, in a live intrusion involving FortiGate VPN compromise as the initial access, reconnaissance commands, and likely tunneling activity.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-33825"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\TieringEngineService.exe",
+   "section": "RedSun"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "agent.exe -server staybud.dpdns.org:443 -hide",
+   "program": "agent.exe",
+   "section": "BeigeBurrow: A Go-based Yamux reverse tunnel agent"
+  }
+ ]
+}

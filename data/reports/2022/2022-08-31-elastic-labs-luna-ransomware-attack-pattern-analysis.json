@@ -1,0 +1,64 @@
+{
+ "id": "2022-08-31-elastic-labs-luna-ransomware-attack-pattern-analysis",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "LUNA Ransomware Attack Pattern Analysis",
+ "url": "https://www.elastic.co/security-labs/threat-command/luna-ransomware-attack-pattern",
+ "published": "2022-08-31",
+ "summary": "In this research publication, we'll explore the LUNA attack pattern — a cross-platform ransomware variant.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "The below rule identifies and prevents attempts to disable the Windows Defender services",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\sc.exe",
+   "section": "Service Control"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\WINDOWS\\system32\\sc.exe\" config [service] start=disabled",
+   "program": "sc.exe",
+   "section": "Service Control"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\net.exe",
+   "section": "Net"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\WINDOWS\\system32\\net.exe\" stop [service] /y",
+   "program": "net.exe",
+   "section": "Net"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\taskkill.exe",
+   "section": "TaskKill"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\WINDOWS\\system32\\taskkill.exe\" /im [process name] /f",
+   "program": "taskkill.exe",
+   "section": "TaskKill"
+  }
+ ]
+}

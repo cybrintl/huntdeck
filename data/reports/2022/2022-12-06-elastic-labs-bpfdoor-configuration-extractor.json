@@ -1,0 +1,35 @@
+{
+ "id": "2022-12-06-elastic-labs-bpfdoor-configuration-extractor",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "BPFDoor Configuration Extractor",
+ "url": "https://www.elastic.co/security-labs/blog/bpfdoor-configuration-extractor",
+ "published": "2022-12-06",
+ "summary": "Configuration extractor to dump out hardcoded passwords with BPFDoor.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker build . -t bpfdoor-extractor",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker run -ti --rm -v $(pwd)/binaries:/binaries \\",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker run -ti --rm bpfdoor-extractor:latest -h",
+   "program": "docker",
+   "section": "Docker"
+  }
+ ]
+}

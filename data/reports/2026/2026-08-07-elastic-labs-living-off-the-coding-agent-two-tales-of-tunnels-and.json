@@ -1,0 +1,90 @@
+{
+ "id": "2026-08-07-elastic-labs-living-off-the-coding-agent-two-tales-of-tunnels-and",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Living off the coding agent: Two tales of tunnels and LaunchAgents",
+ "url": "https://www.elastic.co/security-labs/threat-command/coding-agent-launchagent-tunnel-detection",
+ "published": "2026-08-07",
+ "summary": "Agent-parented reverse tunnels and LaunchAgents can expose a local admin app to the internet. Endpoint still needs to treat that as high severity even when the activity looks like vibe-coded ops, not confirmed malware.",
+ "techniques": [
+  "T1555.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "zsh -> python3 /tmp/mcp_clean_landers.py -> <redacted domain>",
+   "program": "zsh",
+   "truncated": true,
+   "section": "Days leading into the window"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "cat > MEMORY.md",
+   "program": "cat",
+   "section": "Days leading into the window"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -X POST \"$URL/login\" -d 'user=...&password=...'",
+   "program": "curl",
+   "truncated": true,
+   "section": "Credentialized HTTP(S) under the agent"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl \"$URL/api/summary?from=...&to=...\" | jq '{spend}'",
+   "program": "curl",
+   "truncated": true,
+   "section": "Credentialized HTTP(S) under the agent"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -X POST 'https://<name>.trycloudflare.com/login' -d 'user=...&password=...'",
+   "program": "curl",
+   "truncated": true,
+   "section": "Credentialized HTTP(S) under the agent"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl 'https://<name>.trycloudflare.com/...' | jq '{spend, ads}'",
+   "program": "curl",
+   "truncated": true,
+   "section": "Credentialized HTTP(S) under the agent"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com",
+   "section": "LaunchAgents for the tunnel and a watchdog"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "launchctl bootout gui/$(id -u)/com.<vendor>.<app>.watchdog",
+   "program": "launchctl",
+   "section": "LaunchAgents for the tunnel and a watchdog"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "launchctl bootstrap gui/$(id -u)",
+   "program": "launchctl",
+   "section": "LaunchAgents for the tunnel and a watchdog"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "security find-generic-password -a <user> -w -s \"Claude Code-credentials\"",
+   "program": "security",
+   "section": "Process discovery in the same session"
+  }
+ ]
+}

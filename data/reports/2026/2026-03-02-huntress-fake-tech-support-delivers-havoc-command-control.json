@@ -1,0 +1,26 @@
+{
+ "id": "2026-03-02-huntress-fake-tech-support-delivers-havoc-command-control",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Fake Tech Support Delivers Havoc Command & Control",
+ "url": "https://www.huntress.com/blog/fake-tech-support-havoc-command-control",
+ "published": "2026-03-02",
+ "summary": "Adversaries leverage fake tech support to deploy a modified Havoc C2 agent, employing DLL sideloading, syscall evasion (HellsGate), and RMM tools for persistent access.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\notepad.exe",
+   "section": "Configuration and C2"
+  },
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\{GUID}",
+   "section": "Configuration and C2"
+  }
+ ]
+}

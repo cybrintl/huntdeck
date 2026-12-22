@@ -1,0 +1,40 @@
+{
+ "id": "2026-11-18-talos-uat-12643-suspected-north-korea-aligned-actor-blends-blockchain",
+ "source": "talos",
+ "sourceName": "Cisco Talos",
+ "title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing",
+ "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/",
+ "published": "2026-11-18",
+ "summary": "Cisco Talos discovered malicious infrastructure associated with a financially motivated threat group we are tracking as UAT-12643.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c start %TARGETOSDRIVE%\\Recovery\\OEM\\\"random_stub_name\"",
+   "program": "cmd.exe",
+   "truncated": true,
+   "section": "Analysis of Overlord RAT"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\system32\\wineboot.exe",
+   "section": "Good Game's anti-analysis and evasion"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Persistence established by Good Game"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+   "section": "Persistence established by Good Game"
+  }
+ ]
+}

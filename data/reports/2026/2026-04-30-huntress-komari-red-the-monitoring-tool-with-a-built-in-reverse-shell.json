@@ -1,0 +1,28 @@
+{
+ "id": "2026-04-30-huntress-komari-red-the-monitoring-tool-with-a-built-in-reverse-shell",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Komari Red: The Monitoring Tool with a Built-in Reverse Shell",
+ "url": "https://www.huntress.com/blog/komari-c2-agent-abuse",
+ "published": "2026-04-30",
+ "summary": "Huntress found threat actors using the Komari monitoring agent as a SYSTEM-level backdoor. Learn how they abused GitHub and what defenders should hunt for.",
+ "techniques": [
+  "T1003.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Temp\\aRhRnnHI.tmp",
+   "section": "Remote Registry and a Defender save"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TerminalServer\\fDenyTSConnections",
+   "section": "Pivoting to RDP via smbexec.py"
+  }
+ ]
+}

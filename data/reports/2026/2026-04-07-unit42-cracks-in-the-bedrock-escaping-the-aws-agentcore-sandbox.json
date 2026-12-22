@@ -1,0 +1,22 @@
+{
+ "id": "2026-04-07-unit42-cracks-in-the-bedrock-escaping-the-aws-agentcore-sandbox",
+ "source": "unit42",
+ "sourceName": "Palo Alto Networks Unit 42",
+ "title": "Cracks in the Bedrock: Escaping the AWS AgentCore Sandbox",
+ "url": "https://unit42.paloaltonetworks.com/bypass-of-aws-sandbox-network-isolation-mode/",
+ "published": "2026-04-07",
+ "summary": "Unit 42 uncovers critical vulnerabilities in Amazon Bedrock AgentCore's sandbox, demonstrating DNS tunneling and credential exposure.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "aws sts get-access-key-info --access-key-id ASI...X6L",
+   "program": "aws",
+   "truncated": true,
+   "section": "Infrastructure Leak"
+  }
+ ]
+}

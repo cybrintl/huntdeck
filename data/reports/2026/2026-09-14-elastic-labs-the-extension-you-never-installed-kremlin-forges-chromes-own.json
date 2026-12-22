@@ -1,0 +1,28 @@
+{
+ "id": "2026-09-14-elastic-labs-the-extension-you-never-installed-kremlin-forges-chromes-own",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "The extension you never installed: KREMLIN forges Chrome's own integrity checks to steal banking sessions",
+ "url": "https://www.elastic.co/security-labs/threat-command/malicious-browser-extension-kremlin-banking-malware",
+ "published": "2026-09-14",
+ "summary": "Elastic Security Labs tracked this malicious browser extension across seven campaigns and 15 months, through Brazilian bank lures and the Ethereum smart contracts that hold its C2 configuration.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "conhost.exe --headless node.exe",
+   "program": "conhost.exe",
+   "section": "Second stage: persistence and the Ethereum dead drop resolver"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PowerShell -> RunPE -> Installer -> Malicious extension & DonutLoader -> PULSAR",
+   "program": "powershell.exe",
+   "section": "Codecaudiog A campaign, June 2025: PULSAR RAT and extension delivery"
+  }
+ ]
+}

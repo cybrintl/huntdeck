@@ -1,0 +1,72 @@
+{
+ "id": "2026-02-24-elastic-labs-beyond-behaviors-ai-augmented-detection-engineering-with-esql",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Beyond Behaviors: AI-Augmented Detection Engineering with ES|QL COMPLETION",
+ "url": "https://www.elastic.co/security-labs/threat-command/beyond-behaviors-ai-augmented-detection-engineering-with-esql-completion",
+ "published": "2026-02-24",
+ "summary": "Learn how Elastic's ES|QL COMPLETION command brings LLM reasoning directly into detection rules, enabling detection engineers to build intelligent alert triage without external orchestration.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Step 2: Aggregate by Host",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Step 5: Parse and Filter",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "PowerShell.exe -NoLogo -Noninteractive -NoProfile",
+   "program": "powershell.exe",
+   "section": "Example: False Positive (SCCM and Citrix)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "netsh advfirewall show allprofiles",
+   "program": "netsh.exe",
+   "section": "Example: False Positive (Nessus Vulnerability Scanning)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "certutil.exe -f -urlcache -split",
+   "program": "certutil.exe",
+   "section": "Example: True Positive (Certutil Download and Execute)"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\temp\\revershell.exe",
+   "section": "Example: True Positive (Certutil Download and Execute)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c c:\\windows\\temp\\revershell.exe",
+   "program": "cmd.exe",
+   "section": "Example: True Positive (Certutil Download and Execute)"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\windows\\System32\\comsvcs.dll",
+   "section": "Example: True Positive (LSASS Credential Dump)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe C:\\windows\\System32\\comsvcs.dll",
+   "program": "rundll32.exe",
+   "section": "Example: True Positive (LSASS Credential Dump)"
+  }
+ ]
+}

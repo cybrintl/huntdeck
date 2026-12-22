@@ -1,0 +1,49 @@
+{
+ "id": "2026-07-17-huntress-its-not-safe-to-pay-safepa",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "It’s Not Safe To Pay SafePa",
+ "url": "https://www.huntress.com/blog/its-not-safe-to-pay-safepay",
+ "published": "2026-07-17",
+ "summary": "Huntress has observed Akira ransomware affiliates in action, as well as ReadText34 and INC ransomware being deployed.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WinRAR.exe a -v5g -ed -r -tn1000d -m0 -mt5 -x*.rar -x*.JPEG -x*.RAW",
+   "program": "winrar.exe",
+   "section": "Incident 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SysWOW64\\regsvr32.exe",
+   "section": "Incident 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\SysWOW64\\regsvr32.exe\" /n \"/i:-pass=[REDACTED] -enc=3 -uac -path=\\\\[REDACTED]\\[SHARE]\\ -uac=[REDACTED]\" C:\\locker.dll",
+   "program": "regsvr32.exe",
+   "truncated": true,
+   "section": "Incident 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "bcdedit / set{default} recoveryenabled no",
+   "program": "bcdedit.exe",
+   "section": "Incident 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic shadowcopy delete",
+   "program": "wmic.exe",
+   "section": "Incident 1"
+  }
+ ]
+}

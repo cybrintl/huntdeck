@@ -1,0 +1,20 @@
+{
+ "id": "2025-09-04-elastic-labs-investigating-a-mysteriously-malformed-authenticode-signature",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Investigating a Mysteriously Malformed Authenticode Signature",
+ "url": "https://www.elastic.co/security-labs/threat-command/malformed-authenticode-signature",
+ "published": "2025-09-04",
+ "summary": "An in-depth investigation tracing a Windows Authenticode validation failure from vague error codes to undocumented kernel routines.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Cryptography\\Wintrust\\Config\\PECertInvalidMarkers",
+   "section": "Root cause analysis"
+  }
+ ]
+}

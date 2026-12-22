@@ -1,0 +1,45 @@
+{
+ "id": "2026-06-03-huntress-inside-net-loader-analysis-from-malspam-to-in-memory-loader",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Inside .NET Loader Analysis: From Malspam to In-Memory Loader",
+ "url": "https://www.huntress.com/blog/malspam-to-loader-delivery-chain-analysis",
+ "published": "2026-06-03",
+ "summary": "A malspam campaign abusing Google's DoubleClick delivers the loader through a five-stage chain that evades detection and blinds Windows telemetry before persisting",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\ktncm.js",
+   "section": "JScript multi-stage loader"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\nlbzl.ps1",
+   "section": "JScript multi-stage loader"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Public\\shmvg_01.ps1",
+   "section": "JScript multi-stage loader"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Installation and persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -NoProfile -ExecutionPolicy",
+   "program": "powershell.exe",
+   "section": "Additional payload delivery"
+  }
+ ]
+}

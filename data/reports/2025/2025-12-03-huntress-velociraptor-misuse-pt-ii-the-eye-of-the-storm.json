@@ -1,0 +1,41 @@
+{
+ "id": "2025-12-03-huntress-velociraptor-misuse-pt-ii-the-eye-of-the-storm",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Velociraptor Misuse, Pt. II: The Eye of the Storm",
+ "url": "https://www.huntress.com/blog/velociraptor-misuse-part-two-eye-of-the-storm",
+ "published": "2025-12-03",
+ "summary": "Huntress reports an uptick in threat actors abusing the Velociraptor open-source DFIR tool, linked to incidents involving WSUS exploitation, VS Code tunnels, and more.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-49706",
+  "CVE-2025-49704",
+  "CVE-2025-53770",
+  "CVE-2025-53771",
+  "CVE-2025-59287",
+  "CVE-2025-26399"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "w3wp.exe -ap \"SharePoint - [REDACTED]443\" -v \"v4.0\" -l \"webengine4.dll\" -a \\\\.\\pipe\\iis… -h \"C:\\inetpub\\temp\\apppools\\SharePoint - [REDACTED]443\\SharePoint - [REDACTED]443.config\" -w \"\" -m 0",
+   "program": "w3wp.exe",
+   "truncated": true,
+   "section": "Incident 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\AppV\\code.exe",
+   "section": "Incident 2"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\code.exe",
+   "section": "Expanded access"
+  }
+ ]
+}

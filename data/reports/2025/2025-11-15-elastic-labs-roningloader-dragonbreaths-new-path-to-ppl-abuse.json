@@ -1,0 +1,64 @@
+{
+ "id": "2025-11-15-elastic-labs-roningloader-dragonbreaths-new-path-to-ppl-abuse",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "RONINGLOADER: DragonBreath’s New Path to PPL Abuse",
+ "url": "https://www.elastic.co/security-labs/threat-command/roningloader",
+ "published": "2025-11-15",
+ "summary": "Elastic Security Labs uncovers RONINGLOADER, a multi-stage loader deploying DragonBreath’s updated gh0st RAT variant. The campaign weaponizes signed drivers, thread-pool injection, and PPL abuse to disable Defender and evade Chinese EDR tools.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\analysis\\AppData\\Local\\Temp\\ollama.sys",
+   "section": "AV process termination"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\Wow64\\Wow64Log.dll",
+   "section": "AV process termination via Phantom DLL"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c mklink /D \"C:\\ProgramData\\roming\" \"C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.25050.5-0\"",
+   "program": "cmd.exe",
+   "section": "ClipUp MS Defender killer"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\ClipUp.exe",
+   "section": "ClipUp MS Defender killer"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\roming\\MsMpEng.exe",
+   "section": "ClipUp MS Defender killer"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "regsvr32.exe /S C:\\ProgramData\\Roning\\goldendays.dll",
+   "program": "regsvr32.exe",
+   "section": "Stage 3 - goldendays.dll"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Roning\\trustinstaller.bin",
+   "section": "Stage 3 - goldendays.dll"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Roning\\Enpug.bin",
+   "section": "Stage 3 - trustinstaller.bin"
+  }
+ ]
+}

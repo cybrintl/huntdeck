@@ -1,0 +1,25 @@
+{
+ "id": "2026-08-11-elastic-labs-13-million-tool-calls-auditing-every-ai-coding-agent-action",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "13 million tool calls: auditing every AI coding agent action with Elastic Agent",
+ "url": "https://www.elastic.co/security-labs/blog/ai-coding-agent-audit-cursor-hooks",
+ "published": "2026-08-11",
+ "summary": "Cursor hooks and Elastic Agent capture every tool call, shell command, file read and MCP request as structured events you can hunt with ES|QL.",
+ "techniques": [
+  "T1059",
+  "T1552.001",
+  "T1105"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo '{\"permission\":\"allow\"}'",
+   "program": "echo",
+   "section": "How does the hook collector script work?"
+  }
+ ]
+}

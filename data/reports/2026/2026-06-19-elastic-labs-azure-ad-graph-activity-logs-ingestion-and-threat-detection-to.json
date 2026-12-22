@@ -1,0 +1,21 @@
+{
+ "id": "2026-06-19-elastic-labs-azure-ad-graph-activity-logs-ingestion-and-threat-detection-to",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Azure AD Graph Activity Logs: Ingestion and threat detection to close the visibility gap",
+ "url": "https://www.elastic.co/security-labs/blog/aad-graph-activity-logs-threat-detection",
+ "published": "2026-06-19",
+ "summary": "Azure AD Graph Activity Logs land in Elastic with full ECS parsing. Detect ROADrecon and AADInternals enumeration with ready-to-use detection rules.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -sS -o /dev/null -H \"Authorization: Bearer $TOKEN\" \\",
+   "program": "curl",
+   "section": "Step 4: Verify data is flowing"
+  }
+ ]
+}

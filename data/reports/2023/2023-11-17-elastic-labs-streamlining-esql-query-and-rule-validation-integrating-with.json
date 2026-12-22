@@ -1,0 +1,34 @@
+{
+ "id": "2023-11-17-elastic-labs-streamlining-esql-query-and-rule-validation-integrating-with",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Streamlining ES|QL Query and Rule Validation: Integrating with GitHub CI",
+ "url": "https://www.elastic.co/security-labs/blog/streamlining-esql-query-and-rule-validation",
+ "published": "2023-11-17",
+ "summary": "ES|QL is Elastic's new piped query language. Taking full advantage of this new feature, Elastic Security Labs walks through how to run validation of ES|QL rules for the Detection Engine.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "Execute the query",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "git clone git@github.com:elastic/elasticsearch.git # large repo",
+   "program": "git",
+   "section": "Leverage the grammar"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chmod +x ./add_enrich.sh",
+   "program": "chmod",
+   "section": "CI nuances"
+  }
+ ]
+}

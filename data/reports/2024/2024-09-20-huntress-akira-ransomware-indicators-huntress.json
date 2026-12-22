@@ -1,0 +1,46 @@
+{
+ "id": "2024-09-20-huntress-akira-ransomware-indicators-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Akira Ransomware Indicators | Huntress",
+ "url": "https://www.huntress.com/blog/akira-ransomware-indicators",
+ "published": "2024-09-20",
+ "summary": "Tracking various indicators associated with different attacks, Huntress analysts have been able to identify specific indicators (threat actor workstation names, passwords associated with new user account creation or current account modification, CloudFlare tunnel tokens) that are associated with Akira ransomware infections. By detecting these indicators much earlier in the attack chain, organizations can inhibit or even obviate file encryption malware deployment.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\" /v fDenyTSConnections /t REG_DWORD /d 0 /f",
+   "program": "reg.exe",
+   "section": "Attacks"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\SpecialAccounts\\UserList",
+   "section": "Attacks"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\cloudflared.exe",
+   "section": "Attacks"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\cloudflared.exe tunnel run --token REDACTED",
+   "program": "cloudflared.exe",
+   "section": "Attacks"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\w.exe",
+   "section": "Attacks"
+  }
+ ]
+}

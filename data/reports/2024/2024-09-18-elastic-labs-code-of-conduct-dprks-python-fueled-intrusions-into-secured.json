@@ -1,0 +1,42 @@
+{
+ "id": "2024-09-18-elastic-labs-code-of-conduct-dprks-python-fueled-intrusions-into-secured",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Code of Conduct: DPRK’s Python-fueled intrusions into secured networks",
+ "url": "https://www.elastic.co/security-labs/threat-command/dprk-code-of-conduct",
+ "published": "2024-09-18",
+ "summary": "Investigating the DPRK’s strategic use of Python and carefully crafted social engineering, this publication sheds light on how they breach highly secure networks with evolving and effective cyber attacks.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "[Detection] Python Subprocess Shell Tempfile Execution and Remote Network Connection",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "[Hunt] Python Executable File Creation in Temporary Directory",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "[Hunt] Interactive Shell Execution via Python",
+   "tables": []
+  },
+  {
+   "language": "EQL",
+   "title": "[Hunt] Suspicious Python Child Process Execution",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"Jvaqbjf\" | tr '[A-Za-z]' '[N-ZA-Mn-za-m]'",
+   "program": "echo",
+   "section": "Obfuscated Python Script"
+  }
+ ]
+}

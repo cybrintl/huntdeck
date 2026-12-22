@@ -1,0 +1,70 @@
+{
+ "id": "2023-05-04-elastic-labs-unpacking-icedid",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Unpacking ICEDID",
+ "url": "https://www.elastic.co/security-labs/blog/unpacking-icedid",
+ "published": "2023-05-04",
+ "summary": "ICEDID is known to pack its payloads using custom file formats and a custom encryption scheme. We are releasing a set of tools to automate the unpacking process and help analysts and the community respond to ICEDID.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "git clone https://github.com/elastic/labs-releases",
+   "program": "git",
+   "section": "Environment setup"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "pip install .\\nightMARE\\",
+   "program": "pip",
+   "section": "Environment setup"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\decrypt_file.py .\\extract\\license.dat .\\extract\\license.dat.decrypted",
+   "program": "python",
+   "section": "Decrypting the core binary and configuration files"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\decrypt_file.py .\\extract\\configuration.bin .\\extract\\configuration.bin.decrypted",
+   "program": "python",
+   "section": "Decrypting the core binary and configuration files"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\gzip-variant\\read_configuration.py .\\extract\\configuration.bin.decrypted",
+   "program": "python",
+   "section": "Reading the configuration"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\rebuild_pe.py .\\extract\\license.dat.decrypted .\\extract\\core.bin -o 129",
+   "program": "python",
+   "section": "Rebuilding the core binary for static analysis"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\gzip-variant\\load_core.py .\\extract\\license.dat.decrypted .\\gzip-variant\\context.example.json -o 129",
+   "program": "python",
+   "section": "Executing the core binary (Windows only)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python .\\gzip-variant\\extract_payloads_from_core.py .\\extract\\core.bin core_extract",
+   "program": "python",
+   "section": "Unpacking and rebuilding payloads from the rebuilt core binary"
+  }
+ ]
+}

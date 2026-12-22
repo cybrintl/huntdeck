@@ -1,0 +1,46 @@
+{
+ "id": "2024-12-13-elastic-labs-under-the-sadbridge-with-gosar-quasar-gets-a-golang-rewrite",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Under the SADBRIDGE with GOSAR: QUASAR Gets a Golang Rewrite",
+ "url": "https://www.elastic.co/security-labs/threat-command/under-the-sadbridge-with-gosar",
+ "published": "2024-12-13",
+ "summary": "Elastic Security Labs share details about the SADBRIDGE loader and GOSAR backdoor, malware used in campaigns targeting Chinese-speaking victims.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\msiexec.exe",
+   "section": "Plugins"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\rundll32.exe shell32.dll,#61 | |",
+   "program": "rundll32.exe",
+   "section": "HVNC"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\TerminalServer",
+   "section": "New functionality"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "section": "New functionality"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /query /fo list /v",
+   "program": "schtasks.exe",
+   "section": "New functionality"
+  }
+ ]
+}

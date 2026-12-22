@@ -1,0 +1,52 @@
+{
+ "id": "2026-08-12-huntress-akira-hits-safe-mode-ransomware-rebooting-around-edr",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Akira Hits Safe Mode: Ransomware Rebooting Around EDR",
+ "url": "https://www.huntress.com/blog/akira-hits-safe-mode-ransomware-rebooting-around-edr",
+ "published": "2026-08-12",
+ "summary": "An Akira affiliate rebooted into Safe Mode to kill EDR and Defender, then Safe Mode broke their own ransomware. Here’s the full attack chain.",
+ "techniques": [
+  "T1688",
+  "T1087",
+  "T1018",
+  "T1560.001",
+  "T1567.002"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ADUser -Filter * -Properties * | Select-Object Enabled, CanonicalName, CN, Name, SamAccountName, MemberOf, Company, Title, Description, Created, Modified, PasswordLastSet, LastLogonDate, logonCount, Department, telephoneNumber, MobilePhone, OfficePhone, EmailAddress, mail, HomeDirectory, homeMDB > C:\\ProgramData\\AdUsers.txt",
+   "section": "Living on the Domain Controller: Recon, the Akira Way"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ADComputer -Filter * -Property * | Select-Object Enabled, Name, DNSHostName, IPv4Address, OperatingSystem, Description, CanonicalName, servicePrincipalName, LastLogonDate, whenChanged, whenCreated > C:\\ProgramData\\AdComp.txt",
+   "section": "Living on the Domain Controller: Recon, the Akira Way"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "WinRAR.exe a -ep1 -scul -r0 -iext -imon1 -- . \"<share_1>\" <share_2> <share_3> <share_4>",
+   "program": "winrar.exe",
+   "section": "Collection and Exfiltration: WinRAR to the Cloud"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\reg.exe",
+   "section": "The Safe Mode Play"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\"C:\\Windows\\system32\\reg.exe\" add HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Network\\AnyDesk /ve /d Service",
+   "program": "reg.exe",
+   "section": "The Safe Mode Play"
+  }
+ ]
+}

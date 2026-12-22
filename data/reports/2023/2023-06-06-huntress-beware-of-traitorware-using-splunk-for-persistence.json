@@ -1,0 +1,21 @@
+{
+ "id": "2023-06-06-huntress-beware-of-traitorware-using-splunk-for-persistence",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Beware of Traitorware: Using Splunk for Persistence",
+ "url": "https://www.huntress.com/blog/beware-of-traitorware-using-splunk-for-persistence",
+ "published": "2023-06-06",
+ "summary": "This blog illustrates how the Splunk Universal Forwarder (UF) can be used as traitorware for persistence and remote code execution.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "whoami > C:\\users\\user\\desktop\\hello.txt",
+   "program": "whoami.exe",
+   "section": "Diving In"
+  }
+ ]
+}

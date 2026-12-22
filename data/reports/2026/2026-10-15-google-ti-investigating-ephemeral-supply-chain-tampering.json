@@ -1,0 +1,74 @@
+{
+ "id": "2026-10-15-google-ti-investigating-ephemeral-supply-chain-tampering",
+ "source": "google-ti",
+ "sourceName": "Google Threat Intelligence",
+ "title": "Investigating Ephemeral Supply Chain Tampering",
+ "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ephemeral-supply-chain-tampering/",
+ "published": "2026-10-15",
+ "summary": "Written by: Tyler McLellan On Nov. 30, 2026, we updated this blog to describe additional supply chain compromise activity affecting EaseUS Todo Backup that we attribute to UNC7017, based on corroborated telemetry. We also added remediation details reported by AOMEI Technology. The description of newly observed EaseUS activity is located in the \"UNC7017 Targets EaseUS Update Infrastructure\" section, with related IOCs added to the end of the original \"Indicators of Compromise\" section. AOMEI's reported remediation measures have been added to the \"Vendor Notification & Architecture Hardening\" sec",
+ "techniques": [
+  "T1583.001",
+  "T1583.006",
+  "T1608.001",
+  "T1195.002",
+  "T1059.001",
+  "T1059.006",
+  "T1559.001",
+  "T1053.005",
+  "T1574.001",
+  "T1480",
+  "T1036.005",
+  "T1027.013",
+  "T1140",
+  "T1070.004",
+  "T1564.004",
+  "T1187",
+  "T1016",
+  "T1614",
+  "T1082",
+  "T1033",
+  "T1105",
+  "T1571",
+  "T1573.001",
+  "T1001.001",
+  "T1219.002"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Masquerading & Metadata",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "Shared SHINYROAD artifacts (shared memory section and mutex)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA Rules",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "Sideloaded Masquerading & Camouflage",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Radmin\\FamItrfc.exe",
+   "section": "The Primary Downloader: CROSSROAD"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -Command \"Start-Process 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\NitroPromotion.exe' -WindowStyle Hidden\"",
+   "program": "powershell.exe",
+   "section": "Post-Exploitation: Nitro PDF Theme & Adaptix C2"
+  }
+ ]
+}

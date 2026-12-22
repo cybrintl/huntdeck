@@ -1,0 +1,105 @@
+{
+ "id": "2024-09-22-huntress-readtext34-ransomware-incident-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "ReadText34 Ransomware Incident | Huntress",
+ "url": "https://www.huntress.com/blog/readtext34-ransomware-incident",
+ "published": "2024-09-22",
+ "summary": "Huntress analysts see a number of attacks on a daily and weekly basis, some of which include ransomware attacks. Now and again, Huntress analysts will observe a ransomware attack that stands out in some novel manner.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "bcdedit.exe /set loadoptions DDISABLE_INTEGRITY_CHECKS",
+   "program": "bcdedit.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "sc create winppx binPath=\"C:\\Windows\\winppx.exe\" type=kernel",
+   "program": "sc.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c rem Kill \"SQL\"",
+   "program": "cmd.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\X:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\F:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\I:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\G:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\H:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\E:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\B:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\D:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\C:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cipher /w:\\\\?\\A:",
+   "program": "cipher.exe",
+   "section": "The Attack"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "2026-08-31-checkpoint-breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8",
+ "source": "checkpoint",
+ "sourceName": "Check Point Research",
+ "title": "Breaking the Seal: Static Deobfuscation of JSCeal’s Compiled V8 Bytecode",
+ "url": "https://research.checkpoint.com/2026/breaking-the-seal-static-deobfuscation-of-jsceals-compiled-v8-bytecode/",
+ "published": "2026-08-31",
+ "summary": "Research by: hasherezade Key Points Introduction JSCeal is a stealer delivered as compiled V8 bytecode (.jsc) and executed by a bundled Node.js runtime, targeting cryptocurrency applications (other vendors also tag it with the names WEEVILPROXY or MeadowLocust). Its campaign activity dates back to March 2024 [1]; Check Point Research has been tracking the malware since early […]",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "SQL",
+   "title": "Cookies are read directly from the SQLite database located at",
+   "tables": []
+  },
+  {
+   "language": "SQL",
+   "title": "Stealing browser data",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "node.exe -r .\\preflight.js .\\app.jsc",
+   "program": "node.exe",
+   "section": "Distributed payloads"
+  }
+ ]
+}

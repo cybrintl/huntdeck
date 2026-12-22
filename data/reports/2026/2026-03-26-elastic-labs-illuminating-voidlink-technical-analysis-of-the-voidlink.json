@@ -1,0 +1,34 @@
+{
+ "id": "2026-03-26-elastic-labs-illuminating-voidlink-technical-analysis-of-the-voidlink",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Illuminating VoidLink: Technical analysis of the VoidLink rootkit framework",
+ "url": "https://www.elastic.co/security-labs/threat-command/illuminating-voidlink",
+ "published": "2026-03-26",
+ "summary": "Elastic Security Labs analyzes VoidLink, a sophisticated Linux malware framework that combines traditional Loadable Kernel Modules with eBPF to maintain persistence.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "The following Event Query Language (EQL) query detects kernel module loading events using the default installed utilities",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "YARA signature",
+   "tables": [
+    "Devices"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "insmod vl_stealth.ko init_pids=1234 init_ports=8080 stealth=1",
+   "program": "insmod",
+   "section": "Generation 3: Production readiness"
+  }
+ ]
+}

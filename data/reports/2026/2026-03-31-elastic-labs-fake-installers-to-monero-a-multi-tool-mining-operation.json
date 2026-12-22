@@ -1,0 +1,34 @@
+{
+ "id": "2026-03-31-elastic-labs-fake-installers-to-monero-a-multi-tool-mining-operation",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Fake Installers to Monero: A Multi-Tool Mining Operation",
+ "url": "https://www.elastic.co/security-labs/threat-command/fake-installers-to-monero",
+ "published": "2026-03-31",
+ "summary": "Elastic Security Labs dissects a long-running operation deploying RATs, cryptominers, and CPA fraud through fake installer lures, tracking its evolution across campaigns and Monero payouts.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\HostData\\install.dat",
+   "section": "Configuration"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell.exe -WindowStyle Hidden Add-MpPreference -ExclusionPath '<self_path>'; Add-MpPreference -ExclusionProcess '<self_path>'",
+   "program": "powershell.exe",
+   "truncated": true,
+   "section": "Early 2025 Build"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LocalAppData%\\winbuf\\winbuf.exe",
+   "section": "Early 2025 Build"
+  }
+ ]
+}

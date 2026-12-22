@@ -1,0 +1,36 @@
+{
+ "id": "2025-12-18-huntress-a-series-of-unfortunate-rmm-events",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "A Series of Unfortunate (RMM) Events",
+ "url": "https://www.huntress.com/blog/series-of-unfortunate-rmm-events",
+ "published": "2025-12-18",
+ "summary": "Recently, the Huntress SOC has observed threat actors increasingly use PDQ and GoTo Resolve to deploy further remote monitoring and management (RMM) tools in attacks.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\sc.exe",
+   "section": "GoTo Resolve to ScreenConnect"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\sc.exe start GoToResolve_2362921307173827601",
+   "program": "sc.exe",
+   "section": "GoTo Resolve to ScreenConnect"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\REDACTED\\AppData\\Local\\Temp\\7ZSfx000.cmd",
+   "section": "Other RMM instances"
+  }
+ ]
+}

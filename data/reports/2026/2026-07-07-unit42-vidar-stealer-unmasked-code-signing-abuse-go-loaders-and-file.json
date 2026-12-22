@@ -1,0 +1,28 @@
+{
+ "id": "2026-07-07-unit42-vidar-stealer-unmasked-code-signing-abuse-go-loaders-and-file",
+ "source": "unit42",
+ "sourceName": "Palo Alto Networks Unit 42",
+ "title": "Vidar Stealer Unmasked: Code Signing Abuse, Go Loaders and File Inflation",
+ "url": "https://unit42.paloaltonetworks.com/vidar-stealer-xmrig-miner-campaign-analysis/",
+ "published": "2026-07-07",
+ "summary": "A cybercrime campaign combined a loader-as-a-service framework and DLL sideloading via a Go-compiled fake MpClient.dll, a novel evasion layer combination.",
+ "techniques": [
+  "T1574.002"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Persistence Mechanisms"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\FEbJCNWOCKMJ.bat",
+   "section": "Persistence Mechanisms"
+  }
+ ]
+}

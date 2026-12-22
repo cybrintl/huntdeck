@@ -1,0 +1,233 @@
+{
+ "id": "2024-08-28-huntress-apt-targeting-vietnamese-human-rights-defenders-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "APT Targeting Vietnamese Human Rights Defenders | Huntress",
+ "url": "https://www.huntress.com/blog/advanced-persistent-threat-targeting-vietnamese-human-rights-defenders",
+ "published": "2024-08-28",
+ "summary": "Huntress identified an intrusion against a non-profit supporting Vietnamese human rights that’s likely spanned years. Jump in as we provide a thorough analysis of this malicious threat actor.",
+ "techniques": [
+  "T1047",
+  "T1057",
+  "T1069.002",
+  "T1574.002",
+  "T1036.004",
+  "T1036.005",
+  "T1559",
+  "T1078.002",
+  "T1021.002",
+  "T1539",
+  "T1559.001",
+  "T1218.007",
+  "T1129",
+  "T1027.007",
+  "T1027.013",
+  "T1036.008",
+  "T1059.005",
+  "T1583.001"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\system32\\wscript.exe",
+   "section": "Scheduled Task 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\AppData\\Roaming\\Adobe\\Updater\\scheduler\\scheduler.ps1",
+   "section": "Scheduled Task 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /run /TN \"AdobeUpdateTaskUser<SID>\"",
+   "program": "schtasks.exe",
+   "section": "Scheduled Task 2"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c schtasks /create /sc minute /mo 300 /tn",
+   "program": "cmd.exe",
+   "section": "Scheduled Task 4"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%AppData%\\Microsoft\\Windows\\CloudStore\\cloud.bat",
+   "section": "Scheduled Task 4"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c shutdown /r /m \\\\<remote ip> /t 0 /f",
+   "program": "cmd.exe",
+   "section": "COM Object"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net view \\\\<remote ip> /all",
+   "program": "net.exe",
+   "section": "COM Object"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net use \\\\<remote ip> /u:\"<domain>\\<user>\" \"<password>\"",
+   "program": "net.exe",
+   "section": "COM Object"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c C:\\Users\\Public\\Downloads\\1.bat",
+   "program": "cmd.exe",
+   "section": "Persistence Mechanism"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "net group \"Domain Admins\" /domain",
+   "program": "net.exe",
+   "section": "Persistence Mechanism"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "nltest /dclist:<REDACTED>.local",
+   "program": "nltest.exe",
+   "truncated": true,
+   "section": "Persistence Mechanism"
+  },
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\a64009",
+   "section": "Scheduled Task 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\cmd.exe",
+   "section": "Scheduled Task 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks.exe /u \"<REDACTED>\\<REDACTED>\" /p \"<REDACTED>\" /S",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "Persistence Mechanism"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\programdata\\Microsoft\\AppV\\ins-findstr.exe",
+   "section": "Scheduled Task 2"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\programdata\\adobe\\node.exe",
+   "section": "Service 1"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Programdata\\Adobe\\ms-adobe.bin",
+   "section": "Service 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\programdata\\adobe\\node.exe -e require('C:\\\\ProgramData\\\\adobe\\\\1lpiozkc.node')",
+   "program": "node.exe",
+   "section": "Service 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\WINDOWS\\system32\\cmd.exe /C schtasks /create /sc MINUTE /mo 15 /tn",
+   "program": "cmd.exe",
+   "section": "Service 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "Node addon file. This references SrvAdobeUpd which is the name of a service it tries to create and loads code from C:\\Programdata\\Adobe\\ms-adobe.bin",
+   "program": "node.exe",
+   "section": "Analysis of Malware"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "\\AppData\\Roaming\\Microsoft\\Installer\\{02594FE8-1152-E41E-A75E-923494C7B453}\\DropboxUpdate.exe /installsource taggedmi",
+   "program": "dropboxupdate.exe",
+   "section": "Run Key 1"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /create /sc minute /mo 300 /tn Handler{60396-307392-03497-03790-3702046} /tr \"C:\\Users\\<REDACTED>\\AppData\\Roaming\\Microsoft\\Windows\\CloudStore\\cloud.bat\" /f",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /create /sc MINUTE /mo 300 /tn \"Microsoft\\Windows\\WindowsColorSystem\\Calibration_Update\" /tr \"C:\\Users\\<REDACTED>\\AppData\\Roaming\\Microsoft\\SPMigration\\Bin\\Calibre.exe\" /f",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c echo a0e3d8a67d0 > \\.\\pipe\\a64009",
+   "program": "cmd.exe",
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "wmic /node:<REDACTED> /user:<REDACTED> /password:<REDACTED> process call create \"cmd.exe /c start c:\\Users\\<REDACTED>\\AppData\\Roaming\\Microsoft\\SPMigration\\Bin\\calibre.exe\"",
+   "program": "wmic.exe",
+   "truncated": true,
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks /create /sc MINUTE /mo 15 /tn \"96d09a49-98ed-4b12-936a-c8715d2d2c0e\" /tr \"C:\\Users\\<REDACTED>\\Appdata\\Roaming\\Adobe\\bin\\javaw.exe -jar C:\\Users\\<REDACTED>\\Appdata\\Roaming\\Adobe\\msadobe.jar zfhqq01v\" /f",
+   "program": "schtasks.exe",
+   "truncated": true,
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c for /f \"tokens=*\" %G in ('dir /b \"%localappdata%\\Google\\Chrome\\User Data\\Profile *\"') do copy \"%localappdata%\\Google\\Chrome\\User Data%G\\Network\\Cookies.bak\" \"%localappdata%\\Google\\Chrome\\User Data%G\\Cookies\" /y",
+   "program": "cmd.exe",
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKU\\Software\\Classes\\WOW6432Node\\CLSID\\{8BCC608C-CE2C-475E-85CB-AE0EC95EAC64}\\InProcServer32",
+   "section": "MITRE ATT&CK Mapping"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\programdata\\adobe\\node.exe -e require('C:\\ProgramData\\adobe\\1lpiozkc.node')",
+   "program": "node.exe",
+   "section": "MITRE ATT&CK Mapping"
+  }
+ ]
+}

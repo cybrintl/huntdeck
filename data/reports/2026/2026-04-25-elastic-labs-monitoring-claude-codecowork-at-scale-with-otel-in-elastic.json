@@ -1,0 +1,56 @@
+{
+ "id": "2026-04-25-elastic-labs-monitoring-claude-codecowork-at-scale-with-otel-in-elastic",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Monitoring Claude Code/Cowork at scale with OTel in Elastic",
+ "url": "https://www.elastic.co/security-labs/blog/claude-code-cowork-monitoring-otel-elastic",
+ "published": "2026-04-25",
+ "summary": "How Elastic's InfoSec team built a monitoring pipeline for Claude Code and Claude Cowork using their native OTel export capabilities and Elastic's OTel ingestion infrastructure.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export CLAUDE_CODE_ENABLE_TELEMETRY=1",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export OTEL_LOGS_EXPORTER=otlp",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export OTEL_METRICS_EXPORTER=otlp",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export OTEL_EXPORTER_OTLP_ENDPOINT=\"https://<your-motlp-endpoint>\"",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "export OTEL_RESOURCE_ATTRIBUTES=\"data_stream.dataset=claude_code\"",
+   "program": "export",
+   "section": "Option 2: Elastic Cloud Managed OTLP Endpoint (no gateway needed)"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "2022-12-06-elastic-labs-qbot-configuration-extractor",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "QBOT Configuration Extractor",
+ "url": "https://www.elastic.co/security-labs/blog/qbot-configuration-extractor",
+ "published": "2022-12-06",
+ "summary": "Python script to extract the configuration from QBOT samples.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker build . -t qbot-config-extractor",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker run -ti --rm -v $(pwd)/data:/data qbot-config-extractor:latest -f data/c2ba065654f13612ae63bca7f972ea91c6fe97291caeaaa3a28a180fb1912b3a",
+   "program": "docker",
+   "section": "Docker"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "schtasks.exe /Create /RU \"NT AUTHORITY\\SYSTEM\" /SC",
+   "program": "schtasks.exe",
+   "section": "Docker"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-14-elastic-labs-one-extra-file-turns-aws-healthomics-mcp-linting-into-code",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "One extra file turns AWS HealthOmics MCP linting into code execution",
+ "url": "https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134",
+ "published": "2026-12-14",
+ "summary": "A bundle-root WDL.py replaced the installed validator and ran as the MCP server user, so we took a real test AWS session and replayed it.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-142134"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python -m cwltool --validate",
+   "program": "python",
+   "section": "How a bundle-root WDL.py replaced the AWS HealthOmics linter"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-10-google-ti-from-edge-appliances-to-fileless-windows-residency-plume-castle",
+ "source": "google-ti",
+ "sourceName": "Google Threat Intelligence",
+ "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+ "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+ "published": "2026-12-10",
+ "summary": "Written by: Chris Eastwood, Jayson Frost, John Palmisano, Mike Hunhoff, Mike Stokkel, Nicole JeNaye, Paul Tarter, Tufail Ahmed Introduction Between July 2025 and July 2026, Google Threat Intelligence Group (GTIG) and Mandiant Consulting investigated multiple months-long intrusions conducted by a suspected People’s Republic of China (PRC)-nexus cyber espionage cluster PLUME CASTLE (formerly tracked as UNC6851). These operations showcase some of the most technically disciplined, low-footprint espionage tradecraft GTIG has observed from a PRC-nexus actor. In addition to exploiting a zero-day vuln",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-56164"
+ ],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "NetScaler Implants (FLASHHILL, SMOKEHILL, and WINDHILL)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "NetScaler Implants (FLASHHILL, SMOKEHILL, and WINDHILL)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "NetScaler Implants (FLASHHILL, SMOKEHILL, and WINDHILL)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "ASP.NET Webshells (PEATWIRE, FLOATWIRE, and PHASEWIRE)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "ASP.NET Webshells (PEATWIRE, FLOATWIRE, and PHASEWIRE)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "ASP.NET Webshells (PEATWIRE, FLOATWIRE, and PHASEWIRE)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "ASP.NET Webshells (PEATWIRE, FLOATWIRE, and PHASEWIRE)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "COLDSTART Stage 1 (COLDSTART.CORE)",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "COLDSTART Stage 2 (COLDSTART.MODULE)",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/rc.conf",
+   "section": "FLASHHILL: Tampered Bootloader"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "cp /flash/boot/loader /flash/boot/loader.bak",
+   "program": "cp",
+   "section": "FLASHHILL: Tampered Bootloader"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "mv /flash/boot/loader.bak /flash/boot/loader",
+   "program": "mv",
+   "section": "FLASHHILL: Tampered Bootloader"
+  }
+ ]
+}

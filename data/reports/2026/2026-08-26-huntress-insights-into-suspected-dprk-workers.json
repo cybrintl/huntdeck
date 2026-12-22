@@ -1,0 +1,20 @@
+{
+ "id": "2026-08-26-huntress-insights-into-suspected-dprk-workers",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Insights into Suspected DPRK Workers",
+ "url": "https://www.huntress.com/blog/huntress-dprk-remote-worker-investigation",
+ "published": "2026-08-26",
+ "summary": "Huntress analyzed several incidents involving DPRK remote workers (Famous Chollima) in partner environments. Learn key indicators to detect and prevent North Korean threats.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Enum\\USB",
+   "section": "Investigating DPRK breadcrumbs"
+  }
+ ]
+}

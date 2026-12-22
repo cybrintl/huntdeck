@@ -1,0 +1,26 @@
+{
+ "id": "2023-03-01-elastic-labs-hunting-for-lateral-movement-using-event-query-language",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Hunting for Lateral Movement using Event Query Language",
+ "url": "https://www.elastic.co/security-labs/blog/hunting-for-lateral-movement-using-event-query-language",
+ "published": "2023-03-01",
+ "summary": "Elastic Event Query Language (EQL) correlation capabilities enable practitioners to capture complex behavior for adversary Lateral Movement techniques. Learn how to detect a variety of such techniques in this blog post.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{GUID}\\Actions",
+   "section": "Remotely Scheduled Tasks"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU",
+   "section": "Sharp Remote Desktop"
+  }
+ ]
+}

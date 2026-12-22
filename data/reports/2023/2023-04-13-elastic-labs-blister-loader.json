@@ -1,0 +1,33 @@
+{
+ "id": "2023-04-13-elastic-labs-blister-loader",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "BLISTER Loader",
+ "url": "https://www.elastic.co/security-labs/threat-command/blister-loader",
+ "published": "2023-04-13",
+ "summary": "The BLISTER loader continues to be actively used to load a variety of malware.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "This updated YARA rule has shown a 13% improvement in detection rates",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe \"BLISTER.dll,LaunchColorCpl\"",
+   "program": "rundll32.exe",
+   "section": "Launch / Entry Point"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\System32\\rundll32.exe",
+   "section": "Persistence Mechanism"
+  }
+ ]
+}

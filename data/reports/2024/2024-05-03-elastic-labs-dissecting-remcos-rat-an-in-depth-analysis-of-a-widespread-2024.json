@@ -1,0 +1,21 @@
+{
+ "id": "2024-05-03-elastic-labs-dissecting-remcos-rat-an-in-depth-analysis-of-a-widespread-2024",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Dissecting REMCOS RAT: An in-depth analysis of a widespread 2024 malware, Part Three",
+ "url": "https://www.elastic.co/security-labs/threat-command/dissecting-remcos-rat-part-three",
+ "published": "2024-05-03",
+ "summary": "In previous articles in this multipart series, malware researchers on the Elastic Security Labs team dove into the REMCOS execution flow. In this article, you’ll learn more about REMCOS configuration structure and its C2 commands.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C {command}",
+   "program": "cmd.exe",
+   "section": "ExecuteShellCmd command"
+  }
+ ]
+}

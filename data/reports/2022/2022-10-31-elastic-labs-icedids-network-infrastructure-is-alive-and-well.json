@@ -1,0 +1,27 @@
+{
+ "id": "2022-10-31-elastic-labs-icedids-network-infrastructure-is-alive-and-well",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "ICEDIDs network infrastructure is alive and well",
+ "url": "https://www.elastic.co/security-labs/threat-command/icedids-network-infrastructure-is-alive-and-well",
+ "published": "2022-10-31",
+ "summary": "Elastic Security Labs details the use of open source data collection and the Elastic Stack to analyze the ICEDID botnet C2 infrastructure.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "%windir%\\system32\\rundll32.exe olasius.dll,PluginInit",
+   "program": "rundll32.exe",
+   "section": "Initial access"
+  }
+ ]
+}

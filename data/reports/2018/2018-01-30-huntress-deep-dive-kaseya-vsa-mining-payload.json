@@ -1,0 +1,28 @@
+{
+ "id": "2018-01-30-huntress-deep-dive-kaseya-vsa-mining-payload",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Deep Dive: Kaseya VSA Mining Payload",
+ "url": "https://www.huntress.com/blog/deep-dive-kaseya-vsa-mining-payload-c0ac839a0e88",
+ "published": "2018-01-30",
+ "summary": "For many of us in the Managed Services Provider market, we were rocked with news of a vulnerability in Kaseya’s VSA product. The purpose of this blog is to shine technical light on what the Huntress ThreatOps team observed and analyzed thus far.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-26399"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Powershell\\Scripts",
+   "section": "Choosing and Storing 32 and 64-bit Payloads"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Policies\\System",
+   "section": "Updated PowerShell Code"
+  }
+ ]
+}

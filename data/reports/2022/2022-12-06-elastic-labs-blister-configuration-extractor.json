@@ -1,0 +1,21 @@
+{
+ "id": "2022-12-06-elastic-labs-blister-configuration-extractor",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "BLISTER Configuration Extractor",
+ "url": "https://www.elastic.co/security-labs/blog/blister-configuration-extractor",
+ "published": "2022-12-06",
+ "summary": "Python script to extract the configuration and payload from BLISTER samples.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker build . -t blister-config-extractor",
+   "program": "docker",
+   "section": "Docker"
+  }
+ ]
+}

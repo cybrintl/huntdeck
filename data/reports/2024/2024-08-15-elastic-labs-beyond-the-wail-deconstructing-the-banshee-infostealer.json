@@ -1,0 +1,33 @@
+{
+ "id": "2024-08-15-elastic-labs-beyond-the-wail-deconstructing-the-banshee-infostealer",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Beyond the wail: deconstructing the BANSHEE infostealer",
+ "url": "https://www.elastic.co/security-labs/threat-command/beyond-the-wail",
+ "published": "2024-08-15",
+ "summary": "The BANSHEE malware is a macOS-based infostealer that targets system information, browser data, and cryptocurrency wallets.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "Elastic Security has created YARA rules to identify this activity. Below are YARA rules to identify the BANSHEE malware",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/tempAppleScript",
+   "section": "File, software, and hardware information collection"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "osascript -e 'set volume with output muted'",
+   "program": "osascript",
+   "section": "File, software, and hardware information collection"
+  }
+ ]
+}

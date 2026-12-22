@@ -1,0 +1,49 @@
+{
+ "id": "2025-05-27-huntress-advanced-intrusion-targeting-a-marketing-research-company",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "'Advanced' Intrusion Targeting a Marketing Research Company | Huntress",
+ "url": "https://www.huntress.com/blog/advanced-intrusion-targeting-executive-at-critical-marketing-research-company",
+ "published": "2025-05-27",
+ "summary": "An intrusion at a market research company used living-off-the-land techniques, but Huntress detected and mitigated the threat, uncovering tactics like service creation and registry manipulation. Learn more and get detection guidance and mitigation strategies.",
+ "techniques": [],
+ "cves": [
+  "CVE-2025-31151",
+  "CVE-2025-30406"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /c c:\\temp\\1.bat",
+   "program": "cmd.exe",
+   "section": "Host 1: Server"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /Q /c c:\\temp\\1.bat",
+   "program": "cmd.exe",
+   "section": "Host 1: Server"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Control\\Lsa",
+   "section": "Host 1: Server"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest",
+   "section": "Host 1: Server"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Users\\Default\\AppData\\Local\\Temp\\service.exe",
+   "section": "Host 2: Workstation"
+  }
+ ]
+}

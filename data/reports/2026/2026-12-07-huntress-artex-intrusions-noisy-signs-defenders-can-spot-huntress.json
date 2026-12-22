@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-07-huntress-artex-intrusions-noisy-signs-defenders-can-spot-huntress",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "ARTEX Intrusions: Noisy Signs Defenders Can Spot | Huntress",
+ "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+ "published": "2026-12-07",
+ "summary": "Huntress breaks down ARTEX-assisted intrusions with 270+ commands in an hour, zz strings, leaked intent IDs, and how defenders can detect and stop them.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-142748"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -NoProfile -EncodedCommand",
+   "program": "powershell.exe",
+   "section": "The fast, the furious… and the loud"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -NoProfile -Command Write-Output OKQUOTED",
+   "program": "powershell.exe",
+   "section": "The fast, the furious… and the loud"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "powershell -NoProfile -Command Write-Output OKENC",
+   "program": "powershell.exe",
+   "section": "The fast, the furious… and the loud"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/zz",
+   "section": "Catching zzs"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/zzorig.txt",
+   "section": "Catching zzs"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c echo ==EC2==",
+   "program": "cmd.exe",
+   "section": "'Artx' files and leaked LLM delimiters"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd /c echo ==WEBCONFIG==",
+   "program": "cmd.exe",
+   "section": "'Artx' files and leaked LLM delimiters"
+  }
+ ]
+}

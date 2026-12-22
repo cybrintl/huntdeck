@@ -1,0 +1,74 @@
+{
+ "id": "2026-06-29-huntress-defence-impairment-olympics",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Defence Impairment Olympics",
+ "url": "https://www.huntress.com/blog/mimikatz-credential-dumping-defence-impairment",
+ "published": "2026-06-29",
+ "summary": "Huntress analyzed a credential dumping attack where threat actors disabled Defender, killed monitoring tools, and used Mimikatz to steal credentials.",
+ "techniques": [],
+ "cves": [
+  "CVE-2023-26360",
+  "CVE-2023-29298",
+  "CVE-2023-29300",
+  "CVE-2021-40444"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\SetACL.exe",
+   "section": "IFEO debugger"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\sysmon.exe",
+   "section": "IFEO debugger"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\sysmon64.exe",
+   "section": "IFEO debugger"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\filebeat.exe",
+   "section": "IFEO debugger"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SysWOW64\\wshom.ocx",
+   "section": "Taking ownership for their actions"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\SysWOW64\\shell32.dll",
+   "section": "Taking ownership for their actions"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\wshom.ocx",
+   "section": "Taking ownership for their actions"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\shell32.dll",
+   "section": "Taking ownership for their actions"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "reg delete \"HKEY_CLASSES_ROOT\\CLSID\\{093FF999-1EA0-4079-9525-9614C3504B74}\" /f",
+   "program": "reg.exe",
+   "section": "Clean up and lighting a fire"
+  }
+ ]
+}

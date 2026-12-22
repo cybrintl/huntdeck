@@ -1,0 +1,103 @@
+{
+ "id": "2024-05-16-elastic-labs-spring-cleaning-with-latrodectus-a-potential-replacement-for",
+ "source": "elastic-labs",
+ "sourceName": "Elastic Security Labs",
+ "title": "Spring Cleaning with LATRODECTUS: A Potential Replacement for ICEDID",
+ "url": "https://www.elastic.co/security-labs/threat-command/spring-cleaning-with-latrodectus",
+ "published": "2024-05-16",
+ "summary": "Elastic Security Labs has observed an uptick in a recent emerging loader known as LATRODECTUS. This lightweight loader packs a big punch with ties to ICEDID and may turn into a possible replacement to fill the gap in the loader market.",
+ "techniques": [
+  "T1059.007",
+  "T1027",
+  "T1047",
+  "T1218.007",
+  "T1218.011",
+  "T1055",
+  "T1053.005",
+  "T1070.004",
+  "T1059.003"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "EQL",
+   "title": "Rundll32 Download PE/DLL",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Detecting LATRODECTUS",
+   "tables": []
+  },
+  {
+   "language": "YARA",
+   "title": "Elastic Security has created YARA rules to identify LATRODECTUS",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c ipconfig /all",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c nltest /domain_trusts /all_trusts",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c net view /all /domain",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c net group \"Domain Admins\" /domain",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\wbem\\wmic.exe /Node:localhost /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get * /Format:List",
+   "program": "wmic.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c net config workstation",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c wmic.exe /node:localhost /namespace:\\\\root\\SecurityCenter2 path AntiVirusProduct Get DisplayName | findstr /V /B /C:displayName || echo No Antivirus installed",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\cmd.exe /c whoami /groups",
+   "program": "cmd.exe",
+   "section": "Collect system information - command ID (4)"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "rundll32.exe C:\\Users\\REM\\AppData\\Roaming\\-632116337\\-456638727.dll,init -zzzz=\"-632116337\\1431684209.dat\"",
+   "program": "rundll32.exe",
+   "section": "Download and execute hosted ICEID payload - command ID (18)"
+  }
+ ]
+}

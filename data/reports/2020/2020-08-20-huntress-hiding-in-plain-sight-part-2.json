@@ -1,0 +1,43 @@
+{
+ "id": "2020-08-20-huntress-hiding-in-plain-sight-part-2",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Hiding in Plain Sight: Part 2",
+ "url": "https://www.huntress.com/blog/hiding-in-plain-sight-part-2",
+ "published": "2020-08-20",
+ "summary": "As a follow-up to our previous post, we recently uncovered a really peculiar piece of malware that works through a lot of different layers of abstraction.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C C:\\Windows\\system32\\engine.exe -c \\\"\\\"IEX",
+   "program": "cmd.exe",
+   "section": "Recap"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\BfeOnService.exe",
+   "section": "Recap"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "cmd.exe /C C:\\Windows\\system32\\processor.exe -c \\\"\\\"IEX",
+   "program": "cmd.exe",
+   "section": "Fool Me Once…"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\system32\\TaskUpdate.exe",
+   "section": "Fool Me Once…"
+  }
+ ]
+}

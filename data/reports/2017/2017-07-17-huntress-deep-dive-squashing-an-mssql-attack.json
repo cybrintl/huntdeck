@@ -1,0 +1,38 @@
+{
+ "id": "2017-07-17-huntress-deep-dive-squashing-an-mssql-attack",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Deep Dive: Squashing an MSSQL Attack",
+ "url": "https://www.huntress.com/blog/deep-dive-squashing-an-mssql-attack-a0e1f40f085c",
+ "published": "2017-07-17",
+ "summary": "During the previous MSP Moment, we walked our readers through an incident where our partner, NTConnections, used Huntress to discover a previously undetected breach. In this Deep Drive, we’ll examine the tradecraft used by the attackers to gain access through the database, kill/disable antivirus, download malicious files, and establish a persistent foothold within the network.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-109618",
+  "CVE-2026-109619",
+  "CVE-2025-59287",
+  "CVE-2025-11371"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "taskkill.exe /F /IM \" for within the myApp.exe subkey, Windows would actually run \"taskkill.exe /F /IM myApp.exe",
+   "program": "taskkill.exe",
+   "section": "Killing Antivirus w/Image File Execution Options"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "Maintaining Persistent Access to the Victim"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "c:\\windows\\system32\\cmd.exe",
+   "section": "Maintaining Persistent Access to the Victim"
+  }
+ ]
+}
