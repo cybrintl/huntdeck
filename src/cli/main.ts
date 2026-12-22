@@ -167,7 +167,7 @@ async function publish(): Promise<void> {
 async function lint(): Promise<void> {
   const files = [
     ...(await readdir('content/briefs').catch(() => [])).map(file => path.join('content/briefs', file)),
-    ...(await readdir('knowledge')).map(file => path.join('knowledge', file)),
+    ...(await readdir('knowledge')).filter(file => file.endsWith('.yml')).map(file => path.join('knowledge', file)),
     ...(await readdir('content/pages')).map(file => path.join('content/pages', file)),
     'README.md', 'CONTRIBUTING.md', 'docs/OPERATIONS.md', 'docs/ATTRIBUTION.md',
   ]

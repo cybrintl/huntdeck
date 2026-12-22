@@ -79,3 +79,11 @@ test('the rest of the report settles the platform of a shared tool', () => {
   assert.equal(platform('vssadmin delete shadows /all'), 'windows')
   assert.equal(platform('systemctl enable backdoor.service'), 'linux')
 })
+
+test('pasted lines that are plainly commands are tested, and prose is not', async () => {
+  const { findCommands } = await import('../src/engine/pasted.ts')
+  const extractor = new Extractor(['certutil.exe', 'net.exe', 'whoami.exe'])
+  const raws = (text: string) => findCommands(extractor, text).map(artifact => artifact.raw)
+  assert.deepEqual(raws('hello world this is text\nFind the file and open it.\nnet income rose this year\nset the policy'), [])
+  assert.deepEqual(raws('whoami /all\nC:\\Users\\bob> ipconfig /all\nevil.exe --go 1'), ['whoami /all', 'ipconfig /all', 'evil.exe --go 1'])
+})

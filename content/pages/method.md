@@ -1,6 +1,6 @@
-# Method
+# How it works
 
-HuntDeck answers one question about each published threat report: if the commands and registry changes in it happened on a monitored host, which public Sigma rules would fire?
+HuntDeck answers one question about each published threat report: if the commands and registry changes in it happened on a monitored host, which public Sigma rules would fire? If you are new here, start with the [guide](https://cybrintl.github.io/huntdeck/guide/).
 
 ## From report to artifact
 
@@ -24,14 +24,16 @@ A report quotes fragments, so a field can be incomplete. The program folder is o
 
 Sigma rules for process creation, registry, file, pipe and PowerShell script block events are compiled and evaluated with three outcomes: true, false and undecided.
 
-| Verdict | Meaning |
-| --- | --- |
-| Fires | A detection rule of medium level or higher is true for the reported text |
-| Weak | Only a hunting rule, or one of low or informational level, is true |
-| Depends | A rule is undecided, and part of it matches the behavior |
-| Silent | No rule is true or usefully undecided |
-| Routine | As silent, for an everyday command such as `ping`. An alert on it would be noise |
-| Inconclusive | Nothing matched, and the report shortened the text |
+The site uses plain names. The data files and the command line use the short codes.
+
+| Result | Code | Meaning |
+| --- | --- | --- |
+| Caught | `fires` | A detection rule of medium level or higher is true for the reported text |
+| Low signal | `weak` | Only a hunting rule, or one of low or informational level, is true |
+| Maybe | `depends` | A rule is undecided, and part of it matches the behavior |
+| Missed | `silent` | No rule is true or usefully undecided |
+| Everyday | `routine` | As missed, for an everyday command such as `ping`. An alert on it would be noise |
+| Unclear | `inconclusive` | Nothing matched, and the report shortened the text |
 
 Two assumptions matter. An exclusion in a rule is taken not to apply when the report says nothing about it. A rule that needs a specific parent process is listed separately when the report does not name the parent, and does not change the verdict.
 
@@ -39,19 +41,27 @@ Two assumptions matter. An exclusion in a rule is taken not to apply when the re
 
 SigmaHQ publishes recorded attack events together with the rule each one has to trigger. The test suite replays every event in a supported category on each change, and the build fails if one is missed.
 
-## What a silent verdict does not say
+## What "Missed" does not say
 
 It does not say that nobody detects the behavior. Commercial products, private rules and content in other languages are outside the evaluation. Elastic, Splunk, Microsoft and HEARTH content is searched by text and offered as a pointer, because HuntDeck does not evaluate those query languages.
 
-Some Sigma rules are outside it too. Rules for Defender's own event log, network traffic and deleted registry keys are not evaluated, so a change to Defender settings can be silent here and still be covered there.
+Some Sigma rules are outside it too. Rules for Defender's own event log, network traffic and deleted registry keys are not evaluated, so a change to Defender settings can be missed here and still be covered there.
 
-It does not say the behavior is malicious either. Plenty of silent commands are silent because a rule on them would be noisy. That is often the reason to hunt instead of alert.
+It does not say the behavior is malicious either. Plenty of commands are missed because a rule on them would be noisy. That is often the reason to hunt instead of alert.
+
+## The hunts, the map and the toolbox
+
+The [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/) are written by hand in `knowledge/hunts.yml`. The commands on each page are picked from the reports by a search pattern in the same file, so new reports add to them.
+
+The [ATT&CK map](https://cybrintl.github.io/huntdeck/coverage/) counts Sigma rules by the technique their authors assigned. An attacker command appears under a technique when a rule with that technique matches it. A command that no rule matches has no technique, because HuntDeck does not guess one.
+
+The checker, the hunt list and the toolbox run in your browser. The hunt list is kept in the browser's own storage.
 
 ## Where the KQL comes from
 
-The KQL on evidence pages is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://cybrintl.github.io/huntdeck/api/kql.json).
+The KQL is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://cybrintl.github.io/huntdeck/api/kql.json).
 
-A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the page says so. Every translated query is run in Microsoft's Kusto engine before it is published. The attack events recorded by SigmaHQ are rewritten to the layout of the Defender tables, and each query is run against all of them. A query that fails, or does not return the event recorded for its rule, is left off the site. The results also have to agree with HuntDeck's own evaluator, which reads the original events.
+A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the site says so next to the query. Every translated query is run in Microsoft's Kusto engine before it is published. The attack events recorded by SigmaHQ are rewritten to the layout of the Defender tables, and each query is run against all of them. A query that fails, or does not return the event recorded for its rule, is left off the site. The results also have to agree with HuntDeck's own evaluator, which reads the original events.
 
 That test caught real faults. The converter's Defender profile looks for registry value names in the key column and writes numbers the way Sysmon does, so 45 of 57 registry queries missed their own event. HuntDeck corrects this with fixed mappings, which are in `tools/kql.py`.
 

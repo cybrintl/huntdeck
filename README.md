@@ -1,8 +1,23 @@
 # HuntDeck
 
-Threat reports publish the commands attackers ran. HuntDeck replays each one against the logic of 2,300+ public Sigma rules and shows which ones trigger nothing. Those are worth a hunt.
+Threat reports publish the commands attackers ran. HuntDeck tests each one against 2,300+ public Sigma detection rules and shows which ones no rule catches. Those are worth a hunt.
 
-[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Replay your own commands](https://cybrintl.github.io/huntdeck/replay/) | [Method](https://cybrintl.github.io/huntdeck/method/)
+[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Check a command](https://cybrintl.github.io/huntdeck/check/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
+
+![The checker shows that no public rule matches a command that disables a Microsoft Defender driver, which rule came closest and how to hunt for it](docs/screenshot.png)
+
+## What you can do with it
+
+- **Check a command or a whole report.** Paste it on the site. The rules run in your browser and nothing is sent.
+- **Run a ready-made hunt.** Eleven questions with steps and the real commands to search for.
+- **Browse 1,600+ attacker commands,** each with its result, the closest rule and the reports that mention it.
+- **Look up a program** such as certutil or rundll32: normal use, suspicious use and what attackers ran.
+- **Find a rule** among 2,300+ and copy its KQL for Microsoft Defender XDR.
+- **See rules per ATT&CK technique,** with a layer for ATT&CK Navigator.
+- **Keep a hunt list** with notes, and export it as Markdown or CSV.
+- **Decode** commands, extract and defang indicators, convert timestamps.
+
+## From the command line
 
 ```text
 $ npx tsx src/cli/main.ts check commands.txt
@@ -75,7 +90,7 @@ npm test && npm run lint:prose && npm run build
 
 | Command | Purpose |
 | --- | --- |
-| `check` | Replay one report or a list of commands |
+| `check` | Test one report or a list of commands |
 | `corpus` | Download and compile the rule repositories |
 | `ingest --pages 10` | Read the feeds, going back through archives where the feed allows it |
 | `daily` | Update the ledger and write the brief |
@@ -90,7 +105,8 @@ src/engine/      Sigma compiler, evaluator, extraction. Runs in Node and the bro
 src/pipeline/    Feeds, rule repositories, ledger, syndication
 src/editorial/   Topic choice, brief composition, house style, grounding checks
 src/site/        Static site generator
-knowledge/       Analyst notes on programs and telemetry. The pipeline never edits them
+web/             Browser scripts and styles
+knowledge/       Hunts, notes on programs and telemetry, ATT&CK names. The pipeline never edits them
 content/briefs/  Published briefs
 data/            Reports, seen URLs and the verdict ledger
 ```

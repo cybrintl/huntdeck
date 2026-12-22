@@ -10,6 +10,7 @@
 | [pySigma](https://github.com/SigmaHQ/pySigma) and its [Kusto backend](https://github.com/AttackIQ/pySigma-backend-kusto) | LGPL | Run during the build to translate Sigma rules to KQL. The translations stay under the Detection Rule License and carry the rule's title and author |
 | [Kusto emulator](https://learn.microsoft.com/azure/data-explorer/kusto-emulator-overview) | Microsoft software license terms | Run in CI to test the queries. Not redistributed |
 | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), [Spline Sans Mono](https://github.com/SorkinType/SplineSansMono) | SIL Open Font License 1.1 | Site typefaces |
+| [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
 
 Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description and short quotations of commands. It does not store or republish articles.
 
