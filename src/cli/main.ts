@@ -9,6 +9,7 @@ import { Extractor, artifactKey, normalizeText } from '../engine/extract.ts'
 import { isLabPost, isNoise } from '../engine/noise.ts'
 import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, saveBrief, type StoredBrief } from '../pipeline/briefs.ts'
+import { loadTranslations, queriesFor } from '../pipeline/kql.ts'
 import { loadCorpus, syncCorpus } from '../pipeline/corpus.ts'
 import { articleHtml, get, loadSources, plainText } from '../pipeline/feeds.ts'
 import { cleanTitle, ingest } from '../pipeline/ingest.ts'
@@ -100,8 +101,8 @@ async function prune(): Promise<void> {
 
 async function daily(): Promise<void> {
   const today = values.date ?? new Date().toISOString().slice(0, 10)
-  const [corpus, allReports, knowledge, site, ledger, briefs] = await Promise.all([
-    loadCorpus(), loadReports(), loadKnowledge(), loadSite(), loadLedger(), loadBriefs(),
+  const [corpus, allReports, knowledge, site, ledger, briefs, translations] = await Promise.all([
+    loadCorpus(), loadReports(), loadKnowledge(), loadSite(), loadLedger(), loadBriefs(), loadTranslations(),
   ])
   const reports = allReports.filter(report => report.published <= today)
   const engine = new Engine(corpus.rules)
@@ -113,7 +114,7 @@ async function daily(): Promise<void> {
 
   if (briefs.some(brief => brief.date === today) && !values.force) { console.log(`brief for ${today} exists`); return }
   const past: PastBrief[] = briefs.filter(brief => brief.date < today)
-  const context = { date: today, site, rules: corpus.rules.length, sigmaCommit: corpus.commits.sigma!, knowledge }
+  const context = { date: today, site, rules: corpus.rules.length, sigmaCommit: corpus.commits.sigma!, knowledge, kql: new Set(Object.keys(queriesFor(corpus.rules, translations))) }
   let edition: Edition | null = null
   let brief: Brief | undefined
   // A rejected brief is reported and skipped, so one bad subject cannot block the days after it.

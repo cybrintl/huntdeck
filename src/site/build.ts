@@ -1,3 +1,4 @@
+import { zip } from './zip.ts'
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -11,7 +12,7 @@ import { loadTranslations, queriesFor } from '../pipeline/kql.ts'
 import { queryText } from './queries.ts'
 import { selective } from '../engine/published.ts'
 import { sigmaOnly } from './result.ts'
-import { loadAttack, loadHunts, loadKnowledge, loadPicks } from '../pipeline/knowledge.ts'
+import { loadAttack, loadHunts, loadKnowledge, loadParts, loadPicks } from '../pipeline/knowledge.ts'
 import { buildBehaviours, isTracked, summarize } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
 import { loadLedger, loadReports } from '../pipeline/store.ts'
@@ -20,7 +21,7 @@ import { escape } from './text.ts'
 import { allPages, queryFiles, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
-const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging']
+const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage']
 
 function feed(briefs: StoredBrief[], site: Site): string {
   const items = briefs.slice(0, 30).map(brief => {
@@ -59,21 +60,23 @@ function navigator({ attack, rules }: SiteData) {
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
-    Promise.all(['guide', 'method', 'about', 'compare'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>),
+    Promise.all(['guide', 'method', 'about', 'compare', 'connect'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>), loadParts(),
+    Promise.all(['manifest.json', 'background.js', 'icon-48.png', 'icon-128.png'].map(async name => ({ name, data: await readFile(`extension/${name}`) }))),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))
-  const behaviours = [...buildBehaviours(reports, new Engine(rules), corpus).values()]
+  const engine = new Engine(rules)
+  const behaviours = [...buildBehaviours(reports, engine, corpus).values()]
   const tracked = behaviours.filter(b => isTracked(b.artifact)).sort(byInterest)
   const stats = summarize(tracked, reports, rules.length)
   const microsoft = selective(corpus.microsoft, tracked.map(b => b.artifact))
   const queries = queriesFor(rules, translations)
   for (const rule of rules) if (!queries[rule.id]) sigmaOnly.add(rule.id)
   const data: SiteData = {
-    queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
+    parts, engine, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
@@ -93,6 +96,7 @@ export async function buildSite(): Promise<void> {
     rules: { commit, programs: corpus.programs, rules },
     notes: { ...knowledge.all, sigmaOnly: [...sigmaOnly] },
     microsoft: { commit: corpus.commits.microsoft, license: 'MIT, (c) Microsoft Corporation', queries: microsoft },
+    parts,
     index: searchIndex(data),
     navigator: navigator(data),
     kql: {
@@ -101,7 +105,7 @@ export async function buildSite(): Promise<void> {
     },
     behaviors: tracked.map(b => ({
       id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, program: b.artifact.program, text: b.artifact.raw,
-      outcome: b.verdict.outcome, firstReported: b.firstReported, source: b.reports[0]!.sourceName, reports: b.reports.map(report => report.url), techniques: techniquesOf(b),
+      outcome: b.verdict.outcome, firstReported: b.firstReported, source: b.reports[0]!.sourceName, reports: b.reports.map(report => report.url), titles: b.reports.map(report => plainTypography(report.title)), techniques: techniquesOf(b),
       rules: b.verdict.hits.map(rule => ({ id: rule.id, title: rule.title, level: rule.level, author: rule.author, date: rule.date })),
     })),
   }
@@ -111,7 +115,7 @@ export async function buildSite(): Promise<void> {
   // The data is part of the version, so an open page never mixes two days.
   const assets = createHash('sha256').update([css, theme, ...scripts, ...Object.values(json)].join('')).digest('hex').slice(0, 10)
 
-  const write = async (file: string, body: string): Promise<void> => {
+  const write = async (file: string, body: string | Buffer): Promise<void> => {
     const target = path.join(DIST, file)
     await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, body)
@@ -122,6 +126,7 @@ export async function buildSite(): Promise<void> {
     ...queryFiles(data).map(file => write(file.path, file.text)),
     write('style.css', css),
     write('theme.js', theme),
+    write('huntdeck-extension.zip', zip(extension)),
     write('feed.xml', feed(briefs, site)),
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`),
     write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html' && !page.redirect).map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),

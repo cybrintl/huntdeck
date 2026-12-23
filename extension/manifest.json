@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "HuntDeck",
+  "version": "1.0.0",
+  "description": "Select a command in your SIEM or EDR, right-click, and see whether it looks like a known attack.",
+  "homepage_url": "https://cybrintl.github.io/huntdeck/",
+  "permissions": ["contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open HuntDeck" },
+  "icons": { "48": "icon-48.png", "128": "icon-128.png" }
+}

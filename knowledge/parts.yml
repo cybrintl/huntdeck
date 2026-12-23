@@ -1,0 +1,144 @@
+# What the parts of a command mean, for the triage page.
+#
+# in:    programs the entry applies to, as a pattern. Left out when it applies anywhere.
+# match: pattern for the part, without regard to case.
+# text:  what it does, in one sentence.
+# odd:   true when the part is rare in normal use and worth asking about.
+# ask:   a question that decides whether it is a problem.
+#
+# The pipeline never writes to this file. Corrections are welcome.
+
+# PowerShell
+- { in: 'powershell|pwsh', match: '-e(?:nc\w*|c)?\s+["'']?[A-Za-z0-9+/]{16,}=*', text: 'Runs a script that is hidden in Base64.', odd: true, ask: 'Read the decoded script. Does it belong to a tool your company uses?' }
+- { in: 'powershell|pwsh|cmd', match: '-w\w*\s+(?:hid\w*|1)\b', text: 'Hides the window, so the person at the computer sees nothing.', odd: true }
+- { in: 'powershell|pwsh|cmd', match: '-nop\w*', text: 'Skips the profile scripts that normally run first.' }
+- { in: 'powershell|pwsh|cmd', match: '-(?:ep|ex\w*)\s+(?:bypass|unrestricted)', text: 'Ignores the policy that restricts scripts. Administrators do this too.' }
+- { in: 'powershell|pwsh', match: '-noni\w*', text: 'Runs without asking the user anything.' }
+- { match: '\b(?:iex|Invoke-Expression)\b', text: 'Runs text as code, often text that was just downloaded.', odd: true, ask: 'Where does the code come from?' }
+- { match: 'DownloadString', text: 'Downloads text into memory without saving a file.', odd: true, ask: 'Did the computer connect to the address?' }
+- { match: 'DownloadFile', text: 'Downloads a file.', odd: true, ask: 'Does the file exist on the computer?' }
+- { match: '\b(?:Invoke-WebRequest|iwr|Invoke-RestMethod|irm)\b', text: 'Sends a request to a web address. It can download or upload.' }
+- { match: '\bStart-BitsTransfer\b', text: 'Transfers a file with the background service that Windows Update uses.' }
+- { match: 'FromBase64String', text: 'Decodes text that was hidden in Base64.', odd: true }
+- { match: 'Add-MpPreference\b.*?-Exclusion\w+', text: 'Tells Microsoft Defender not to scan something.', odd: true, ask: 'Did somebody approve this exclusion?' }
+- { match: 'Set-MpPreference\b.*?-Disable\w+\s+(?:\$true|1\b|0x1)', text: 'Switches off a part of Microsoft Defender.', odd: true, ask: 'Is Microsoft Defender still running on this computer?' }
+- { match: '\bGet-(?:AD|Domain|Net)(?:Computer|User|Group|Controller|Trust)\w*', text: 'Lists computers or accounts of the domain.' }
+- { match: 'New-MailboxExportRequest', text: 'Exports a whole mailbox to a file.', odd: true, ask: 'Who asked for this export?' }
+
+# cmd and output
+- { in: 'cmd', match: '\s/[a-z]*c\b', text: 'Runs one command and then closes.' }
+- { match: '\\\\127\.0\.0\.1\\(?:ADMIN|C)\$\S*', text: 'Writes to a share on its own computer. Remote execution tools such as Impacket do this to read the output.', odd: true, ask: 'Which computer opened a connection to this one just before?' }
+- { match: '--headless', in: 'conhost', text: 'Runs a program without a window.', odd: true }
+
+# Registry
+- { in: 'reg', match: '\breg(?:\.exe)?["'']?\s+add\b', text: 'Creates or changes a registry value.' }
+- { in: 'reg', match: '\breg(?:\.exe)?["'']?\s+delete\b', text: 'Deletes a registry key or value.' }
+- { in: 'reg', match: '\breg(?:\.exe)?["'']?\s+query\b', text: 'Reads the registry.' }
+- { in: 'reg', match: '\bsave\s+["'']?(?:HKLM|HKEY_LOCAL_MACHINE)\\(?:SAM|SECURITY|SYSTEM)\b', text: 'Copies the part of the registry that protects or holds password hashes.', odd: true, ask: 'Is this a known backup job? If not, plan to reset the local passwords.' }
+- { match: '\\CurrentVersion\\Run(?:Once)?\b', text: 'Programs listed here start each time somebody signs in.', odd: true, ask: 'Is the program behind this entry signed and expected?' }
+- { match: '\\Services\\(?:WdFilter|WdBoot|WdNisDrv|WdNisSvc|WinDefend|Sense|SecurityHealthService)\b', text: 'This service belongs to Microsoft Defender or Windows Security.', odd: true, ask: 'Is Microsoft Defender still running on this computer?' }
+- { in: 'reg', match: '/v\s+["'']?Start["'']?\s.*?/d\s+["'']?(?:0x)?0*4\b', text: 'Sets a service or driver to disabled.', odd: true }
+- { match: 'DisableAntiSpyware|DisableRealtimeMonitoring', text: 'A setting that can switch off Microsoft Defender.', odd: true, ask: 'Is Microsoft Defender still running on this computer?' }
+- { match: 'fDenyTSConnections', text: 'Decides whether Remote Desktop accepts connections. The value 0 allows them.', odd: true, ask: 'Who signed in over Remote Desktop after this?' }
+- { match: 'UseLogonCredential', text: 'The value 1 makes Windows keep passwords in memory as plain text.', odd: true, ask: 'Who signed in on this computer after the change?' }
+- { match: 'LocalAccountTokenFilterPolicy', text: 'The value 1 gives local administrator accounts full rights over the network.', odd: true }
+- { in: 'reg', match: '/f\b', text: 'Does not ask for confirmation.' }
+
+# Scheduled tasks and services
+- { in: 'schtasks', match: '/create\b', text: 'Creates a scheduled task.', ask: 'What does the task run, and is that file expected?' }
+- { in: 'schtasks', match: '/tr\s+(?:"[^"]+"|\S+)', text: 'The program that the task runs.' }
+- { in: 'schtasks', match: '/ru\s+["'']?(?:NT AUTHORITY\\)?SYSTEM\b', text: 'Runs the task with the highest rights on the computer.' }
+- { in: 'schtasks', match: '\s/s\s+\S+', text: 'Works on another computer.', odd: true, ask: 'Is the task present on the other computer?' }
+- { in: 'schtasks', match: '/delete\b', text: 'Deletes a scheduled task. Attackers do this to clean up.' }
+- { in: 'sc', match: '\bcreate\b', text: 'Creates a Windows service.', odd: true, ask: 'Is the program behind the service signed and expected?' }
+- { in: 'sc', match: 'binpath=\s*(?:"[^"]+"|\S+)', text: 'The program that the service runs.' }
+- { in: 'sc', match: 'start=\s*disabled', text: 'Stops a service from starting again.', odd: true, ask: 'Which service is it, and does it protect the computer?' }
+- { in: 'net|sc', match: '\bstop\b', text: 'Stops a service.', ask: 'Is it a security, backup or database service?' }
+- { in: 'taskkill', match: '/im\s+\S+', text: 'Closes every program with this name.', ask: 'Is it a security, backup or database program?' }
+
+# Recovery and logs
+- { match: 'delete\s+shadows|shadowcopy\s+delete', text: 'Deletes the backup copies that Windows keeps. Ransomware does this just before it encrypts.', odd: true, ask: 'Are files being renamed or changed in bulk? If so, disconnect the computer now.' }
+- { match: 'delete\s+(?:catalog|systemstatebackup)', in: 'wbadmin', text: 'Deletes the Windows backup catalog or backups.', odd: true, ask: 'Are files being renamed or changed in bulk? If so, disconnect the computer now.' }
+- { match: 'recoveryenabled["'']?\s+no|ignoreallfailures', text: 'Stops Windows from offering repair at startup.', odd: true, ask: 'Are files being renamed or changed in bulk? If so, disconnect the computer now.' }
+- { match: 'testsigning\s+on|nointegritychecks\s+on|loadoptions\s+\S*DISABLE_INTEGRITY_CHECKS', text: 'Lets Windows load drivers without a valid signature.', odd: true }
+- { in: 'wevtutil', match: '\b(?:cl|clear-log)\b\s*\S*', text: 'Empties an event log.', odd: true, ask: 'What happened on this computer before the log was cleared?' }
+- { match: 'usn\s+deletejournal', text: 'Deletes the record of file changes.', odd: true }
+- { in: 'cipher', match: '/w\S*', text: 'Overwrites free disk space, so deleted files cannot be recovered.', odd: true, ask: 'What was deleted just before?' }
+
+# Accounts and discovery
+- { in: 'net1?', match: '\buser\b[^&|]*?/add\b', text: 'Creates an account.', odd: true, ask: 'Who asked for this account?' }
+- { in: 'net1?', match: '\b(?:local)?group\b[^&|]*?/add\b', text: 'Adds a member to a group.', odd: true, ask: 'Is the new member approved for this group?' }
+- { in: 'net1?', match: '\bgroup\s+["'']?(?:domain|enterprise) admins\b', text: 'Names the most powerful group in the domain.', odd: true }
+- { in: 'net1?', match: '/dom(?:ain)?\b', text: 'Asks the domain instead of this computer.' }
+- { in: 'net1?', match: '\buse\b', text: 'Connects to a shared folder.' }
+- { in: 'nltest', match: '/(?:domain_trusts|dclist|all_trusts|trusted_domains)\S*', text: 'Lists domain controllers or trusted domains. Few people need this.', odd: true, ask: 'Does this person manage the domain?' }
+- { in: 'whoami', match: '/(?:all|priv|groups)', text: 'Shows the rights of the current account.' }
+- { in: 'adfind', match: 'adfind\S*', text: 'Searches the company directory. It is a free tool that ransomware groups often bring along.', odd: true, ask: 'Does this person manage the domain?' }
+- { in: 'setspn', match: '-q\s+\S+', text: 'Lists service accounts whose passwords can be attacked offline.', odd: true, ask: 'Does this person manage the domain?' }
+- { in: 'cmdkey', match: '/list', text: 'Lists saved credentials.', odd: true }
+- { in: 'dscl', match: '-authonly', text: 'Tests whether a password is right.', odd: true }
+
+# Remote execution
+- { in: 'psexec\w*|paexec', match: '\\\\[\w.*-]+|@\S+', text: 'The other computers that the command runs on.', ask: 'What ran on the other computers?' }
+- { in: 'psexec\w*|paexec', match: '\s-s\b', text: 'Runs with the highest rights on the computer.', odd: true }
+- { in: 'psexec\w*|paexec', match: '\s-p\s+\S+', text: 'Contains a password as plain text.', odd: true, ask: 'Reset this password.' }
+- { in: 'wmic', match: '/node:\S+', text: 'Runs on another computer.', odd: true, ask: 'What ran on the other computer?' }
+- { in: 'wmic', match: 'process\s+call\s+create', text: 'Starts a program through Windows Management.', odd: true }
+- { in: 'mstsc', match: '/shadow\S*', text: 'Watches or takes over the Remote Desktop session of another person.', odd: true }
+
+# Windows programs used for something else
+- { match: 'comsvcs(?:\.dll)?["'']?\s*,?\s*(?:MiniDump|#\+?0*24)', text: 'Writes the memory of a process to a file. For LSASS, that memory holds passwords.', odd: true, ask: 'Which process has this number? If it is lsass.exe, treat every account on the computer as stolen.' }
+- { in: 'rundll32', match: ',\s*#\d+', text: 'Calls a function by number instead of by name.', odd: true }
+- { in: 'regsvr32', match: '/i:https?:\S+', text: 'Loads a script from a web address.', odd: true, ask: 'Did the computer connect to the address?' }
+- { match: 'scrobj(?:\.dll)?', in: 'regsvr32|rundll32', text: 'Runs a script instead of registering a component.', odd: true }
+- { in: 'mshta', match: '(?:https?|javascript|vbscript):\S*', text: 'Runs script code from a web address or from the command itself.', odd: true, ask: 'Did a web page tell the person to paste this?' }
+- { in: 'certutil', match: '-(?:urlcache|verifyctl)', text: 'Downloads a file with a tool meant for certificates.', odd: true, ask: 'Does the file exist on the computer?' }
+- { in: 'certutil', match: '-decode(?:hex)?', text: 'Turns an encoded text file back into a program or script.', odd: true }
+- { in: 'certutil', match: '-addstore', text: 'Adds a certificate that the computer will trust.', odd: true, ask: 'Is this one of your own certificates?' }
+- { in: 'bitsadmin', match: '/transfer', text: 'Downloads or uploads a file in the background.', odd: true, ask: 'Does the file exist on the computer?' }
+- { in: 'msiexec', match: '/i\s+["'']?https?:\S+', text: 'Installs a package straight from a web address.', odd: true, ask: 'Is the address one of your suppliers?' }
+- { in: 'msiexec', match: '/q\w*', text: 'Installs without showing anything. Software deployment does this too.' }
+- { in: 'regsvr32', match: '\s/s\b', text: 'Shows no messages.' }
+
+# Credentials
+- { match: '\blsass(?:\.exe|\.dmp)?\b', text: 'The process that holds the passwords of signed-in users.', odd: true, ask: 'Was its memory copied? If so, treat every account on the computer as stolen.' }
+- { match: 'ntds\.dit|\bntds\b|ntdsutil', text: 'The database with every password hash of the domain.', odd: true, ask: 'Is this a known backup of a domain controller?' }
+- { match: '-ma\b', in: 'procdump\w*', text: 'Writes the complete memory of a process to a file.' }
+- { in: 'security', match: 'find-(?:generic|internet)-password|dump-keychain', text: 'Reads passwords from the macOS keychain.', odd: true }
+- { match: '/etc/shadow', text: 'The file with the password hashes of a Linux system.', odd: true }
+- { match: 'wlan\s+show\s+profile\S*.*?key=clear', text: 'Shows saved Wi-Fi passwords as plain text.', odd: true }
+
+# Network
+- { match: 'https?://(?!10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)\d{1,3}(?:\.\d{1,3}){3}[^\s"'')]*', text: 'A web address with a number instead of a name, which few companies use.', odd: true, ask: 'Which other computers contacted this address?' }
+- { in: 'netsh', match: 'advfirewall\s+set\s+\w+\s+state\s+off|firewall\s+set\s+opmode\s+(?:mode=)?disable', text: 'Switches off the Windows firewall.', odd: true }
+- { in: 'netsh', match: 'portproxy\s+add', text: 'Forwards network traffic through this computer.', odd: true, ask: 'Where does the traffic go?' }
+- { in: 'ssh|plink', match: '\s-\w*R\b\s*\S*', text: 'Opens a port on the other server that leads back into this network.', odd: true, ask: 'Who owns the server?' }
+- { in: 'ssh', match: '\s-\w*D\b\s*\S*', text: 'Turns the connection into a proxy.', odd: true, ask: 'Who owns the server?' }
+- { in: 'ssh', match: '\s-\w*N\b', text: 'Opens no session, only the tunnel.' }
+- { in: 'curl', match: '\s-\w*k\b|--insecure', text: 'Ignores certificate errors.' }
+- { in: 'curl', match: '\s(?:-\w*o|--output)\s+\S+', text: 'Saves the download to this file.' }
+- { in: 'curl', match: '\s(?:-T|--upload-file|-F)\s+\S+', text: 'Uploads a file.', odd: true, ask: 'Which file was sent?' }
+- { match: '(?:curl|wget)\b[^|]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b', text: 'Downloads a script and runs it without saving it.', odd: true, ask: 'Do you trust the address? Some installers do this too.' }
+- { match: '/dev/tcp/\S+', text: 'Opens a network connection from the shell itself. Attackers use it to control a computer.', odd: true, ask: 'Is the connection still open?' }
+- { in: 'rclone', match: '\b(?:copy|sync|move)\b', text: 'Copies files to or from cloud storage. It is a common tool for data theft.', odd: true, ask: 'How much data left the network?' }
+
+# Archives, files and folders
+- { in: 'winrar|rar|7z\w*', match: '\s-h?p\S+', text: 'Protects the archive with a password.', odd: true, ask: 'Which folder went into the archive?' }
+- { match: '\\(?:ProgramData|Users\\Public|Windows\\Temp|AppData\\(?:Local\\Temp|Roaming))\\[^"''\s,]*\.(?:exe|dll|ps1|bat|cmd|vbs|js|hta|scr)\b', text: 'A program or script in a folder that ordinary accounts can write to.', odd: true, ask: 'Is the file signed, and when did it appear?' }
+- { match: '%(?:temp|appdata|localappdata|public|programdata)%\\[^"''\s,]*\.(?:exe|dll|ps1|bat|cmd|vbs|js|hta|scr)\b', text: 'A program or script in a folder that ordinary accounts can write to.', odd: true, ask: 'Is the file signed, and when did it appear?' }
+- { in: 'attrib', match: '\+h', text: 'Hides a file or folder.' }
+- { in: 'icacls', match: '/grant\S*\s+["'']?(?:everyone|\*S-1-1-0)\S*', text: 'Gives everyone access to the files.', odd: true }
+- { in: 'esentutl', match: '/vss', text: 'Copies a file that is locked by Windows.', odd: true }
+
+# Linux and macOS
+- { match: 'base64\s+(?:-d|-D|--decode)', text: 'Decodes hidden text.', odd: true }
+- { match: 'chmod\s+(?:\+x|[0-7]*7[0-7]*)\b', text: 'Makes a file executable.' }
+- { match: '/tmp/\S+|/dev/shm/\S+', text: 'A file in a temporary folder.' }
+- { match: 'authorized_keys', text: 'Keys listed in this file can sign in without a password.', odd: true, ask: 'Whose key was added?' }
+- { match: 'LD_PRELOAD|ld\.so\.preload', text: 'Loads extra code into other programs.', odd: true }
+- { match: 'history\s+-c|unset\s+HISTFILE|HISTFILE=/dev/null|HISTSIZE=0', text: 'Stops or erases the record of typed commands.', odd: true, ask: 'What else did this account do?' }
+- { match: 'stratum\+tcp\S*|\bxmrig\b', text: 'Mines cryptocurrency.', odd: true }
+- { in: 'crontab', match: 'crontab\S*', text: 'Reads or changes the jobs that run on a schedule.' }
+- { in: 'xattr', match: 'com\.apple\.quarantine|\s-\w*c\w*', text: 'Removes the mark that makes macOS check a downloaded file.', odd: true, ask: 'Where did the file come from?' }
+- { in: 'setenforce', match: '\b0\b', text: 'Switches off a Linux protection.', odd: true }
+- { in: 'iptables', match: '\s-F\b', text: 'Removes all firewall rules.', odd: true }

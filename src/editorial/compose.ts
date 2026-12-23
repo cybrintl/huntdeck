@@ -27,6 +27,8 @@ export interface Context {
   rules: number
   sigmaCommit: string
   knowledge: Knowledge
+  /** IDs of the rules that have a tested KQL version. */
+  kql?: ReadonlySet<string>
 }
 
 export interface Brief {
@@ -43,6 +45,11 @@ export const ruleUrl = (rule: Pick<RuleRef, 'path'>, commit = 'master'): string 
 
 const ruleLink = (rule: RuleRef, context: Context): string =>
   `[${linkText(plainTypography(rule.title))}](${ruleUrl(rule, context.sigmaCommit)})`
+
+/** Opens the rule on the site with its KQL, author and license. */
+const kqlUrl = (rule: RuleRef, context: Context): string => `${context.site.url}/rules/?q=${rule.id}`
+const withKql = (rule: RuleRef, context: Context): string =>
+  `${ruleLink(rule, context)}${context.kql?.has(rule.id) ? ` ([KQL](${kqlUrl(rule, context)}))` : ''}`
 
 const isGap = (b: Behaviour): boolean => ['silent', 'depends', 'weak', 'inconclusive'].includes(b.verdict.outcome)
 const isOpen = (b: Behaviour): boolean => b.verdict.outcome === 'silent' || b.verdict.outcome === 'depends'
@@ -102,7 +109,7 @@ function searchTerms(b: Behaviour): string[] {
 }
 
 function shared(prefix: string, rule: RuleRef, context: Context): string {
-  return `${prefix} ${ruleLink(rule, context)} by ${linkText(plainTypography(rule.author.split(',')[0]!.replace(/\s*[('"]*@\w+[)'"]*/g, '').trim() || rule.author))}`
+  return `${prefix} ${withKql(rule, context)} by ${linkText(plainTypography(rule.author.split(',')[0]!.replace(/\s*[('"]*@\w+[)'"]*/g, '').trim() || rule.author))}`
 }
 
 const FIELD: Record<string, string> = {
@@ -207,9 +214,9 @@ function coveredTable(covered: Behaviour[], context: Context): string {
     const [b] = group as [Behaviour]
     const rule = b.coveredBy as RuleHit
     const similar = group.length > 1 ? ` and ${count(group.length - 1)} similar` : ''
-    return `| ${cell(code(b.artifact.raw, 80))}${similar} | ${cell(ruleLink(rule, context))} | ${rule.level} | ${rule.date} |`
+    return `| ${cell(code(b.artifact.raw, 80))}${similar} | ${cell(ruleLink(rule, context))} | ${context.kql?.has(rule.id) ? `[KQL](${kqlUrl(rule, context)})` : 'none'} | ${rule.level} | ${rule.date} |`
   })
-  return ['| Reported | Earliest rule that fires | Level | Rule created |', '| --- | --- | --- | --- |', ...rows].join('\n')
+  return ['| Reported | Earliest rule that fires | KQL | Level | Rule created |', '| --- | --- | --- | --- | --- |', ...rows].join('\n')
 }
 
 /** "Of those, five trigger an alerting rule, two trigger nothing and one ..." */
@@ -309,6 +316,7 @@ function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, contex
     body.push(`## What public rules catch`, '', gaps.length
       ? 'Check that these are deployed before spending time on the gaps.'
       : 'There is no gap to hunt here. The useful check is whether these rules are deployed and whether the log source behind each one is collected.', '', coveredTable(covered, context), '')
+    if (covered.some(b => context.kql?.has(b.coveredBy!.id))) body.push('The KQL runs in Microsoft Defender XDR, and in Microsoft Sentinel when the Defender tables are connected. It is the Sigma rule in another language, translated by pySigma.', '')
   }
   if (routine.length) {
     body.push('## Everyday commands', '', `The report also shows ${list(routine.slice(0, 4).map(b => code(b.artifact.raw, 70)))}${routine.length > 4 ? ' among others' : ''}. ${pick(`${context.date}e`, [

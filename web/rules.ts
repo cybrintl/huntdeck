@@ -12,7 +12,7 @@ void Promise.all([load<RuleBundle>('rules.json'), load<Known[]>('behaviors.json'
   const seen = new Map<string, number>()
   for (const b of known) for (const rule of b.rules) seen.set(rule.id, (seen.get(rule.id) ?? 0) + 1)
   // The strings a rule looks for are part of what people search by.
-  const text = new Map(rules.map(rule => [rule, `${rule.title} ${rule.author} ${rule.techniques.join(' ')} ${literalText(rule.ast)}`.toLowerCase()]))
+  const text = new Map(rules.map(rule => [rule, `${rule.id} ${rule.title} ${rule.author} ${rule.techniques.join(' ')} ${literalText(rule.ast)}`.toLowerCase()]))
   const ordered = [...rules].sort((a, b) => Number(isAlerting(b)) - Number(isAlerting(a)) || (seen.get(b.id) ?? 0) - (seen.get(a.id) ?? 0) || RANK[b.level] - RANK[a.level] || a.title.localeCompare(b.title))
   syncForm($<HTMLFormElement>('filters'), ({ q = '', level, platform, seen: only, kql, technique }) => {
     const list = ordered.filter(rule => (!level || rule.level === level) && (!platform || rule.platform === platform) && (!only || seen.has(rule.id)) && (!kql || !sigmaOnly.has(rule.id)) &&
@@ -28,7 +28,7 @@ void Promise.all([load<RuleBundle>('rules.json'), load<Known[]>('behaviors.json'
       results.innerHTML = list.length
         ? `<ul class="rules boxed">${list.slice(0, limit).map(rule => {
           const n = seen.get(rule.id)
-          return ruleRow(rule, commit, n ? `<a href="${root}behaviors/?rule=${rule.id}">Catches ${n} real attacker ${n === 1 ? 'command' : 'commands'}</a>` : '')
+          return ruleRow(rule, commit, n ? `<a href="${root}behaviors/?rule=${rule.id}">Catches ${n} real attacker ${n === 1 ? 'command' : 'commands'}</a>` : '', list.length === 1)
         }).join('')}</ul>${list.length > limit ? '<button type="button" class="ghost wide-button" id="more">Show more</button>' : ''}`
         : '<div class="empty"><p>No rule matches. Try a program name or a different word.</p></div>'
       document.getElementById('more')?.addEventListener('click', () => { limit += PAGE * 3; draw() })

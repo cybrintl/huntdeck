@@ -7,7 +7,7 @@ on:
     - cron: '47 11 * * *'
   push:
     branches: [main]
-    paths: ['src/**', 'web/**', 'config/**', 'knowledge/**', 'content/**', 'package-lock.json']
+    paths: ['src/**', 'web/**', 'config/**', 'knowledge/**', 'extension/**', 'content/**', 'package-lock.json']
   workflow_dispatch:
     inputs:
       pages:
