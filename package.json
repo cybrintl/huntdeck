@@ -21,7 +21,7 @@
     "lint:prose": "tsx src/cli/main.ts lint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "serve": "npx --yes serve dist"
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
@@ -37,5 +37,10 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "htmlparser2": {
+      "domutils": "^4.1.2"
+    }
   }
 }
