@@ -5,6 +5,8 @@ import { SUBCOMMANDS } from '../engine/programs.ts'
 import { anchors, shape } from '../engine/shape.ts'
 import type { Knowledge } from '../pipeline/knowledge.ts'
 import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
+import { partId, type Part } from '../triage/assess.ts'
+import { bits, INTERPRETER, type Baseline } from '../triage/baseline.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
 import { plainTypography } from './style.ts'
 import { Count, cell, code, count, linkText, list, longDate, pick, plural, verb } from './words.ts'
@@ -18,6 +20,7 @@ import { Count, cell, code, count, linkText, list, longDate, pick, plural, verb 
 export type Edition =
   | { type: 'report' | 'backlog'; report: ReportRecord; behaviours: Behaviour[]; summary?: string }
   | { type: 'program'; program: string; behaviours: Behaviour[] }
+  | { type: 'normal'; program: string; behaviours: Behaviour[] }
   | { type: 'closure'; behaviours: Behaviour[] }
   | { type: 'review'; stats: Stats; open: Behaviour[]; busiest: [program: string, total: number][] }
 
@@ -29,6 +32,9 @@ export interface Context {
   knowledge: Knowledge
   /** IDs of the rules that have a tested KQL version. */
   kql?: ReadonlySet<string>
+  baseline?: Baseline
+  /** Notes on options, with the number of attack reports that show each. */
+  parts?: readonly Part[]
 }
 
 export interface Brief {
@@ -182,6 +188,15 @@ function pointers(b: Behaviour): string[] {
 const groupGaps = (gaps: Behaviour[]): Behaviour[][] =>
   [...Map.groupBy(gaps, b => `${b.artifact.program ?? b.artifact.kind}|${b.verdict.outcome}|${(b.verdict.hits[0] ?? b.verdict.depends[0] ?? b.verdict.near[0])?.id ?? label(b)}`).values()]
 
+function measuredUse(program: string | undefined, { baseline }: Context): string {
+  const name = (program ?? '').replace(/\.exe$/, '')
+  if (!baseline || !name || !Object.hasOwn(baseline.programs, name)) return ''
+  const machines = machinesWith(baseline, name)
+  return ` It ran on ${count(machines)} of the ${count(baseline.machines.length)} clean Windows machines that HuntDeck compares with.`
+}
+export const machinesWith = (baseline: Baseline, name: string): number =>
+  (Object.hasOwn(baseline.programs, name) ? bits(Object.values(baseline.programs[name]!.dirs).reduce((all, mask) => all | mask, 0)) : 0)
+
 function gapSection(group: Behaviour[], context: Context, options: { source?: boolean; seen?: Set<string> } = {}): string {
   const b = group[0]!
   const lines = [`### ${label(b)}`, '', '```text', ...group.slice(0, 4).map(item => item.artifact.raw.slice(0, 600)), '```', '']
@@ -193,7 +208,7 @@ function gapSection(group: Behaviour[], context: Context, options: { source?: bo
   lines.push(`${explain(b, context, group.length > 1).join(' ')}${repeat}`, '')
 
   const note = context.knowledge.program(b.artifact)
-  if (note) lines.push(`**Baseline.** ${note.normal}`, '', `**Worth a look.** ${note.odd}`, '')
+  if (note) lines.push(`**Baseline.** ${note.normal}${measuredUse(b.artifact.program, context)}`, '', `**Worth a look.** ${note.odd}`, '')
 
   const telemetry = context.knowledge.telemetry(b.artifact)
   const terms = searchTerms(b)
@@ -270,6 +285,9 @@ const tagsFor = (behaviours: Behaviour[]): string[] => {
 const techniquesOf = (behaviours: Behaviour[]): string[] => [...new Set(behaviours.flatMap(b =>
   [...b.verdict.hits, ...b.verdict.depends].slice(0, 3).flatMap(rule => rule.techniques)))].sort()
 
+/** The name at the start of a title such as "NAME: a long explanation". */
+export const subject = (title: string): string => { const [first = '', rest] = title.split(/: (.+)/); return rest && first.length >= 5 && first.length <= 60 ? first : title }
+
 function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, context: Context): Brief {
   const { report, summary } = edition
   const tracked = edition.behaviours.filter(b => isTracked(b.artifact)).sort(byInterest)
@@ -285,8 +303,8 @@ function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, contex
     : lead?.artifact.program || lead?.artifact.kind === 'script' ? pick(`${context.date}t`, [
       `${label(lead)}: reported by ${report.sourceName}, ${missed} public Sigma rules`,
       `Hunting for ${label(lead)}, a behavior ${missed} public Sigma rules`,
-      `Rule check: ${title}`,
-    ]) : `Rule check: ${title}`
+      `${subject(title)}: what public rules catch and miss`,
+    ]) : `${subject(title)}: what public rules catch and miss`
 
   const replayed = pick(`${context.date}r`, [
     `HuntDeck found ${count(n)} ${plural(n, 'behavior')} in it that can be tested, and replayed ${n === 1 ? 'it' : 'them'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
@@ -386,6 +404,61 @@ function programBrief(edition: Extract<Edition, { type: 'program' }>, context: C
   }
 }
 
+/** One program on clean machines and in break-ins, side by side. All numbers are counted, none is estimated. */
+function normalBrief(edition: Extract<Edition, { type: 'normal' }>, context: Context): Brief {
+  const baseline = context.baseline!
+  const name = edition.program.replace(/\.exe$/, '')
+  const usage = baseline.programs[name]!
+  const items = [...edition.behaviours].filter(b => b.verdict.outcome !== 'routine').sort(byInterest)
+  const reports = new Set(items.flatMap(b => b.reports.map(report => report.id))).size
+  const machines = machinesWith(baseline, name)
+  const all = baseline.machines.length
+  const body = [
+    `${code(name)} ran ${count(usage.starts)} times on ${count(machines)} of ${count(all)} clean Windows machines whose process logs are public. It also turns up in ${count(reports)} published reports on break-ins. So the name says little by itself. Look at the options, the folder and the program that started it.`, '',
+  ]
+  const starters = Object.entries(usage.parents).sort((a, b) => bits(b[1]) - bits(a[1]) || a[0].localeCompare(b[0]))
+  const usual = Object.entries(baseline.commands).filter(([command]) => {
+    const [first = ''] = tokenize(command)
+    return first.split('\\').pop()!.replace(/\.exe$/, '') === name && command.length > name.length + 6 && command.length <= 160
+  }).sort((a, b) => bits(b[1]) - bits(a[1]) || a[0].length - b[0].length).slice(0, 6)
+  body.push('## On clean machines', '')
+  const note = context.knowledge.program(items[0]!.artifact)
+  if (note) body.push(note.normal, '')
+  body.push(`${starters.length === 1 ? 'Only one program started it' : `${Count(starters.length)} different programs started it`}${starters.length > 1 ? `, most often ${list(starters.slice(0, 3).map(([parent]) => code(parent)))}` : `, ${code(starters[0]?.[0] ?? 'unknown')}`}.${starters.length > 8 ? ' With so many, the parent alone rarely settles the question.' : ' A parent outside that short list is worth a second look.'}`, '')
+  if (usual.length) body.push(`These commands were seen on the most machines. A ${code('#')} stands for a number and a ${code('*')} for a part that changes.`, '',
+    '| Command | Machines |', '| --- | --- |', ...usual.map(([command, mask]) => `| ${cell(code(command, 110))} | ${bits(mask)} of ${all} |`), '')
+  const parts = (context.parts ?? []).filter(part => part.in && part.attacks && new RegExp(`^(?:${part.in})$`, 'i').test(name)).sort((a, b) => b.attacks! - a.attacks!).slice(0, 7)
+  if (parts.length > 1) {
+    const never = parts.filter(part => !bits(baseline.parts[partId(part)])).length
+    body.push('## What sets the attacks apart', '', `The table counts reports and machines for each thing the program was told to do. ${never ? `${Count(never)} of the ${count(parts.length)} never happened on a clean machine.` : 'All of them happened on clean machines too, so none is proof.'}`, '',
+      '| What the command does | Break-in reports | Clean machines |', '| --- | --- | --- |', ...parts.map(part => `| ${cell(part.text)} | ${part.attacks} | ${bits(baseline.parts[partId(part)])} of ${all} |`), '')
+  }
+  const examples = [...new Map(items.filter(b => b.artifact.raw.length > 20 && b.verdict.outcome !== 'inconclusive').sort((a, b) => b.reports.length - a.reports.length || salience(b) - salience(a)).map(b => [b.verdict.hits[0]?.id ?? b.key, b])).values()].slice(0, 4)
+  if (examples.length) body.push('## Commands from real break-ins', '', ...examples.flatMap(b => {
+    const report = b.reports[0]!
+    const rule = b.verdict.hits.find(isAlerting) ?? b.verdict.hits[0]
+    return ['```text', b.artifact.raw.slice(0, 500), '```', '', `From [${linkText(plainTypography(report.title))}](${report.url}) (${report.sourceName}, ${longDate(report.published)}). ${rule ? `The public rule ${withKql(rule, context)} fires on it.` : 'No public Sigma rule fires on it.'}`, '']
+  }))
+  const asks = [...new Set(parts.flatMap(part => part.ask ?? []))].slice(0, 4)
+  body.push('## How to decide', '', ...[
+    INTERPRETER.test(name) ? 'Read the options first. This program does what it is told, so a familiar name says nothing.' : 'Compare the folder and the options with the list above.',
+    'Find the program that started it, and the account it ran under.', ...asks, ...(note ? [`Worth a look: ${note.odd}`] : []),
+    `Search for the same command on other computers. One that appears on a single machine deserves more time than one that appears on hundreds.`,
+  ].map((text, i) => `${i + 1}. ${text}`), '', `You can paste a ${code(name)} command into [Check an alert](${context.site.url}/triage/) and get this comparison for it.`, '')
+  const covered = items.filter(b => b.verdict.outcome === 'fires')
+  if (covered.length) body.push('## Rules worth deploying', '', `${Count(covered.length)} of the ${count(items.length)} reported ${code(name)} commands trigger a public alerting rule.`, '', coveredTable(covered.sort((a, b) => b.reports.length - a.reports.length), context), '')
+  body.push(`The clean machines come from [evtx-baseline](https://github.com/NextronSystems/evtx-baseline), logs that people donated to reduce false alarms. ${Count(all)} machines are few, and your own network will have commands that none of them ran. A command missing from this list is not suspicious for that reason alone.`, '', closing(context, false))
+  return {
+    title: pick(`${context.date}n`, [
+      `Normal or suspicious? How to read a ${name} command`,
+      `${name} on clean machines and in ${count(reports)} break-ins`,
+      `What normal ${name} activity looks like, and what attackers do with it`,
+    ]),
+    description: `${Count(reports)} break-in reports and ${count(all)} clean Windows machines, side by side: what ${name} does on a normal day and what gives an attacker away.`,
+    tags: tagsFor(items), reports: [], programs: [edition.program], body: body.join('\n'),
+  }
+}
+
 function closureBrief(edition: Extract<Edition, { type: 'closure' }>, context: Context): Brief {
   const items = edition.behaviours
   const n = items.length
@@ -445,6 +518,7 @@ export function compose(edition: Edition, context: Context): Brief {
   switch (edition.type) {
     case 'report':
     case 'backlog': return reportBrief(edition, context)
+    case 'normal': return normalBrief(edition, context)
     case 'program': return programBrief(edition, context)
     case 'closure': return closureBrief(edition, context)
     case 'review': return reviewBrief(edition, context)

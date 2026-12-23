@@ -69,6 +69,8 @@ const COLUMNS: Record<string, string[]> = {
   details: ['details', 'registryvaluedata', 'registrydatastrings'],
   user: ['user', 'accountname', 'targetusername', 'subjectusername', 'username', 'initiatingprocessaccountname'],
   host: ['devicename', 'computer', 'computername', 'hostname', 'host', 'machinename'],
+  pid: ['processguid', 'processentityid', 'processuniqueid', 'processid', 'newprocessid', 'processpid', 'targetprocessid', 'pid'],
+  ppid: ['parentprocessguid', 'processparententityid', 'initiatingprocessuniqueid', 'parentprocessid', 'initiatingprocessid', 'processparentpid', 'creatorprocessid', 'ppid'],
   time: ['timestamp', 'utctime', 'timecreated', 'time', 'eventtime', 'timegenerated', 'date'],
 }
 
@@ -85,7 +87,7 @@ function unpackMessage(row: Row): Row {
   return out
 }
 
-export interface LogEntry { artifact: Artifact; event: SyntheticEvent; host: string; user: string; time: string }
+export interface LogEntry { artifact: Artifact; event: SyntheticEvent; host: string; user: string; time: string; image: string; parent: string; pid: string; ppid: string }
 
 export interface ReadLog { entries: LogEntry[]; rows: number; columns: string[] }
 
@@ -124,7 +126,7 @@ export function readLog(source: string, platform: Platform | '' = ''): ReadLog {
   const entries: LogEntry[] = []
   for (const row of rows) {
     const get = (field: string): string => (names[field] ? row[names[field]!]?.trim() ?? '' : '')
-    const where = { host: get('host'), user: get('user'), time: get('time') }
+    const where = { host: get('host'), user: get('user'), time: get('time'), image: get('image'), parent: get('parentImage').replace(/^-$/, '') || programOf(get('parentCommand')), pid: get('pid'), ppid: get('ppid') }
     const command = get('command')
     const image = get('image')
     if (command) {
@@ -163,15 +165,16 @@ export interface Finding {
   reported?: string
 }
 
-export interface LogReport { alert: Finding[]; reported: Finding[]; low: Finding[]; rare: Finding[]; distinct: number }
+export interface LogReport { alert: Finding[]; reported: Finding[]; low: Finding[]; rare: Finding[]; distinct: number; /** Without a match, and part of normal Windows. */ normal: number }
 
 /** `known` maps a command shape to the page of the reported command. */
-export function checkLog(entries: LogEntry[], engine: Engine, known: ReadonlyMap<string, string>, progress?: (share: number) => void): LogReport {
-  const groups = new Map<string, Finding & { hostSet: Set<string>; userSet: Set<string>; events: Map<string, SyntheticEvent> }>()
-  for (const { artifact, event, host, user, time } of entries) {
+export function checkLog(entries: LogEntry[], engine: Engine, known: ReadonlyMap<string, string>, isNormal: (entry: LogEntry) => boolean = () => false, progress?: (share: number) => void): LogReport {
+  const groups = new Map<string, Finding & { hostSet: Set<string>; userSet: Set<string>; entry: LogEntry; events: Map<string, SyntheticEvent> }>()
+  for (const entry of entries) {
+    const { artifact, event, host, user, time } = entry
     const key = `${artifact.kind}:${shape(artifact.raw)}`
     let group = groups.get(key)
-    if (!group) groups.set(key, group = { artifact, count: 0, hosts: [], users: [], first: time, rules: [], hostSet: new Set(), userSet: new Set(), events: new Map() })
+    if (!group) groups.set(key, group = { artifact, count: 0, hosts: [], users: [], first: time, rules: [], entry, hostSet: new Set(), userSet: new Set(), events: new Map() })
     group.count++
     if (host) group.hostSet.add(host)
     if (user) group.userSet.add(user)
@@ -180,9 +183,9 @@ export function checkLog(entries: LogEntry[], engine: Engine, known: ReadonlyMap
     const variant = JSON.stringify(event.fields)
     if (group.events.size < 40 && !group.events.has(variant)) group.events.set(variant, event)
   }
-  const report: LogReport = { alert: [], reported: [], low: [], rare: [], distinct: groups.size }
+  const report: LogReport = { alert: [], reported: [], low: [], rare: [], distinct: groups.size, normal: 0 }
   let done = 0
-  for (const [key, { hostSet, userSet, events, ...finding }] of groups) {
+  for (const [key, { hostSet, userSet, events, entry, ...finding }] of groups) {
     const rules = new Map<string, Rule>()
     for (const event of events.values()) for (const rule of engine.scan(event)) rules.set(rule.id, rule)
     const rank: Record<Rule['level'], number> = { critical: 4, high: 3, medium: 2, low: 1, informational: 0 }
@@ -194,6 +197,7 @@ export function checkLog(entries: LogEntry[], engine: Engine, known: ReadonlyMap
     if (finding.rules.some(isAlerting)) report.alert.push(finding)
     else if (page) report.reported.push(finding)
     else if (finding.rules.length) report.low.push(finding)
+    else if (isNormal(entry)) report.normal++
     else report.rare.push(finding)
     if (++done % 100 === 0) progress?.(done / groups.size)
   }

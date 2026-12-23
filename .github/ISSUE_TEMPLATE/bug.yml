@@ -1,0 +1,11 @@
+name: Something is broken
+description: A page, the command line or the API does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes: { label: What you did and what happened, description: Leave out names of computers, users and customers. }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser or Node version }

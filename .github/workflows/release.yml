@@ -1,0 +1,46 @@
+name: Release
+# Started by hand. Publishes the version in package.json as a download and a container image.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run corpus
+      - run: npm run kql && npm run kql:test
+      - run: npm test
+      - run: npm run build && npm run measure && npm run build && npm run bundle
+      - name: Version
+        run: echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
+      - name: Build and try the image
+        run: |
+          docker build -t "ghcr.io/$GITHUB_REPOSITORY:$VERSION" -t "ghcr.io/$GITHUB_REPOSITORY:latest" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" .
+          tools/smoke.sh "ghcr.io/$GITHUB_REPOSITORY:$VERSION"
+      - name: Publish the image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push --all-tags "ghcr.io/$GITHUB_REPOSITORY"
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd build && zip -qr "huntdeck-$VERSION.zip" huntdeck && sha256sum "huntdeck-$VERSION.zip" > "huntdeck-$VERSION.zip.sha256")
+          awk -v v="## $VERSION" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          gh release create "v$VERSION" "build/huntdeck-$VERSION.zip" "build/huntdeck-$VERSION.zip.sha256" dist/huntdeck-extension.zip --target "$GITHUB_SHA" --title "HuntDeck $VERSION" --notes-file notes.md

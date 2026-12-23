@@ -26,3 +26,8 @@ jobs:
       - run: npm test
       - run: npm run lint:prose
       - run: npm run build
+      # Fails when the answers got worse than the limits allow.
+      - run: npm run measure
+      - run: npm run bundle
+      - name: Build and try the container image
+        run: docker build -q -t huntdeck:ci . && tools/smoke.sh huntdeck:ci

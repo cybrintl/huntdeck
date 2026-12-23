@@ -20,7 +20,7 @@ const SECTIONS: [key: 'alert' | 'reported' | 'low' | 'rare', title: string, text
   ['alert', 'Look at these first', 'A public detection rule matches. Administrators run some of these too, so check who ran it and what started it.', 100],
   ['reported', 'Seen in real attacks, with no alert', 'The same command appears in a public report on a break-in, and no public Sigma rule would alert on it.', 60],
   ['low', 'Low signal', 'Only hunting or low-severity rules match. Read these if something above looks bad.', 30],
-  ['rare', 'Rarest commands', 'No rule matches. Commands that ran once, on one computer, are where hunters look next.', 40],
+  ['rare', 'Rarest commands', 'No rule matches. Commands that ran once, on one computer, are where hunters look next. Ordinary Windows activity is left out.', 40],
 ]
 
 const times = (finding: Finding): string => [
@@ -44,7 +44,7 @@ function draw(notes: Notes): void {
   const { report, rows, commit, sample: demo } = last!
   const totals = SECTIONS.map(([key, title]) => `<a class="stat" href="#${key}"><b>${report[key].length.toLocaleString('en-US')}</b><span>${title}</span></a>`).join('')
   output.innerHTML = `${demo ? '<p class="notice">This is an invented sample log. Open your own file to see your results.</p>' : ''}
-<h2>${rows.toLocaleString('en-US')} ${rows === 1 ? 'event' : 'events'}, ${report.distinct.toLocaleString('en-US')} different ${report.distinct === 1 ? 'command' : 'commands'}</h2><div class="stats">${totals}</div>
+<h2>${rows.toLocaleString('en-US')} ${rows === 1 ? 'event' : 'events'}, ${report.distinct.toLocaleString('en-US')} different ${report.distinct === 1 ? 'command' : 'commands'}</h2>${report.normal ? `<p>${report.normal.toLocaleString('en-US')} of them are part of normal Windows and are left out below.</p>` : ''}<div class="stats">${totals}</div>
 <div class="actions"><button type="button" class="primary" data-export="md">Download report</button><button type="button" class="ghost" data-export="csv">Download CSV</button>${report.alert.length ? '<button type="button" class="ghost" data-export="kql">Download KQL</button>' : ''}</div>
 ${SECTIONS.filter(([key]) => report[key].length).map(([key, title, text, max]) => {
     const list = report[key]

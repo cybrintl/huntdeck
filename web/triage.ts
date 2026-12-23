@@ -1,12 +1,13 @@
-import { Precedents } from '../src/triage/precedent.ts'
-import { readAlert } from '../src/triage/alert.ts'
-import { ticket, triage, type Part, type Triage } from '../src/triage/assess.ts'
+import { readAlert, readEvents } from '../src/triage/alert.ts'
+import { ticket, triage, type Triage } from '../src/triage/assess.ts'
+import { DESK_FILES, openDesk, type DeskFiles, type OpenDesk } from '../src/triage/desk.ts'
 import { merge, readDecisions, recall, keyOf, type Decision } from '../src/triage/memory.ts'
-import { decisionLine, triageCard, type Seen } from '../src/site/triage.ts'
+import { distinctSteps, RANK, storyNote, tell, type Step } from '../src/triage/story.ts'
+import { decisionLine, storyCard, triageCard, type Seen } from '../src/site/triage.ts'
 import { escape, short } from '../src/site/text.ts'
-import { $, failed, load, root, save, toast, workbench, type Known } from './shared.ts'
+import { $, failed, load, loadNotes, root, save, toast } from './shared.ts'
 
-/** Answers one alert. Everything runs here, and nothing that is pasted leaves the page. */
+/** Answers one alert, or everything around it. It all runs here, and nothing that is pasted leaves the page. */
 const input = $<HTMLTextAreaElement>('input')
 const parent = $<HTMLInputElement>('parent')
 const output = $('output')
@@ -14,11 +15,14 @@ const status = $('status')
 const button = $<HTMLButtonElement>('run')
 const memory = document.getElementById('memory')
 const STORE = 'huntdeck-decisions'
+const MAX_FILE = 30_000_000
 const today = (): string => { const now = new Date(); return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10) }
 
-type Report = Known & { titles: string[] }
-let shown: Triage[] = []
-let again: (() => void) | undefined
+let shown: { result: Triage; id?: string }[] = []
+let draw: (() => void) | undefined
+let desk: Promise<OpenDesk> | undefined
+const open = (): Promise<OpenDesk> => (desk ??= Promise.all([loadNotes(), ...DESK_FILES.map(name => load(`${name}.json`))])
+  .then(([, ...files]) => openDesk(Object.fromEntries(DESK_FILES.map((name, i) => [name, files[i]])) as unknown as DeskFiles)).catch(error => { desk = undefined; throw error }))
 
 function decisions(): Decision[] {
   try { return readDecisions(localStorage.getItem(STORE) ?? '[]') } catch { return [] }
@@ -36,45 +40,55 @@ function drawMemory(): void {
 <div class="actions">${all.length ? '<button type="button" class="ghost" data-memory="save">Save as a file for the team</button>' : ''}<label class="ghost file">Open a team file<input type="file" id="team" accept=".json"></label></div>`
 }
 
-const rank = { serious: 0, check: 1, unknown: 2, normal: 3 }
+/** Lets the browser draw before more work starts. */
+const breathe = (): Promise<void> => new Promise(resolve => setTimeout(resolve, 0))
 
-async function run(): Promise<void> {
-  const text = input.value
+async function run(text = input.value): Promise<void> {
   if (!text.trim()) { status.textContent = 'Paste a command or an alert first.'; input.focus(); return }
   button.disabled = true
   status.textContent = 'Loading rules and reports. The first time takes a moment.'
   try {
-    const [bench, library, parts] = await Promise.all([workbench(), load<Report[]>('behaviors.json'), load<Part[]>('parts.json')])
-    const known = new Map(library.map(item => [item.id, item]))
-    const desk = { engine: bench.engine, precedents: new Precedents(library), parts, microsoft: bench.microsoft, programs: bench.notes.programs }
-    // Lets the browser draw the message before the work starts.
-    await new Promise(resolve => setTimeout(resolve, 20))
-    const found = readAlert(text, bench.extractor)
-    shown = found.map(item => triage(item.artifact, desk, parent.value.trim() || item.parent)).sort((a, b) => rank[a.level] - rank[b.level])
+    const at = await open()
+    await breathe()
     const seen = (id: string): Seen | undefined => {
-      const item = known.get(id)
+      const item = at.item(id)
       return item && { id, text: item.text, title: item.titles[0]!, url: item.reports[0]!, source: item.source, date: item.firstReported, more: item.reports.length - 1 }
     }
-    again = () => {
+    const card = ({ result, id }: (typeof shown)[number], past: Decision[]): string => triageCard(result, {
+      root, commit: at.commit, seen, live: true, decision: recall(past, { raw: result.artifact.raw, parent: result.parent }), ...(id && { id }),
+      note: result.artifact.program ? at.notes.programs[result.artifact.program] : undefined, text: ticket(result, at.reportsOf, at.commit, today()),
+    })
+    const events = readEvents(text)
+    let head = ''
+    if (events.length > 1) {
+      const story = await tell(events, at, async share => { status.textContent = `Reading ${events.length.toLocaleString('en-US')} events, ${Math.round(share * 100)}%`; await breathe() })
+      const steps = distinctSteps(story.flagged).slice(0, 25)
+      const cards = new Map<Step, string>()
+      // Repeats of a step lead to the same answer.
+      const mark = (step: Step): void => {
+        const i = steps.findIndex(other => other.result.artifact.raw === step.result.artifact.raw && other.result.parent === step.result.parent)
+        if (i >= 0) cards.set(step, `step-${i + 1}`)
+        step.children.forEach(mark)
+      }
+      story.roots.forEach(mark)
+      shown = steps.map((step, i) => ({ result: step.result, id: `step-${i + 1}` }))
+      head = storyCard(story, cards, storyNote(story, at.reportsOf, today()))
+    } else shown = readAlert(text, at.vocabulary).map(item => ({ result: triage(item.artifact, at, parent.value.trim() || item.parent, item.image) })).sort((a, b) => RANK[a.result.level] - RANK[b.result.level])
+    draw = () => {
       const past = decisions()
-      output.innerHTML = shown.length
-        ? shown.map(result => triageCard(result, {
-          root, commit: bench.commit, seen, live: true, decision: recall(past, { raw: result.artifact.raw, parent: result.parent }),
-          note: result.artifact.program ? bench.notes.programs[result.artifact.program] : undefined,
-          text: ticket(result, id => { const item = seen(id); return item ? [item] : [] }, bench.commit, today()),
-        })).join('')
+      output.innerHTML = head || shown.length ? `${head}${head && shown.length ? '<h2>Each step in detail</h2>' : ''}${shown.map(item => card(item, past)).join('')}`
         : '<div class="empty"><p>No command found in this text.</p><p>Paste the command line from the alert, the alert as JSON, or the text of the event.</p></div>'
     }
-    again()
-    status.textContent = shown.length > 1 ? `${shown.length} commands, the most serious first. Checked here in your browser.` : shown.length ? 'Checked here in your browser. Nothing was sent.' : ''
+    draw()
+    status.textContent = shown.length || head ? `${!head && shown.length > 1 ? `${shown.length} commands, the most serious first. ` : ''}Checked here in your browser. Nothing was sent.` : ''
     if (output.getBoundingClientRect().top > innerHeight * 0.6) output.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   } catch (error) { status.textContent = failed(error) } finally { button.disabled = false }
 }
 
 const cardOf = (element: Element): { card: HTMLElement; result: Triage } | undefined => {
-  const card = element.closest<HTMLElement>('.triage')
-  const result = card && shown[[...output.querySelectorAll('.triage')].indexOf(card)]
-  return card && result ? { card, result } : undefined
+  const card = element.closest<HTMLElement>('.triage:not(.story)')
+  const item = card && shown[[...output.querySelectorAll('.triage:not(.story)')].indexOf(card)]
+  return card && item ? { card, result: item.result } : undefined
 }
 
 /** `#c=command&p=parent`. A bare `&` or `+` inside a command must survive. */
@@ -108,12 +122,12 @@ output.addEventListener('submit', event => {
   const at = cardOf(form)
   if (!at) return
   const entry: Decision = { raw: at.result.artifact.raw, parent: at.result.parent, answer: form.dataset.answer as Decision['answer'], note: String(new FormData(form).get('note') ?? '').trim(), date: today() }
-  if (keep([entry, ...decisions().filter(item => keyOf(item) !== keyOf(entry))])) { again?.(); toast('Saved in this browser') }
+  if (keep([entry, ...decisions().filter(item => keyOf(item) !== keyOf(entry))])) { draw?.(); toast('Saved in this browser') }
 })
 
 memory?.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-forget], [data-memory]')
-  if (target?.dataset.forget) { keep(decisions().filter(item => keyOf(item) !== target.dataset.forget)); again?.() }
+  if (target?.dataset.forget) { keep(decisions().filter(item => keyOf(item) !== target.dataset.forget)); draw?.() }
   if (target?.dataset.memory) save(`huntdeck-decisions-${today()}.json`, JSON.stringify(decisions(), null, 2), 'application/json')
 })
 memory?.addEventListener('change', async event => {
@@ -122,8 +136,29 @@ memory?.addEventListener('change', async event => {
   try {
     const team = readDecisions(await file.text())
     if (!team.length) { toast('This file holds no decisions'); return }
-    if (keep(merge(decisions(), team))) { again?.(); toast(`Read ${team.length} ${team.length === 1 ? 'decision' : 'decisions'}. The newer one wins.`) }
+    if (keep(merge(decisions(), team))) { draw?.(); toast(`Read ${team.length} ${team.length === 1 ? 'decision' : 'decisions'}. The newer one wins.`) }
   } catch { toast('This is not a decisions file') }
+})
+
+/** A file goes straight to the check. A large one would freeze the text box. */
+async function read(file: File | undefined): Promise<void> {
+  if (!file) return
+  if (/\.evtx$/i.test(file.name)) { status.textContent = 'This is a raw Windows event file. Export it to CSV or JSON first.'; return }
+  if (file.size > MAX_FILE) { status.textContent = 'This file is over 30 MB. Export the hour around the alert, or use "Check my logs" for large files.'; return }
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  const text = new TextDecoder((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes.length > 3 && bytes[1] === 0 && bytes[3] === 0) ? 'utf-16le' : 'utf-8').decode(bytes)
+  input.value = text.length < 20_000 ? text : ''
+  input.placeholder = text.length < 20_000 ? '' : `Read from ${file.name}`
+  parent.value = ''
+  await run(text)
+}
+const file = $<HTMLInputElement>('file')
+file.addEventListener('change', () => void read(file.files?.[0]).then(() => { file.value = '' }))
+const zone = document.querySelector<HTMLElement>('.checker')!
+for (const type of ['dragover', 'dragleave', 'drop']) zone.addEventListener(type, event => {
+  event.preventDefault()
+  zone.classList.toggle('over', type === 'dragover')
+  if (type === 'drop') void read((event as DragEvent).dataTransfer?.files[0])
 })
 
 button.addEventListener('click', () => void run())
@@ -132,14 +167,19 @@ for (const field of [input, parent] as HTMLElement[]) {
     if (event.key === 'Enter' && !event.shiftKey && (event.ctrlKey || event.metaKey || !input.value.includes('\n'))) { event.preventDefault(); void run() }
   })
 }
-input.addEventListener('focus', () => void Promise.all([workbench(), load('behaviors.json')]).catch(() => undefined), { once: true })
+input.addEventListener('focus', () => void open().catch(() => undefined), { once: true })
 for (const chip of document.querySelectorAll<HTMLElement>('[data-example]')) {
   chip.addEventListener('click', () => { input.value = chip.dataset.example!; parent.value = chip.dataset.parent ?? ''; void run() })
 }
-function open(): void {
+$('sample').addEventListener('click', () => {
+  parent.value = ''
+  void fetch(`${root}sample/proxylogon.jsonl`).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text() })
+    .then(text => { input.value = text; return run() }).catch(error => { status.textContent = failed(error) })
+})
+function follow(): void {
   const [, command = '', started = ''] = /^#c=(.*?)(?:&p=([^&]*))?$/s.exec(location.hash) ?? []
   if (command) { input.value = plain(command); parent.value = plain(started); void run() }
 }
-addEventListener('hashchange', open)
+addEventListener('hashchange', follow)
 drawMemory()
-open()
+follow()
