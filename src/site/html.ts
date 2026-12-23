@@ -45,9 +45,10 @@ export interface Page {
 }
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
-  ['Check', [['check/', 'A command', 'check'], ['logs/', 'My logs', 'logs'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging']]],
+  ['Alerts', [['triage/', 'Check an alert', 'alert'], ['logs/', 'Check my logs', 'logs'], ['connect/', 'Add to your SIEM', 'connect']]],
+  ['Rules', [['check/', 'Rule coverage', 'check'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging'], ['rules/', 'KQL and Sigma rules', 'rules']]],
   ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library']]],
-  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['rules/', 'KQL and Sigma rules', 'rules'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
+  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
   ['Read', [['briefs/', 'Daily briefs', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
 ]
 

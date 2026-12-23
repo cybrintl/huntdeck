@@ -1,11 +1,14 @@
 # About
 
+Analysts see the same kind of alert all day: a command line and a severity. HuntDeck explains the command, compares it with real attacks and says what to check next. It began with a different question, and that work feeds the answers.
+
 Hunting teams read threat reports to decide what to look for next. The slow part comes after the reading. Someone has to work out which of the described commands the deployed rules already cover, and which ones need a person to go and look.
 
 HuntDeck does that comparison in public, every day, for public rules. It takes the commands from the report, evaluates the real rule logic against them and keeps a record of what triggers nothing.
 
 ## Ways to use it
 
+- Paste an alert into [Check an alert](https://cybrintl.github.io/huntdeck/triage/) and copy the note into your ticket.
 - Read the daily brief and pick one gap to check in your own logs.
 - Check that the rules listed as firing are deployed. That is cheaper than a hunt and often finds more.
 - Paste commands from an internal incident into the [checker](https://cybrintl.github.io/huntdeck/check/). It runs in your browser and sends nothing.

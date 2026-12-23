@@ -1,6 +1,25 @@
 # Guide
 
-HuntDeck answers one question: if an attacker ran this command on your network, would a public detection rule notice?
+HuntDeck answers the question behind most security alerts: is this command an attack, and what do I check next?
+
+## Start here
+
+1. Paste the command from an alert on [Check an alert](https://cybrintl.github.io/huntdeck/triage/). The whole alert works too, as text or JSON.
+2. If you know which program started it, add that. It often decides the matter: `whoami` from a web server is a different story than `whoami` from a colleague.
+3. Read the answer. It explains the parts of the command, shows real attacks with the same or a similar command and lists what to check.
+4. Copy the note into your ticket.
+5. If the alert is normal at your company, choose "Normal here" and say why. HuntDeck shows your reason the next time the same program runs the same command.
+
+To skip the copying, [add HuntDeck to your SIEM](https://cybrintl.github.io/huntdeck/connect/).
+
+| Answer | What it means |
+|---|---|
+| Treat this as serious | Strong evidence, for example a high-severity rule, or an attack that used this command together with other signs. |
+| Check this | Some evidence. Software and administrators can cause it too. |
+| Normal on most networks | An everyday command. The account, the time or the parent can still make it odd. |
+| No evidence either way | Nothing matches. That does not make it safe. |
+
+The other pages are for people who hunt or write rules. They ask a second question: would a public detection rule have noticed?
 
 ## Three ideas to know first
 
@@ -10,7 +29,7 @@ HuntDeck answers one question: if an attacker ran this command on your network, 
 
 **Threat hunting** is looking for attackers that no alarm reported. It works best when you know what the alarms miss, and that is what HuntDeck shows.
 
-## What the results mean
+## What the rule results mean
 
 | Result | Meaning | What to do |
 |---|---|---|
