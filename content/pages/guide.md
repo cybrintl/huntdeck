@@ -4,7 +4,7 @@ HuntDeck answers one question: if an attacker ran this command on your network, 
 
 ## Three ideas to know first
 
-**Detection rules** are the alarms of a security team. A rule might say "alert me when someone deletes the Windows backups". Thousands of them are published for free in a format called Sigma, and many teams use them.
+**Detection rules** are the alarms of a security team. A rule might say "alert me when someone deletes the Windows backups". Thousands of them are published for free in a format called Sigma, and many teams use them. HuntDeck shows most of them as KQL too, the query language of Microsoft Defender and Sentinel.
 
 **Threat reports** are write-ups of real break-ins. Security companies publish them, often with the exact commands the attacker typed.
 
@@ -14,7 +14,7 @@ HuntDeck answers one question: if an attacker ran this command on your network, 
 
 | Result | Meaning | What to do |
 |---|---|---|
-| Missed | No public rule matches. | Hunt for it. |
+| Missed | No public Sigma rule matches. | Hunt for it. |
 | Maybe | A rule matches part of it. The rest depends on details the text does not show. | Hunt for it, or check the rule in your own system. |
 | Low signal | Only a hunting rule or a low-severity rule matches, so it would probably not raise an alert. | See whether anyone looks at those results. |
 | Caught | A rule meant for alerting matches. | Make sure you have that rule switched on. |
@@ -25,13 +25,13 @@ HuntDeck answers one question: if an attacker ran this command on your network, 
 
 1. **Check a command.** Paste one on the [check page](https://cybrintl.github.io/huntdeck/check/). The text of a whole report works too. Nothing you paste leaves your browser.
 2. **Check your logs.** Export a day of process events as CSV or JSON and open it on [Check my logs](https://cybrintl.github.io/huntdeck/logs/). It shows what to look at first. There is a sample if you have no log at hand.
-3. **Check your rules.** [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) tests your Sigma files against real attacks and lists what to add next. [Check my logging](https://cybrintl.github.io/huntdeck/logging/) shows what you could not see at all.
+3. **Check your rules.** [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) tests your KQL queries or Sigma files against real attacks and lists what to add next. [Check my logging](https://cybrintl.github.io/huntdeck/logging/) shows what you could not see at all.
 4. **Run a hunt.** Pick one of the [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/), follow the steps and search your logs for the commands on the page.
 5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://cybrintl.github.io/huntdeck/list/) keeps notes and exports a plan you can put in a ticket.
-6. **Look something up.** The [rule finder](https://cybrintl.github.io/huntdeck/rules/) searches every public rule and gives you the KQL for Microsoft Defender where a conversion exists. The [decoder](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
+6. **Look something up.** [KQL and Sigma rules](https://cybrintl.github.io/huntdeck/rules/) searches every public rule. Copy one, or download a whole search as KQL. The [decoder](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
 
 Press Ctrl K, or Command K on a Mac, to search from any page.
 
 ## Keep in mind
 
-"Missed" describes public rules only. A commercial product, or a rule your team wrote, may still catch it. "Caught" means that a rule exists. It helps only if you have it switched on and collect the right logs.
+"Missed" describes public Sigma rules only. If one of Microsoft's own queries finds the command, the page lists it below the result. A commercial product, or a rule your team wrote, may still catch it. "Caught" means that a rule exists. It helps only if you have it switched on and collect the right logs.

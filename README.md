@@ -10,12 +10,12 @@ Threat reports publish the commands attackers ran. HuntDeck tests each one again
 
 - **Check a command or a whole report.** Paste it on the site. The rules run in your browser and nothing is sent.
 - **Check your logs.** Open a CSV or JSON export from Defender, Sysmon, Security 4688, Splunk or Elastic. You see which commands match a public rule or a real attack, and which are rare. The file stays on your computer.
-- **Check your rules.** Test your own Sigma files against 1,600+ attacker commands and see which public rules would add the most.
+- **Check your rules.** Test your own KQL queries or Sigma files against 1,600+ attacker commands and see which public rules would add the most.
 - **Check your logging.** Tick the logs you collect and see what stays invisible.
 - **Run a ready-made hunt.** Eleven questions with steps and the real commands to search for.
 - **Browse 1,600+ attacker commands,** each with its result, the closest rule and the reports that mention it.
 - **Look up a program** such as certutil or rundll32: normal use, suspicious use and what attackers ran.
-- **Find a rule** among 2,300+ and copy its KQL for Microsoft Defender XDR.
+- **Get KQL.** 2,300+ public rules, of which 2,100+ come as KQL for Microsoft Defender XDR, each run in Microsoft's Kusto engine before it is published. Download one, a whole search, or a file for each hunt.
 - **See rules per ATT&CK technique,** with a layer for ATT&CK Navigator.
 - **Keep a hunt list** with notes, and export it as Markdown or CSV.
 - **Decode** commands, extract and defang indicators, convert timestamps.
@@ -128,7 +128,7 @@ Setup for your own copy, including syndication, is in [docs/OPERATIONS.md](docs/
 
 - Commands shown only in screenshots are missed.
 - Cloud, identity and network rules are not evaluated yet.
-- Silent means that no public Sigma rule fires on the text. Commercial and private rules are outside the test.
+- Silent means that no public Sigma rule fires on the text. Matching queries that Microsoft publishes are listed separately. Commercial and private rules are outside the test.
 
 ## License
 

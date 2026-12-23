@@ -1,6 +1,6 @@
 import { hunting, summary } from '../src/site/result.ts'
 import { escape, icon, LABEL, pill } from '../src/site/text.ts'
-import { $, csv, failed, fence, readList, root, save, toast, workbench, writeList, type ListItem, type Workbench } from './shared.ts'
+import { $, csv, failed, fence, readList, root, save, saveKql, toast, uncovered, workbench, writeList, type ListItem, type Workbench } from './shared.ts'
 
 /** The hunt list: what to look for, whether it was found, and notes. */
 const box = $('list')
@@ -15,7 +15,7 @@ function draw(bench: Workbench): void {
   const items = readList()
   if (!items.length) { box.innerHTML = empty; return }
   const done = items.filter(item => item.state !== 'todo').length
-  box.innerHTML = `<div class="actions"><button type="button" class="primary" data-do="md">Download hunt plan</button><button type="button" class="ghost" data-do="csv">Download CSV</button><button type="button" class="ghost" data-do="clear">Clear list</button><span class="meta">${done} of ${items.length} checked</span></div>
+  box.innerHTML = `<div class="actions"><button type="button" class="primary" data-do="md">Download hunt plan</button><button type="button" class="ghost" data-do="kql">Download KQL</button><button type="button" class="ghost" data-do="csv">Download CSV</button><button type="button" class="ghost" data-do="clear">Clear list</button><span class="meta">${done} of ${items.length} checked</span></div>
 ${items.map((item, i) => {
     const verdict = judge(bench, item)
     const how = hunting(...advice(bench, item))
@@ -57,6 +57,10 @@ void workbench().then(bench => {
     const items = readList()
     if (target.dataset.remove) { items.splice(Number(target.dataset.remove), 1); writeList(items); draw(bench); return }
     if (target.dataset.do === 'md') save('hunt-plan.md', plan(bench, items), 'text/markdown')
+    if (target.dataset.do === 'kql') {
+      const tested = items.map(item => ({ artifact: item, verdict: judge(bench, item) }))
+      void saveKql('hunt-plan.kql', 'Queries for my hunt list', tested.flatMap(item => item.verdict.hits.map(rule => rule.id)), uncovered(tested))
+    }
     if (target.dataset.do === 'csv') save('hunt-plan.csv', csv([['Status', 'Command', 'Public rules', 'Notes'], ...items.map(item => [STATES.find(([state]) => state === item.state)![1], item.raw, LABEL[judge(bench, item).outcome], item.note])]), 'text/csv')
     if (target.dataset.do === 'clear') {
       if (!sure) { sure = true; target.textContent = 'Click again to clear'; setTimeout(() => { sure = false; target.textContent = 'Clear list' }, 3000); return }

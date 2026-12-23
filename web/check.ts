@@ -1,8 +1,9 @@
 import { articleText } from './article.ts'
 import { resultCard, summary } from '../src/site/result.ts'
 import { escape, icon, LABEL, ORDER } from '../src/site/text.ts'
+import { publishedFor } from '../src/engine/published.ts'
 import type { Outcome } from '../src/engine/types.ts'
-import { $, csv, failed, fence, save, test, toast, workbench, type Tested, type Workbench } from './shared.ts'
+import { $, csv, failed, fence, save, saveKql, test, toast, uncovered, workbench, type Tested, type Workbench } from './shared.ts'
 
 /** Runs the pipeline's engine in the browser. Input never leaves the page. */
 const input = $<HTMLTextAreaElement>('input')
@@ -22,9 +23,9 @@ function render(bench: Workbench, results: Tested[], only: Outcome | '' = ''): v
   const shown = results.filter(item => !only || item.verdict.outcome === only)
   const missed = results.filter(({ verdict }) => verdict.outcome === 'silent' || verdict.outcome === 'depends').map(({ artifact: { raw, kind, platform, program } }) => ({ raw, kind, platform, ...(program && { program }) }))
   const bar = results.length < 2 ? '' : `<div class="result-bar"><div class="tabs">${[['', 'All', results.length] as const, ...counts.map(([o, n]) => [o, LABEL[o], n] as const)].map(([o, text, n]) => `<button type="button" data-only="${o}" aria-pressed="${o === only}">${text} <b>${n}</b></button>`).join('')}</div></div>`
-  const tools = `<div class="actions">${missed.length > 1 ? `<button type="button" class="primary" data-add="${escape(JSON.stringify(missed))}">${icon('plus')}<span>Add ${missed.length} uncaught to hunt list</span></button>` : ''}<button type="button" class="ghost" data-export="md">Download report</button><button type="button" class="ghost" data-export="csv">Download CSV</button><button type="button" class="ghost" data-export="link">Copy link</button></div>`
+  const tools = `<div class="actions">${missed.length > 1 ? `<button type="button" class="primary" data-add="${escape(JSON.stringify(missed))}">${icon('plus')}<span>Add ${missed.length} uncaught to hunt list</span></button>` : ''}<button type="button" class="ghost" data-export="md">Download report</button><button type="button" class="ghost" data-export="csv">Download CSV</button>${results.some(item => item.verdict.hits.length) ? '<button type="button" class="ghost" data-export="kql">Download KQL</button>' : ''}<button type="button" class="ghost" data-export="link">Copy link</button></div>`
   output.innerHTML = results.length
-    ? `${bar}${tools}${shown.slice(0, 100).map(item => resultCard(item.artifact, item.verdict, { commit: bench.commit, ...note(bench, item) })).join('')}`
+    ? `${bar}${tools}${shown.slice(0, 100).map(item => resultCard(item.artifact, item.verdict, { commit: bench.commit, kql: results.length === 1, microsoft: publishedFor(item.artifact, bench.microsoft), ...note(bench, item) })).join('')}`
     : `<div class="empty">${icon('check')}<p>No commands found in this text.</p><p>Try one command per line, for example <code>whoami /all</code>. Registry paths and pipe names work too.</p></div>`
 }
 
@@ -53,7 +54,8 @@ function report({ bench, results }: NonNullable<typeof current>): string {
     ...counts.map(([name, n]) => `- ${name}: ${n}`), '',
     ...[...results].sort((a, b) => ORDER.indexOf(a.verdict.outcome) - ORDER.indexOf(b.verdict.outcome)).flatMap(item => [
       `## ${LABEL[item.verdict.outcome]}`, '', fence(item.artifact.raw), '', summary(item.verdict), '',
-      ...item.verdict.hits.slice(0, 5).map(rule => `- ${rule.title} (${rule.level}) https://github.com/SigmaHQ/sigma/blob/${bench.commit}/${rule.path}`), ''])].join('\n')
+      ...item.verdict.hits.slice(0, 5).map(rule => `- ${rule.title} (${rule.level}) https://github.com/SigmaHQ/sigma/blob/${bench.commit}/${rule.path}`),
+      ...publishedFor(item.artifact, bench.microsoft).map(query => `- Microsoft ${query.type === 'rule' ? 'alert rule' : 'hunting query'}: ${query.title} ${query.url}`), ''])].join('\n')
 }
 
 output.addEventListener('click', event => {
@@ -61,6 +63,7 @@ output.addEventListener('click', event => {
   if (!target || !current) return
   if (target.dataset.only !== undefined) return render(current.bench, current.results, target.dataset.only as Outcome | '')
   if (target.dataset.export === 'md') save('huntdeck-check.md', report(current), 'text/markdown')
+  if (target.dataset.export === 'kql') void saveKql('huntdeck-check.kql', 'Rules that match these commands', current.results.flatMap(item => item.verdict.hits.map(rule => rule.id)), uncovered(current.results))
   if (target.dataset.export === 'csv') {
     save('huntdeck-check.csv', csv([['Result', 'Command', 'Platform', 'Matching rules', 'ATT&CK'], ...current.results.map(({ artifact, verdict }) => [
       LABEL[verdict.outcome], artifact.raw, artifact.platform, verdict.hits.map(rule => rule.title).join('; '), [...new Set(verdict.hits.flatMap(rule => rule.techniques))].join(' ')])]), 'text/csv')

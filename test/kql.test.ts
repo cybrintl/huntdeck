@@ -6,7 +6,11 @@ import { test } from 'node:test'
 import { evaluate } from '../src/engine/evaluate.ts'
 import type { FieldValue } from '../src/engine/types.ts'
 import { CORPUS_DIR, loadCorpus } from '../src/pipeline/corpus.ts'
-import { KQL_FILE, KQL_TESTS_FILE, readOptional, usable, type KqlTests } from '../src/pipeline/kql.ts'
+import { eventsFor } from '../src/engine/events.ts'
+import { compileKql } from '../src/engine/kql.ts'
+import { eventText, requiredWords } from '../src/engine/prefilter.ts'
+import { loadReports } from '../src/pipeline/store.ts'
+import { isBroader, KQL_FILE, KQL_TESTS_FILE, readOptional, usable, type KqlTests } from '../src/pipeline/kql.ts'
 import { related } from '../src/pipeline/related.ts'
 import type { Reference } from '../src/pipeline/corpus.ts'
 
@@ -68,4 +72,26 @@ test('Kusto and the evaluator agree on every recorded event', { skip: !existsSyn
   assert.ok(loose.length <= 10, loose.join('\n'))
   assert.deepEqual(tests.missed, [])
   assert.ok(Object.keys(tests.failed).length <= 10, JSON.stringify(tests.failed))
+})
+
+test('the KQL reader and the Sigma engine agree on every translated rule', { skip: !existsSync(KQL_FILE) }, async () => {
+  const { rules } = await loadCorpus()
+  const kql = usable((await readOptional<Record<string, string>>(KQL_FILE))!, await readOptional<KqlTests>(KQL_TESTS_FILE)).kql
+  const events = [...new Map((await loadReports()).flatMap(report => report.artifacts).flatMap(eventsFor).map(event => [JSON.stringify(event), event])).values()].map(event => ({ event, text: eventText(event) }))
+  let both = 0
+  for (const rule of rules) {
+    if (!kql[rule.id]) continue
+    const { ast } = compileKql(kql[rule.id]!)
+    // The pre-filter has its own test. It skips events that neither version can match.
+    const words = [requiredWords(rule.ast), requiredWords(ast)]
+    for (const { event, text } of events) {
+      if (event.category !== rule.category || event.platform !== rule.platform) continue
+      if (words.every(need => need && !need.some(word => text.includes(word)))) continue
+      const sigma = evaluate(rule.ast, event).value === true
+      const own = evaluate(ast, event).value === true
+      if (sigma && own) both++
+      else if (sigma !== own) assert.ok(own && isBroader(rule.ast), `${rule.title}: ${JSON.stringify(event.fields)}`)
+    }
+  }
+  assert.ok(both > 1000)
 })
