@@ -3,29 +3,37 @@ import { access, readFile } from 'node:fs/promises'
 import { before, test } from 'node:test'
 import { Extractor } from '../src/engine/extract.ts'
 import { programOf } from '../src/engine/events.ts'
-import { Engine } from '../src/engine/verdict.ts'
 import { loadCorpus } from '../src/pipeline/corpus.ts'
 import { loadParts } from '../src/pipeline/knowledge.ts'
 import { buildBehaviours, isTracked } from '../src/pipeline/ledger.ts'
 import { loadReports } from '../src/pipeline/store.ts'
 import { triageCard } from '../src/site/triage.ts'
 import { zip } from '../src/site/zip.ts'
-import { readAlert } from '../src/triage/alert.ts'
-import { ticket, triage, type Desk, type Triage } from '../src/triage/assess.ts'
+import { readAlert, readEvents } from '../src/triage/alert.ts'
+import { ticket, triage, type Triage } from '../src/triage/assess.ts'
 import { keyOf, merge, readDecisions, recall, type Decision } from '../src/triage/memory.ts'
-import { Precedents, type Reported } from '../src/triage/precedent.ts'
+import { commandKey, normality, type Baseline } from '../src/triage/baseline.ts'
+import { openDesk, type DeskFiles, type OpenDesk } from '../src/triage/desk.ts'
+import { Precedents } from '../src/triage/precedent.ts'
+import { storyNote, tell } from '../src/triage/story.ts'
+import { createApp } from '../src/cli/serve.ts'
+import { Engine } from '../src/engine/verdict.ts'
+import { loadKnowledge } from '../src/pipeline/knowledge.ts'
+import type { AddressInfo } from 'node:net'
 
 const ready = await access('.cache/corpus/sigma').then(() => true, () => false)
 const skip = ready ? false : 'run `npm run corpus` first'
-let desk: Desk
+let desk: OpenDesk
+const baseline = async (): Promise<Baseline> => JSON.parse(await readFile('data/baseline.json', 'utf8')) as Baseline
 let vocabulary = new Extractor([])
 before(async () => {
   if (!ready) return
-  const [corpus, reports, parts] = await Promise.all([loadCorpus(), loadReports(), loadParts()])
+  const [corpus, reports, parts, knowledge] = await Promise.all([loadCorpus(), loadReports(), loadParts(), loadKnowledge()])
   const engine = new Engine(corpus.rules)
   const library = [...buildBehaviours(reports, engine, corpus).values()].filter(b => isTracked(b.artifact))
-    .map((b): Reported => ({ id: b.id, kind: b.artifact.kind, platform: b.artifact.platform, text: b.artifact.raw, outcome: b.verdict.outcome, ...(b.artifact.program && { program: b.artifact.program }) }))
-  desk = { engine, precedents: new Precedents(library), parts, microsoft: corpus.microsoft }
+    .map(b => ({ firstReported: b.firstReported, source: b.reports[0]!.sourceName, reports: b.reports.map(report => report.url), titles: b.reports.map(report => report.title), id: b.id, kind: b.artifact.kind, platform: b.artifact.platform, text: b.artifact.raw, outcome: b.verdict.outcome, ...(b.artifact.program && { program: b.artifact.program }) }))
+  const files: DeskFiles = { rules: { commit: corpus.commits.sigma!, programs: corpus.programs, rules: corpus.rules }, behaviors: library, parts, microsoft: { queries: corpus.microsoft }, baseline: await baseline(), notes: { ...knowledge.all, sigmaOnly: [] } }
+  desk = openDesk(files, engine)
   vocabulary = new Extractor(corpus.programs)
 })
 const ask = (text: string, parent = ''): Triage => {
@@ -144,4 +152,74 @@ test('the zip holds the files as they are', () => {
   assert.equal(file.subarray(0, 4).toString('latin1'), 'PK\x03\x04')
   assert.equal(file.subarray(30 + 5, 30 + 5 + 5).toString(), 'hello')
   assert.equal(file.readUInt32LE(file.length - 6), file.indexOf('PK\x01\x02', 0, 'latin1'))
+})
+
+test('normal is what clean machines did, and a program can be out of place', async () => {
+  const known = await baseline()
+  const at = (command: string, image: string, parent = 'C:\\Windows\\System32\\services.exe') => normality(known, { command, image, parent })
+  const service = at('C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule', 'C:\\Windows\\System32\\svchost.exe')
+  assert.ok(service.same >= 3 && !service.misplaced && !service.strangeParent)
+  assert.equal(at('svchost.exe -k netsvcs', 'C:\\Users\\ann\\AppData\\Roaming\\svchost.exe').misplaced, 'c:\\windows\\system32\\')
+  assert.ok(at('C:\\Windows\\System32\\svchost.exe', 'C:\\Windows\\System32\\svchost.exe', 'C:\\Users\\ann\\Downloads\\invoice.exe').strangeParent?.includes('services'))
+  // Names that every object has must not be read as data.
+  for (const name of ['constructor.exe', '__proto__.exe', 'toString']) assert.equal(normality(known, { command: name }).machines, 0)
+  assert.equal(commandKey('"C:\\Users\\ann\\a.exe" --id 4711'), commandKey('C:\\Users\\bob\\a.exe  --id 12'))
+  assert.notEqual(commandKey('powershell -enc SQBFAFgAIAAoAE4AZQB3AC0A'), commandKey('powershell -enc SQBFAFgAIAAoAE4AZQB3AC0B'))
+})
+
+test('a machine can be left out, so accuracy is not measured on known data', async () => {
+  const known = await baseline()
+  const command = Object.entries(known.commands).find(([key, mask]) => mask === 1 && /^c:\\windows\\system#\\\w+\.exe -/.test(key) && !/[#*].*[#*]/.test(key))
+  assert.ok(command)
+  const raw = command[0].replaceAll('#', '32').replaceAll('*', 'x')
+  assert.equal(normality(known, { command: raw }).same, 1)
+  assert.equal(normality(known, { command: raw }, 0b1111110).same, 0)
+})
+
+test('a recorded break-in becomes a tree with the shell under the web server', { skip }, async () => {
+  const events = readEvents(await readFile('content/proxylogon.jsonl', 'utf8'))
+  assert.equal(events.length, 13)
+  const story = await tell(events, desk)
+  assert.equal(story.level, 'serious')
+  const [shell] = story.roots.filter(step => step.entry.artifact.raw === 'cmd /c whoami')
+  assert.ok(shell?.children.some(step => step.entry.artifact.raw === 'whoami'))
+  assert.ok(story.quiet > 0 && story.linked)
+  assert.match(storyNote(story, desk.reportsOf, '2026-01-01'), /What ran:[\s\S]*cmd \/c whoami[\s\S]*To check:/)
+})
+
+test('a process ID that is used twice belongs to the last process that had it', { skip }, async () => {
+  const row = (UtcTime: string, ProcessId: string, ParentProcessId: string, CommandLine: string) => ({ UtcTime, Computer: 'a', ProcessId, ParentProcessId, CommandLine, Image: `C:\\x\\${CommandLine.split(' ')[0]}` })
+  const story = await tell(readEvents(JSON.stringify([
+    row('2026-01-01 10:00:03', '9', '7', 'vssadmin.exe delete shadows /all /quiet'), row('2026-01-01 10:00:00', '7', '1', 'first.exe'), row('2026-01-01 10:00:02', '7', '7', 'second.exe'),
+  ])), desk)
+  const path: string[] = []
+  for (let [step] = story.roots; step; [step] = step.children) path.push(step.entry.artifact.raw.split(' ')[0]!)
+  assert.deepEqual(path, ['first.exe', 'second.exe', 'vssadmin.exe'])
+})
+
+test('a quiet log is not called clean', { skip }, async () => {
+  const story = await tell(readEvents(JSON.stringify([1, 2].map(i => ({ CommandLine: 'C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule', Image: 'C:\\Windows\\System32\\svchost.exe', ProcessId: String(i) })))), desk)
+  assert.equal(story.flagged.length, 0)
+  assert.match(storyNote(story, () => [], '2026-01-01'), /Process logs do not show everything/)
+})
+
+test('the API answers JSON, and refuses what a foreign web page could send', { skip }, async () => {
+  const app = createApp(desk, 'extension')
+  await new Promise<void>(resolve => app.listen(0, '127.0.0.1', resolve))
+  const url = `http://127.0.0.1:${(app.address() as AddressInfo).port}`
+  const ask = (body: string, type = 'application/json') => fetch(`${url}/api/triage`, { method: 'POST', body, headers: { 'content-type': type } })
+  try {
+    const answer = await (await ask(JSON.stringify({ alert: 'cmd.exe /c whoami', parent: 'w3wp.exe' }))).json() as { level: string; findings: { parent: string; note: string }[] }
+    assert.equal(answer.level, 'serious')
+    assert.equal(answer.findings[0]!.parent, 'w3wp.exe')
+    // The alert itself, as a SIEM exports it.
+    assert.equal((await (await ask(JSON.stringify({ ProcessCommandLine: 'vssadmin.exe delete shadows /all /quiet' }))).json() as { level: string }).level, 'serious')
+    assert.equal((await ask('{"alert":"whoami"}', 'text/plain')).status, 415)
+    assert.equal((await ask('no json')).status, 400)
+    assert.equal((await ask('{"alert":"The computer was slow."}')).status, 422)
+    assert.equal((await fetch(`${url}/api/triage`)).status, 405)
+    assert.equal((await fetch(`${url}/manifest.json`)).status, 200)
+    for (const path of ['/..%2fpackage.json', '/%2e%2e/package.json', '/%zz']) assert.ok([400, 404].includes((await fetch(url + path)).status), path)
+    assert.equal((await fetch(url)).headers.get('access-control-allow-origin'), null)
+  } finally { app.close(); app.closeAllConnections() }
 })

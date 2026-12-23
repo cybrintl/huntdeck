@@ -1,5 +1,5 @@
 ---
-title: "Rule check: SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities"
+title: "SUOMIRAT: what public rules catch and miss"
 date: 2026-12-23
 type: report
 description: 13 behaviors from Elastic Security Labs, replayed against public Sigma rules. Eight without an alerting rule.

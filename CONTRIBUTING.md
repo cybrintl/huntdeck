@@ -25,5 +25,5 @@ Add it to `config/sources.json`. A good source publishes original intrusion rese
 ## Before a pull request
 
 ```sh
-npm run typecheck && npm test && npm run lint:prose && npm run build
+npm run typecheck && npm test && npm run lint:prose && npm run build && npm run measure
 ```

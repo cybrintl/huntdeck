@@ -7,7 +7,7 @@ on:
     - cron: '47 11 * * *'
   push:
     branches: [main]
-    paths: ['src/**', 'web/**', 'config/**', 'knowledge/**', 'extension/**', 'content/**', 'package-lock.json']
+    paths: ['src/**', 'web/**', 'config/**', 'knowledge/**', 'extension/**', 'content/**', 'data/*.json', 'data/*.gz', 'package-lock.json']
   workflow_dispatch:
     inputs:
       pages:
@@ -55,6 +55,11 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: npm run daily
       - run: npm run lint:prose
+      - run: npm run build
+      # New reports and rules move these numbers. The page shows them as they are,
+      # and a warning here does not hold back the day.
+      - run: npm run measure
+        continue-on-error: true
       - run: npm run build
       - name: Commit data and brief
         id: commit

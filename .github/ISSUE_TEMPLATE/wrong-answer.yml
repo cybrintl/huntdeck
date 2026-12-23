@@ -1,0 +1,22 @@
+name: Wrong answer
+description: A command got an answer that you think is wrong
+labels: [accuracy]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Replace names of computers, users and customers before you post.
+  - type: textarea
+    id: command
+    attributes: { label: Command, description: The full command line, render: text }
+    validations: { required: true }
+  - type: input
+    id: parent
+    attributes: { label: Program that started it }
+  - type: dropdown
+    id: answer
+    attributes: { label: What HuntDeck said, options: [Serious, Check this, No evidence, Normal] }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected, and why }
+    validations: { required: true }

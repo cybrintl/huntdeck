@@ -1,3 +1,7 @@
+import { ACCURACY, BASELINE } from '../cli/measure.ts'
+import { openDesk, type DeskFiles } from '../triage/desk.ts'
+import type { Accuracy } from '../triage/score.ts'
+import type { Baseline } from '../triage/baseline.ts'
 import { zip } from './zip.ts'
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
@@ -60,11 +64,12 @@ function navigator({ attack, rules }: SiteData) {
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
     Promise.all(['guide', 'method', 'about', 'compare', 'connect'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>), loadParts(),
     Promise.all(['manifest.json', 'background.js', 'icon-48.png', 'icon-128.png'].map(async name => ({ name, data: await readFile(`extension/${name}`) }))),
+    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))
@@ -75,13 +80,20 @@ export async function buildSite(): Promise<void> {
   const microsoft = selective(corpus.microsoft, tracked.map(b => b.artifact))
   const queries = queriesFor(rules, translations)
   for (const rule of rules) if (!queries[rule.id]) sigmaOnly.add(rule.id)
+  const library = tracked.map(b => ({
+    id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, program: b.artifact.program, text: b.artifact.raw,
+    outcome: b.verdict.outcome, firstReported: b.firstReported, source: b.reports[0]!.sourceName, reports: b.reports.map(report => report.url), titles: b.reports.map(report => plainTypography(report.title)), techniques: techniquesOf(b),
+    rules: b.verdict.hits.map(rule => ({ id: rule.id, title: rule.title, level: rule.level, author: rule.author, date: rule.date })),
+  }))
+  const notes = { ...knowledge.all, sigmaOnly: [...sigmaOnly] }
+  const desk = openDesk({ rules: { commit, programs: corpus.programs, rules }, behaviors: library as DeskFiles['behaviors'], parts, microsoft: { queries: microsoft }, baseline, notes }, engine)
   const data: SiteData = {
-    parts, engine, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
+    desk, baseline, accuracy, site, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
   await rm(DIST, { recursive: true, force: true })
-  await mkdir(path.join(DIST, 'fonts'), { recursive: true })
+  await Promise.all(['fonts', 'sample'].map(name => mkdir(path.join(DIST, name), { recursive: true })))
   // The policy forbids inline styles, so bar lengths are classes.
   const css = `${await readFile('web/style.css', 'utf8')}\n${Array.from({ length: 40 }, (_, i) => `.w${i + 1}{flex-grow:${i + 1}}`).join('')}\n`
   await build({
@@ -94,20 +106,18 @@ export async function buildSite(): Promise<void> {
   const api: Record<string, unknown> = {
     stats: { updated: ledger.updated, commits: corpus.commits, ...stats },
     rules: { commit, programs: corpus.programs, rules },
-    notes: { ...knowledge.all, sigmaOnly: [...sigmaOnly] },
+    notes,
     microsoft: { commit: corpus.commits.microsoft, license: 'MIT, (c) Microsoft Corporation', queries: microsoft },
-    parts,
+    parts: desk.parts,
+    baseline,
+    accuracy: accuracy ?? {},
     index: searchIndex(data),
     navigator: navigator(data),
     kql: {
       commit, translatedBy: 'pySigma with the Kusto backend, Microsoft XDR pipeline',
       rules: queries,
     },
-    behaviors: tracked.map(b => ({
-      id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, program: b.artifact.program, text: b.artifact.raw,
-      outcome: b.verdict.outcome, firstReported: b.firstReported, source: b.reports[0]!.sourceName, reports: b.reports.map(report => report.url), titles: b.reports.map(report => plainTypography(report.title)), techniques: techniquesOf(b),
-      rules: b.verdict.hits.map(rule => ({ id: rule.id, title: rule.title, level: rule.level, author: rule.author, date: rule.date })),
-    })),
+    behaviors: library,
   }
   const json = Object.fromEntries(Object.entries(api).map(([name, value]) => [name, JSON.stringify(value)]))
   const theme = await readFile('web/theme.js', 'utf8')
@@ -126,6 +136,7 @@ export async function buildSite(): Promise<void> {
     ...queryFiles(data).map(file => write(file.path, file.text)),
     write('style.css', css),
     write('theme.js', theme),
+    copyFile('content/proxylogon.jsonl', path.join(DIST, 'sample/proxylogon.jsonl')),
     write('huntdeck-extension.zip', zip(extension)),
     write('feed.xml', feed(briefs, site)),
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`),

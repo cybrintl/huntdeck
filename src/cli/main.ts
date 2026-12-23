@@ -1,7 +1,9 @@
 import { appendFile, readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import { compose, type Brief, type Edition } from '../editorial/compose.ts'
+import { compose, machinesWith, subject, type Brief, type Edition } from '../editorial/compose.ts'
+import { measure } from '../triage/desk.ts'
+import type { Baseline } from '../triage/baseline.ts'
 import { chooseEdition, type PastBrief } from '../editorial/editor.ts'
 import { modelConfig, summarizeReport } from '../editorial/llm.ts'
 import { lintFile, lintProse, plainTypography } from '../editorial/style.ts'
@@ -13,7 +15,7 @@ import { loadTranslations, queriesFor } from '../pipeline/kql.ts'
 import { loadCorpus, syncCorpus } from '../pipeline/corpus.ts'
 import { articleHtml, get, loadSources, plainText } from '../pipeline/feeds.ts'
 import { cleanTitle, ingest } from '../pipeline/ingest.ts'
-import { loadKnowledge } from '../pipeline/knowledge.ts'
+import { loadKnowledge, loadParts } from '../pipeline/knowledge.ts'
 import { buildBehaviours, engineVersion, summarize, updateLedger } from '../pipeline/ledger.ts'
 import { publishSummary, syndicate, type Site } from '../pipeline/publish.ts'
 import { parseReport } from '../pipeline/report.ts'
@@ -29,7 +31,14 @@ const HELP = `huntdeck <command>
   prune                     Apply the current extraction filters to stored reports
   daily [--date d] [--force]  Update the ledger and write today's brief
   publish                   Send the newest brief to the configured platforms
+  triage <file | ->         Answer an alert: a command, event text, JSON or a CSV export
+      --json                Machine-readable output. Exit code 3 means serious
+      --parent <program>    The program that started the command
+  serve [--port n] [--host a]  Run the site and the API on your own computer
   site                      Build the static site into dist/
+  article <program>         Write an article that compares a program on clean machines and in attacks
+  measure                   Measure how often the answers are right, and fail if they got worse
+  baseline <directory>      Rebuild the picture of normal Windows from process logs
   lint                      Check briefs and notes against the house style
 `
 
@@ -37,7 +46,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     json: { type: 'boolean' }, force: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
-    pages: { type: 'string' }, date: { type: 'string' },
+    pages: { type: 'string' }, date: { type: 'string' }, parent: { type: 'string' }, port: { type: 'string' }, host: { type: 'string' },
   },
 })
 
@@ -99,10 +108,11 @@ async function prune(): Promise<void> {
   console.log(`${removed} artifacts removed, ${dropped} reports dropped`)
 }
 
-async function daily(): Promise<void> {
+async function daily(program?: string): Promise<void> {
   const today = values.date ?? new Date().toISOString().slice(0, 10)
-  const [corpus, allReports, knowledge, site, ledger, briefs, translations] = await Promise.all([
-    loadCorpus(), loadReports(), loadKnowledge(), loadSite(), loadLedger(), loadBriefs(), loadTranslations(),
+  const [corpus, allReports, knowledge, site, ledger, briefs, translations, notes, baseline] = await Promise.all([
+    loadCorpus(), loadReports(), loadKnowledge(), loadSite(), loadLedger(), loadBriefs(), loadTranslations(), loadParts(),
+    readFile('data/baseline.json', 'utf8').then(text => JSON.parse(text) as Baseline),
   ])
   const reports = allReports.filter(report => report.published <= today)
   const engine = new Engine(corpus.rules)
@@ -112,18 +122,20 @@ async function daily(): Promise<void> {
   const stats = summarize(behaviours.values(), reports, corpus.rules.length)
   console.log(`ledger: ${stats.behaviours} behaviors, ${JSON.stringify(stats.outcomes)}, ${transitions.length} changed`)
 
-  if (briefs.some(brief => brief.date === today) && !values.force) { console.log(`brief for ${today} exists`); return }
+  if (briefs.some(brief => brief.date === today) && !values.force && !program) { console.log(`brief for ${today} exists`); return }
   const past: PastBrief[] = briefs.filter(brief => brief.date < today)
-  const context = { date: today, site, rules: corpus.rules.length, sigmaCommit: corpus.commits.sigma!, knowledge, kql: new Set(Object.keys(queriesFor(corpus.rules, translations))) }
+  const context = { date: today, site, rules: corpus.rules.length, sigmaCommit: corpus.commits.sigma!, knowledge, kql: new Set(Object.keys(queriesFor(corpus.rules, translations))),
+    baseline, parts: measure(notes, [...behaviours.values()].filter(b => b.verdict.outcome !== 'routine').map(b => ({ kind: b.artifact.kind, text: b.artifact.raw, reports: b.reports.map(report => report.id) })), baseline) }
+  const known = new Set(Object.entries(baseline.programs).filter(([name, usage]) => usage.starts >= 10 && machinesWith(baseline, name) >= 3).map(([name]) => `${name}.exe`))
   let edition: Edition | null = null
   let brief: Brief | undefined
   // A rejected brief is reported and skipped, so one bad subject cannot block the days after it.
   for (let attempt = 0; attempt < 4 && !brief; attempt++) {
-    edition = chooseEdition({ today, reports, behaviours, transitions: attempt ? [] : transitions, past, rules: corpus.rules.length })
+    edition = program ? { type: 'normal', program: `${program}.exe`, behaviours: [...behaviours.values()].filter(b => b.artifact.program === `${program}.exe`) } : chooseEdition({ today, reports, behaviours, transitions: attempt ? [] : transitions, past, rules: corpus.rules.length, known })
     if (!edition) break
     if ('report' in edition) edition.summary = await summary(edition)
     const draft = compose(edition, context)
-    const title = 'report' in edition ? draft.title.replace(plainTypography(edition.report.title), 'this report') : draft.title
+    const title = 'report' in edition ? draft.title.replace(subject(plainTypography(edition.report.title)), 'this report') : draft.title
     const problems = lintProse(`${title}.\n\n${draft.description}\n\n${draft.body}`)
     if (!problems.length) { brief = draft; break }
     console.log(`::warning::brief rejected by house style: ${draft.title}: ${problems.map(p => `${p.rule}: ${p.excerpt}`).join('; ')}`)
@@ -170,7 +182,7 @@ async function lint(): Promise<void> {
     ...(await readdir('content/briefs').catch(() => [])).map(file => path.join('content/briefs', file)),
     ...(await readdir('knowledge')).filter(file => file.endsWith('.yml')).map(file => path.join('knowledge', file)),
     ...(await readdir('content/pages')).map(file => path.join('content/pages', file)),
-    'README.md', 'CONTRIBUTING.md', 'docs/OPERATIONS.md', 'docs/ATTRIBUTION.md',
+    'README.md', 'CONTRIBUTING.md', 'docs/OPERATIONS.md', 'docs/ATTRIBUTION.md', 'SECURITY.md', 'CHANGELOG.md',
   ]
   let failed = 0
   for (const file of files) {
@@ -191,8 +203,13 @@ try {
     case 'ingest': await runIngest(); break
     case 'prune': await prune(); break
     case 'daily': await daily(); break
+    case 'article': if (!target) throw new Error('article needs a program, for example schtasks'); await daily(target); break
     case 'publish': await publish(); break
     case 'site': await (await import('../site/build.ts')).buildSite(); break
+    case 'triage': await (await import('./serve.ts')).triageCommand(target, { json: Boolean(values.json), parent: values.parent ?? '' }); break
+    case 'serve': await (await import('./serve.ts')).serve(Number(values.port ?? process.env.PORT ?? 8080), values.host ?? '127.0.0.1'); break
+    case 'measure': await (await import('./measure.ts')).measureAccuracy(); break
+    case 'baseline': if (!target) throw new Error('baseline needs a directory'); await (await import('./measure.ts')).writeBaseline(target); break
     case 'lint': await lint(); break
     default: console.log(HELP); if (command && !values.help) process.exitCode = 1
   }

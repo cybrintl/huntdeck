@@ -8,16 +8,26 @@ HuntDeck answers one question about each published threat report: if the command
 
 - **Real attacks.** The command is compared with every command in the library. Names, addresses and random strings are ignored. Shared words count more when they are rare, so `-urlcache` weighs more than `/c`. Commands with encoded text are never called the same, only similar.
 - **Rules.** All public Sigma rules are evaluated. If you name the parent program, rules that look at it are decided as well.
-- **Notes.** [One file](https://github.com/cybrintl/huntdeck/blob/main/knowledge/parts.yml) explains command options and marks the ones that are rare in normal use. These marks are judgment, not measurement.
+- **Notes.** [One file](https://github.com/cybrintl/huntdeck/blob/main/knowledge/parts.yml) explains command options and marks the ones that are rare in normal use. A mark is dropped when at least two clean machines use the option too. Next to each note you see both counts.
+- **Clean machines.** Process logs of seven Windows machines show which commands, folders, options and parent programs are ordinary. The logs come from [evtx-baseline](https://github.com/NextronSystems/evtx-baseline), a collection made to find false alarms in detection rules.
 
 The answer is "serious" in any of these cases:
 
+- A program that belongs to Windows runs from a folder where it never is.
 - A high-severity rule matches.
 - The same command is known from an attack, and a rule or a rare option supports that.
 - A program such as Word or a web server started it, and a rule or a rare option supports that.
 - Three or more rare options come together, or two in a command that resembles a real attack.
 
-A single weak sign gives "check this". A match with a real attack does not prove an attack, because attackers use ordinary tools too.
+A command that clean machines run too is called normal, unless attackers ran the same one or there are strong signs against it. A single weak sign gives "check this". Attackers use ordinary tools too, so a match with a real attack does not prove one.
+
+The [accuracy page](https://cybrintl.github.io/huntdeck/accuracy/) shows how often these answers are right.
+
+## How a whole log is answered
+
+If you open an export with several events, each one is answered as above. Process IDs connect a program to the one that started it. The page then shows the parts that stand out, how they came to run and what they started, and folds away the rest. Without process IDs the steps are listed by time.
+
+A log that shows nothing is not proof of a clean computer. Code that runs inside a program that is already open leaves no process event.
 
 ## From report to artifact
 
@@ -106,9 +116,9 @@ They do not change the result, which is about Sigma. Most of them are hunting qu
 
 The reader is checked against the converted Sigma rules. For every rule, the KQL and the Sigma version have to match the same commands in the library. They differ only for the rules with a wildcard, described above.
 
-## Who writes the briefs
+## Who writes the blog
 
-Software does. A program picks the subject, computes the verdicts and assembles the text from sentences and notes kept in the repository. A language model may draft one section, the summary of the source report. That draft is rejected if it contains a name, number or file that the source does not, or if it copies ten words in a row. When it is used, the brief says so.
+Software does. A program picks the subject, counts what the sources say, computes the verdicts and assembles the text from sentences and notes kept in the repository. A language model may draft one section, the summary of the source report. That draft is rejected if it contains a name, number or file that the source does not, or if it copies ten words in a row. When it is used, the brief says so.
 
 No query, rule or verdict comes from a model.
 
