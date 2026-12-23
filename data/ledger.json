@@ -5,7 +5,7 @@
   "elastic": "5a9074b8d2efefff8203686d58687460509ea5f0",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
   "hearth": "76a97deda65e483e3cf381825dc776bcd854cc0c",
-  "microsoft": "6dcbed35de9016b236005c67163ccfab4ef74116"
+  "microsoft": "1197ac863c4817cbce8a0ba34d2fbe64cfcc0638"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {
@@ -10047,5 +10047,5 @@
    "history": []
   }
  },
- "engine": "f5cf90f06812"
+ "engine": "6c33af863f0a"
 }
