@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "commits": {
-  "sigma": "f76bd016a2a63de3c87ac88324b4a875ae137435",
-  "elastic": "b7ce16ae68274ec093effcc7b041e7c8d92090f5",
+  "sigma": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+  "elastic": "5a9074b8d2efefff8203686d58687460509ea5f0",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
   "hearth": "76a97deda65e483e3cf381825dc776bcd854cc0c",
-  "microsoft": "d885cb5b50f9bdaba894d14ba5d82ea9da544ead"
+  "microsoft": "6dcbed35de9016b236005c67163ccfab4ef74116"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {
@@ -9128,10 +9128,22 @@
    "since": "2026-12-22",
    "history": []
   },
+  "registry:hklm\\system\\currentcontrolset\\control\\featuremanagement\\overrides\\8": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2026-12-23",
+   "history": []
+  },
   "registry:hklm\\system\\currentcontrolset\\control\\lsa": {
    "firstReported": "2025-05-27",
    "outcome": "depends",
    "since": "2026-12-22",
+   "history": []
+  },
+  "registry:hklm\\system\\currentcontrolset\\control\\lsa\\kerberos\\parameters": {
+   "firstReported": "2026-12-22",
+   "outcome": "depends",
+   "since": "2026-12-23",
    "history": []
   },
   "registry:hklm\\system\\currentcontrolset\\control\\networkprovider\\order": {
@@ -10035,5 +10047,5 @@
    "history": []
   }
  },
- "engine": "dc2b0f08c73a"
+ "engine": "f5cf90f06812"
 }

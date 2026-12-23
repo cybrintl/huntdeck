@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-22-huntress-global-kerberos-spn-in-server-2028-krbdsvc-explained",
+ "source": "huntress",
+ "sourceName": "Huntress",
+ "title": "Global Kerberos SPN in Server 2028: krbdsvc Explained",
+ "url": "https://www.huntress.com/blog/global-kerberos-spn-krbdsvc",
+ "published": "2026-12-22",
+ "summary": "Windows Server 2028 previews add krbdsvc, a new Kerberos service account. I turned the feature on, forged a ticket, and show what to watch for.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\Kerberos\\Parameters",
+   "section": "Pulling the Flag Out of the DLL"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8",
+   "section": "Pulling the Flag Out of the DLL"
+  }
+ ]
+}
