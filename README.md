@@ -1,16 +1,27 @@
 # HuntDeck
 
-You have an alert with a command line. Is it an attack, and what do you check next?
+You have an alert with a command line. Is it an attack, or just Windows being Windows?
 
-Paste it into HuntDeck. You see what each part does, which real attacks used the same or a similar command, which public rules match, and a short list of things to check. Copy the note into your ticket. It runs in your browser, needs no account and sends nothing anywhere.
+Paste it into HuntDeck. It knows both sides: what attackers ran in more than 330 published break-ins, and what clean Windows machines run all day. You see what each part does, how common it is, which public rules match and what to check next. Copy the note into your ticket. It runs in your browser, needs no account and sends nothing anywhere.
 
-[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Check an alert](https://cybrintl.github.io/huntdeck/triage/) | [Browser extension](https://cybrintl.github.io/huntdeck/connect/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
+[Site](https://cybrintl.github.io/huntdeck/) | [Blog](https://cybrintl.github.io/huntdeck/briefs/) | [Check an alert](https://cybrintl.github.io/huntdeck/triage/) | [Browser extension](https://cybrintl.github.io/huntdeck/connect/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
 
 ![HuntDeck explains a certutil download: what each part does, what to check next and which real attacks used it](docs/screenshot.png)
 
+## How often is it right?
+
+| Tested on | Result |
+| --- | --- |
+| 2,388 commands from seven clean Windows machines, each judged without its own data | 77% recognized as normal, 0.08% called serious by mistake |
+| 1,151 attacker commands from published reports, each judged without its own reports | 81% flagged, 0.3% called normal by mistake |
+| 113 recorded attack simulations, whole logs | 67% flagged. In many of the others the attack leaves no process event |
+
+These numbers are from December 23, 2026. The current ones, with their limits, are on the [accuracy page](https://cybrintl.github.io/huntdeck/accuracy/). CI measures them on every change.
+
 ## For people who answer alerts
 
-- **Check an alert.** Paste a command, an event or alert JSON. The answer comes from 1,600+ attacker commands, 2,300+ public Sigma rules and Microsoft's own KQL, added up by fixed rules. No AI model is involved.
+- **Open the hour around the alert.** Drop a CSV or JSON export on the page. You get a process tree with the ordinary parts folded away, and one note for the ticket.
+- **Check an alert.** Paste a command, an event or alert JSON. The answer comes from clean machines, 1,600+ attacker commands, 2,300+ public Sigma rules and Microsoft's own KQL, added up by fixed rules. No AI model is involved.
 - **Right-click in your SIEM.** A [browser extension](extension/background.js) with one permission opens the selected command. Splunk and Elastic can link to it directly.
 - **Remember decisions.** Mark an alert as normal and say why. The reason appears the next time the same program runs the same command. Share the file with your team.
 
@@ -27,6 +38,17 @@ Paste it into HuntDeck. You see what each part does, which real attacks used the
 - **See rules per ATT&CK technique,** with a layer for ATT&CK Navigator.
 - **Keep a hunt list** with notes, and export it as Markdown or CSV.
 - **Decode** commands, extract and defang indicators, convert timestamps.
+
+## Run it yourself
+
+The [release](https://github.com/cybrintl/huntdeck/releases/latest) needs Node 22, no installation and no internet connection:
+
+```sh
+node huntdeck.mjs serve                          # the site and POST /api/triage on 127.0.0.1:8080
+node huntdeck.mjs triage --json export.csv       # for scripts. Exit code 3 means serious
+```
+
+There is also a container image, `ghcr.io/cybrintl/huntdeck`. The [connect page](https://cybrintl.github.io/huntdeck/connect/) describes the API, and [SECURITY.md](SECURITY.md) says what is protected and what is not.
 
 ## From the command line
 
@@ -67,7 +89,7 @@ The rest are everyday commands, depend on detail the report leaves out, or are c
 4. Looks up Elastic, Splunk, Microsoft Sentinel and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
 5. Translates the Sigma rules to KQL for Microsoft Defender XDR with [pySigma](https://github.com/SigmaHQ/pySigma), a rule-based converter. Each evidence page shows the KQL of the rules that fire, or of the nearest one with a note that it has the same gap.
 6. Updates a ledger in Git, so the day a gap closes is on record.
-7. Writes one brief, if there is something to say, and publishes the site.
+7. Writes one article for the [blog](https://cybrintl.github.io/huntdeck/briefs/), if there is something to say, and publishes the site.
 
 It runs on GitHub Actions and GitHub Pages. There is no server, database or paid service.
 
@@ -102,6 +124,10 @@ npm test && npm run lint:prose && npm run build
 | Command | Purpose |
 | --- | --- |
 | `check` | Test one report or a list of commands |
+| `triage` | Answer an alert or a whole export. `--json` for scripts |
+| `serve` | Run the site and the API locally |
+| `measure` | Measure the accuracy, and fail if it got worse |
+| `article schtasks` | Write a comparison of one program for the blog |
 | `corpus` | Download and compile the rule repositories |
 | `ingest --pages 10` | Read the feeds, going back through archives where the feed allows it |
 | `daily` | Update the ledger and write the brief |

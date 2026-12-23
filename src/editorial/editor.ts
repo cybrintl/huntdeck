@@ -6,12 +6,14 @@ export interface PastBrief { date: string; type: Edition['type']; reports: strin
 
 const FRESH_DAYS = 10
 const PROGRAM_REST_DAYS = 90
+const NORMAL_REST_DAYS = 240
+const TUESDAY = 2
 const FRIDAY = 5
 
 /**
  * Chooses what is worth a reader's time today, or nothing. In order: a gap
- * that closed, the Friday count, a fresh report, an older report, a program
- * seen in several reports. There is no filler edition.
+ * that closed, the Friday count, the Tuesday comparison with clean machines, a
+ * fresh report, an older report, a program seen in several reports. There is no filler edition.
  */
 export function chooseEdition(input: {
   today: string
@@ -20,8 +22,10 @@ export function chooseEdition(input: {
   transitions: readonly Transition[]
   past: readonly PastBrief[]
   rules: number
+  /** Programs that enough clean machines ran to say what is normal. */
+  known?: ReadonlySet<string>
 }): Edition | null {
-  const { today, reports, behaviours, transitions, past, rules } = input
+  const { today, reports, behaviours, transitions, past, rules, known } = input
   const all = [...behaviours.values()].filter(b => isTracked(b.artifact))
 
   const closed = transitions.filter(t => t.to === 'fires').map(t => behaviours.get(t.key)!)
@@ -40,6 +44,9 @@ export function chooseEdition(input: {
       busiest: [...programs].filter(([, total]) => total > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
     }
   }
+
+  const comparison = compareProgram(all, known, past, today)
+  if (comparison && new Date(`${today}T00:00:00Z`).getUTCDay() === TUESDAY && !past.some(brief => brief.type === 'normal' && daysBetween(brief.date, today) < 6)) return comparison
 
   // One command and no technique or CVE is usually advice, not an intrusion.
   const used = new Set(past.flatMap(brief => brief.reports))
@@ -60,6 +67,8 @@ export function chooseEdition(input: {
     .sort((a, b) => b.score - a.score || b.report.published.localeCompare(a.report.published))[0]
   if (older) return { type: 'backlog', report: older.report, behaviours: older.own }
 
+  if (comparison) return comparison
+
   const resting = new Set(past.filter(brief => brief.type === 'program' && daysBetween(brief.date, today) < PROGRAM_REST_DAYS)
     .flatMap(brief => brief.programs))
   const byProgram = Map.groupBy(all.filter(b => b.artifact.program), b => b.artifact.program!)
@@ -67,4 +76,15 @@ export function chooseEdition(input: {
     .filter(([name, items]) => !resting.has(name) && items.length >= 3 && new Set(items.flatMap(b => b.reports)).size >= 2)
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))[0]
   return program ? { type: 'program', program: program[0], behaviours: program[1] } : null
+}
+
+/** The program with the most reports that has not had its article yet. */
+function compareProgram(all: readonly Behaviour[], known: ReadonlySet<string> | undefined, past: readonly PastBrief[], today: string): Edition | null {
+  if (!known) return null
+  const resting = new Set(past.filter(brief => brief.type === 'normal' && daysBetween(brief.date, today) < NORMAL_REST_DAYS).flatMap(brief => brief.programs))
+  const [best] = [...Map.groupBy(all.filter(b => b.artifact.kind === 'command' && b.artifact.program && b.verdict.outcome !== 'routine'), b => b.artifact.program!)]
+    .map(([program, items]) => ({ program, items, reports: new Set(items.flatMap(b => b.reports)).size }))
+    .filter(({ program, reports }) => known.has(program) && !resting.has(program) && reports >= 5)
+    .sort((a, b) => b.reports - a.reports || a.program.localeCompare(b.program))
+  return best ? { type: 'normal', program: best.program, behaviours: best.items } : null
 }

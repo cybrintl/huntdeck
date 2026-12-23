@@ -44,6 +44,20 @@ To read each brief first, leave `DEVTO_API_KEY` unset and post by hand from the 
 
 The workflow runs at 05:23 and 11:47 UTC. GitHub can delay or drop scheduled runs, so the second one is a spare. It refreshes the data and writes a brief only if there is none for the day.
 
+## Articles
+
+The schedule picks one subject a day. On Tuesdays it compares one program on clean machines and in break-ins, on Fridays it counts the open gaps, and on other days it takes a report. To write a comparison yourself, run `npm run huntdeck -- article rundll32`.
+
+The byline comes from `config/site.json`. Set `author.name` and `author.url` to the name and profile that you want readers to see.
+
+## Accuracy
+
+`npm run measure` needs a finished build. It writes `data/accuracy.json`, which the accuracy page shows, and fails when a number passes a limit in `src/cli/measure.ts`. To rebuild the picture of normal from other logs, put one JSON Lines file for each machine in a folder and run `npm run huntdeck -- baseline <folder>`. Each line needs `id` 1, `CommandLine`, `Image` and `ParentImage`.
+
+## Release
+
+Change the version in `package.json`, add a section to `CHANGELOG.md`, merge, and run the Release workflow. It publishes a zip and a container image. The first image is private until you change its visibility in the package settings on GitHub.
+
 ## When a run fails
 
 | Symptom | Cause |

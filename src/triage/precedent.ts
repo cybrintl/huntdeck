@@ -44,7 +44,7 @@ export class Precedents {
   private worth(word: string, program: string): number { return (this.rarity.get(word) ?? this.top) * (word === program ? PROGRAM_SHARE : 1) }
   private weigh(all: Iterable<string>, program: string): number { let sum = 0; for (const word of all) sum += this.worth(word, program); return sum }
 
-  find(raw: string, program = '', limit = 3): Match[] {
+  find(raw: string, program: string | undefined = '', limit = 3): Match[] {
     const same = PAYLOAD.test(raw) ? undefined : this.shapes.get(shape(raw))
     const own = words(raw)
     const name = clean(program.toLowerCase())

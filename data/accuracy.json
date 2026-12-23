@@ -1,0 +1,86 @@
+{
+ "measured": "2026-12-23",
+ "machines": [
+  {
+   "name": "win10-client",
+   "counts": {
+    "serious": 0,
+    "check": 27,
+    "unknown": 56,
+    "normal": 309
+   }
+  },
+  {
+   "name": "win11-client-2023",
+   "counts": {
+    "serious": 1,
+    "check": 16,
+    "unknown": 202,
+    "normal": 148
+   }
+  },
+  {
+   "name": "win11-client",
+   "counts": {
+    "serious": 0,
+    "check": 18,
+    "unknown": 36,
+    "normal": 284
+   }
+  },
+  {
+   "name": "win2022-0-20348-azure",
+   "counts": {
+    "serious": 0,
+    "check": 12,
+    "unknown": 131,
+    "normal": 287
+   }
+  },
+  {
+   "name": "win2022-ad",
+   "counts": {
+    "serious": 0,
+    "check": 1,
+    "unknown": 13,
+    "normal": 550
+   }
+  },
+  {
+   "name": "win2022-evtx",
+   "counts": {
+    "serious": 1,
+    "check": 1,
+    "unknown": 3,
+    "normal": 228
+   }
+  },
+  {
+   "name": "win7-x86",
+   "counts": {
+    "serious": 0,
+    "check": 6,
+    "unknown": 22,
+    "normal": 36
+   }
+  }
+ ],
+ "normal": {
+  "serious": 2,
+  "check": 81,
+  "unknown": 463,
+  "normal": 1842
+ },
+ "attacks": {
+  "serious": 422,
+  "check": 506,
+  "unknown": 220,
+  "normal": 3
+ },
+ "recordings": {
+  "serious": 59,
+  "check": 17,
+  "unknown": 26,
+  "normal": 11
+ }
+}

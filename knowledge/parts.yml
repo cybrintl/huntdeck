@@ -142,3 +142,7 @@
 - { in: 'xattr', match: 'com\.apple\.quarantine|\s-\w*c\w*', text: 'Removes the mark that makes macOS check a downloaded file.', odd: true, ask: 'Where did the file come from?' }
 - { in: 'setenforce', match: '\b0\b', text: 'Switches off a Linux protection.', odd: true }
 - { in: 'iptables', match: '\s-F\b', text: 'Removes all firewall rules.', odd: true }
+
+# Hidden code
+- { in: 'powershell|pwsh|cmd', match: '\.Substring\s*\(|\[char\]\s*\d|-join\s*[(\[]|\$\w+\[\(?-?\d+', text: 'Puts a word together from pieces, so that the real command is not visible.', odd: true, ask: 'What does the script do once it is put together? PowerShell event 4104 may show it.' }
+- { in: 'powershell|pwsh', match: '\bReflection\.Assembly\b|\bVirtualAlloc\b|\bDllImport\b', text: 'Loads program code straight into memory.', odd: true, ask: 'Which code was loaded? PowerShell event 4104 may show it.' }
