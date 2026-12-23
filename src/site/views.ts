@@ -194,7 +194,8 @@ ${report.cves.length ? `<h2>Vulnerabilities mentioned</h2><p>${report.cves.slice
 const addAll = (items: Behaviour[], text: string): string =>
   (items.length ? `<button type="button" class="primary" data-add="${escape(JSON.stringify(items.map(savedItem)))}">${icon('plus')}<span>${text}</span></button>` : '')
 
-export const slug = (name: string): string => name.toLowerCase().replace(/\.exe$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** `curl.exe` and the Unix `curl` are different programs, so they get different pages. */
+export const slug = (name: string): string => (/\.\w{2,4}$/.test(name) ? name : `${name}-unix`).toLowerCase().replace(/\.exe$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export interface ProgramEntry { name: string; note?: ProgramNote | undefined; items: Behaviour[] }
 
@@ -228,7 +229,7 @@ function programPages(data: SiteData): Page[] {
       path: `programs/${slug(name)}/`, title: `${name}: how attackers use it`,
       description: note ? note.odd.slice(0, 155) : `${items.length} attacker commands that use ${name}.`,
       body: `<p class="crumbs"><a href="{root}programs/">Attacker tools</a> / ${escape(name)}</p>
-${heading(escape(name), `Attackers ran it in ${items.length} of the commands collected here.`)}${split(items)}
+${heading(escape(name), `Attackers ran it in ${items.length} of the commands collected here${/\.\w{2,4}$/.test(name) ? '' : ', on Linux or macOS'}.`)}${split(items)}
 ${note ? `<div class="card">${hunting(note, data.knowledge.telemetry(items[0]!.artifact))}<p>${link(note.ref, 'Program documentation')}</p></div>` : ''}
 <h2>Commands attackers ran</h2>${commandList(items.slice(0, 40))}
 ${items.length > 40 ? `<p><a class="more-link" href="{root}behaviors/?q=${encodeURIComponent(name.replace(/\.exe$/, ''))}">Search all of them${icon('arrow')}</a></p>` : ''}
