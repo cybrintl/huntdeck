@@ -1,14 +1,22 @@
 # HuntDeck
 
-Threat reports publish the commands attackers ran. HuntDeck tests each one against 2,300+ public Sigma detection rules and shows which ones no rule catches. Those are worth a hunt.
+You have an alert with a command line. Is it an attack, and what do you check next?
 
-[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Check a command](https://cybrintl.github.io/huntdeck/check/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
+Paste it into HuntDeck. You see what each part does, which real attacks used the same or a similar command, which public rules match, and a short list of things to check. Copy the note into your ticket. It runs in your browser, needs no account and sends nothing anywhere.
 
-![The checker shows that no public rule matches a command that disables a Microsoft Defender driver, which rule came closest and how to hunt for it](docs/screenshot.png)
+[Site](https://cybrintl.github.io/huntdeck/) | [Daily briefs](https://cybrintl.github.io/huntdeck/briefs/) | [Check an alert](https://cybrintl.github.io/huntdeck/triage/) | [Browser extension](https://cybrintl.github.io/huntdeck/connect/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
 
-## What you can do with it
+![HuntDeck explains a certutil download: what each part does, what to check next and which real attacks used it](docs/screenshot.png)
 
-- **Check a command or a whole report.** Paste it on the site. The rules run in your browser and nothing is sent.
+## For people who answer alerts
+
+- **Check an alert.** Paste a command, an event or alert JSON. The answer comes from 1,600+ attacker commands, 2,300+ public Sigma rules and Microsoft's own KQL, added up by fixed rules. No AI model is involved.
+- **Right-click in your SIEM.** A [browser extension](extension/background.js) with one permission opens the selected command. Splunk and Elastic can link to it directly.
+- **Remember decisions.** Mark an alert as normal and say why. The reason appears the next time the same program runs the same command. Share the file with your team.
+
+## For hunters and rule writers
+
+- **Test a command or a whole report against public rules.** Paste it on the site. The rules run in your browser and nothing is sent.
 - **Check your logs.** Open a CSV or JSON export from Defender, Sysmon, Security 4688, Splunk or Elastic. You see which commands match a public rule or a real attack, and which are rare. The file stays on your computer.
 - **Check your rules.** Test your own KQL queries or Sigma files against 1,600+ attacker commands and see which public rules would add the most.
 - **Check your logging.** Tick the logs you collect and see what stays invisible.

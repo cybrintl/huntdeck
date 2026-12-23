@@ -198,3 +198,23 @@ aside h2 { font-size: 1rem; margin: 1.5rem 0 .25rem } aside .advice { grid-templ
 .formats pre { max-height: 22rem; overflow: auto } .formats .meta { align-self: center; margin: 0 }
 .actions + .rules, .actions + #results { margin-top: .75rem } .actions #shown { margin: 0; align-self: center }
 .near .links li:last-child { border-bottom: 0; padding-bottom: 0 }
+
+/* Triage */
+.parent { display: flex; align-items: center; gap: .75rem; padding: .25rem 1rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: .9375rem } .parent span { white-space: nowrap }
+.parent input { flex: 1; min-width: 0; border: 0; background: none; padding: .5rem 0; outline: 0; font: 400 .9375rem var(--mono); color: var(--ink) }
+.triage { border-top: 4px solid var(--tone); padding: 1.5rem } .triage h3 { margin-top: 1.5rem }
+.t-serious { --tone: var(--silent); --tint: var(--silent-wash) } .t-check { --tone: var(--depends); --tint: var(--depends-wash) } .t-normal { --tone: var(--fires); --tint: var(--fires-wash) } .t-unknown { --tone: var(--routine); --tint: var(--routine-wash) }
+.triage header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem } .triage header h2 { margin: .25rem 0 .5rem; font-size: 1.5rem } .triage header ul { margin: 0; padding-left: 1.125rem }
+.mark { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--tone); font-size: 1.5rem; font-weight: 800; line-height: 1 }
+.triage-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 2.5rem }
+.parts { margin: 0 } .parts > div { padding: .5rem 0 .5rem .875rem; border-left: 3px solid var(--rule); margin-bottom: .5rem } .parts > .odd { border-color: var(--tone) } .parts dt { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; overflow-wrap: anywhere } .parts dd { margin: .125rem 0 0 }
+.tag.rare { color: var(--silent); background: var(--silent-wash) }
+.todo { list-style: none; padding: 0; margin: 0 } .todo label { display: flex; gap: .625rem; align-items: flex-start; padding: .375rem 0 } .todo input { margin: .3rem 0 0; flex: none; width: 1rem; height: 1rem; accent-color: var(--accent) } .todo input:checked + span { color: var(--soft); text-decoration: line-through }
+.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .25rem 1rem; padding: .75rem 0; border-top: 1px solid var(--rule) } .seen p { margin: 0 } .seen code { font-size: .8125rem; overflow-wrap: anywhere } .seen .tag { justify-self: start; align-self: start }
+.decided { border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1rem; background: var(--fires-wash) } .decided.bad { background: var(--silent-wash) } .decided p { margin: .25rem 0 0 }
+.decide { display: flex; gap: .75rem; align-items: flex-end; margin-top: 1rem } .decide label { flex: 1; font-weight: 600; font-size: .9375rem } .decide input { width: 100%; margin-top: .25rem } [data-decide][aria-pressed=true] { border-color: var(--accent); background: var(--wash) }
+.memory li { display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem } .memory li > div:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere } .memory .decided { padding: .375rem .75rem; margin: 0 0 .375rem }
+.strip { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; margin-top: 2.5rem; background: var(--wash) } .strip h2 { margin: 0 0 .25rem } .strip p { margin: 0; max-width: 44rem }
+.button { flex: none; background: var(--accent); color: var(--on-accent); border-radius: 8px; padding: .5rem 1.25rem; font-weight: 650; text-decoration: none }
+.role { margin: 0 } .role h3 { margin-top: 0; font-size: 1.125rem } .role p { color: var(--soft) } .role ul { list-style: none; padding: 0; margin: 0 } .role li a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4375rem 0; border-top: 1px solid var(--rule); text-decoration: none; font-weight: 550 } .role .icon { width: 1rem; height: 1rem }
+@media (max-width: 48rem) { .triage-grid { grid-template-columns: minmax(0, 1fr) } .triage { padding: 1.125rem } .seen li { grid-template-columns: minmax(0, 1fr) } .strip, .decide { flex-direction: column; align-items: stretch } .button { text-align: center } }

@@ -1,7 +1,7 @@
 {
   "name": "huntdeck",
   "version": "1.0.0",
-  "description": "Replays the tradecraft published in threat reports against public Sigma rules and shows hunters what nothing fires on.",
+  "description": "Checks a command from a security alert against real attacks and public detection rules, in the browser.",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,

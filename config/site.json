@@ -3,5 +3,5 @@
   "url": "https://cybrintl.github.io/huntdeck",
   "repository": "https://github.com/cybrintl/huntdeck",
   "author": { "name": "cybrintl", "url": "https://github.com/cybrintl" },
-  "tagline": "See which attacks public detection rules miss"
+  "tagline": "Is this command an attack?"
 }

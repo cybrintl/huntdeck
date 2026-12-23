@@ -2,6 +2,23 @@
 
 HuntDeck answers one question about each published threat report: if the commands and registry changes in it happened on a monitored host, which public Sigma rules would fire? If you are new here, start with the [guide](https://cybrintl.github.io/huntdeck/guide/).
 
+## How an alert is answered
+
+[Check an alert](https://cybrintl.github.io/huntdeck/triage/) adds up evidence with fixed rules. No AI model is involved.
+
+- **Real attacks.** The command is compared with every command in the library. Names, addresses and random strings are ignored. Shared words count more when they are rare, so `-urlcache` weighs more than `/c`. Commands with encoded text are never called the same, only similar.
+- **Rules.** All public Sigma rules are evaluated. If you name the parent program, rules that look at it are decided as well.
+- **Notes.** [One file](https://github.com/cybrintl/huntdeck/blob/main/knowledge/parts.yml) explains command options and marks the ones that are rare in normal use. These marks are judgment, not measurement.
+
+The answer is "serious" in any of these cases:
+
+- A high-severity rule matches.
+- The same command is known from an attack, and a rule or a rare option supports that.
+- A program such as Word or a web server started it, and a rule or a rare option supports that.
+- Three or more rare options come together, or two in a command that resembles a real attack.
+
+A single weak sign gives "check this". A match with a real attack does not prove an attack, because attackers use ordinary tools too.
+
 ## From report to artifact
 
 The pipeline reads a fixed list of vendor and research feeds once a day. It parses each article and keeps command lines, PowerShell statements, registry paths and named pipes that appear as code, in tables or in running text. File paths are kept for reference only.
