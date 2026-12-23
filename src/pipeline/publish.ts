@@ -60,6 +60,8 @@ export async function syndicate(brief: StoredBrief, site: Site, env = process.en
   const results: PublishResult[] = []
   for (const [target, secret, send] of targets) {
     if (!secret) { results.push({ target, status: 'skipped', detail: 'no credential configured' }); continue }
+    // dev.to can be asked what is already there. Medium cannot.
+    if (target === 'Medium' && env.NEW_BRIEF === 'false') { results.push({ target, status: 'exists', detail: 'sent by an earlier run today' }); continue }
     try { results.push(await send(brief, site, secret, request)) } catch (error) {
       results.push({ target, status: 'failed', detail: (error as Error).message })
     }

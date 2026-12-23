@@ -283,7 +283,7 @@ function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, contex
 
   const replayed = pick(`${context.date}r`, [
     `HuntDeck found ${count(n)} ${plural(n, 'behavior')} in it that can be tested, and replayed ${n === 1 ? 'it' : 'them'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
-    `It quotes ${count(n)} ${plural(n, 'command, script or registry change', 'commands, scripts and registry changes')}. HuntDeck replayed ${n === 1 ? 'it' : 'each one'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
+    `It quotes ${count(n)} ${plural(n, 'command, script or registry path', 'commands, scripts and registry paths')}. HuntDeck replayed ${n === 1 ? 'it' : 'each one'} against ${context.rules.toLocaleString('en-US')} public Sigma rules.`,
   ])
   const published = `${report.sourceName} published [${linkText(title)}](${report.url}) on ${longDate(report.published)}.`
   const intro = edition.type === 'report' ? published : `${published} ${pick(`${context.date}b`, [

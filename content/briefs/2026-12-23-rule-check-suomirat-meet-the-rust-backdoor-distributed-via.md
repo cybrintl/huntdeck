@@ -16,7 +16,7 @@ assisted: false
 sigma: 7e5653f48a85fd2e12f79f2ead7451776e49dce0
 ---
 
-Elastic Security Labs published [SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities](https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke) on December 18, 2026. It quotes 13 commands, scripts and registry changes. HuntDeck replayed each one against 2,358 public Sigma rules. Of those, five trigger an alerting rule, three trigger only low-level or hunting rules, one triggers nothing and four depend on detail the report leaves out.
+Elastic Security Labs published [SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities](https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke) on December 18, 2026. It quotes 13 commands, scripts and registry paths. HuntDeck replayed each one against 2,358 public Sigma rules. Of those, five trigger an alerting rule, three trigger only low-level or hunting rules, one triggers nothing and four depend on detail the report leaves out.
 
 ## What was reported
 
@@ -51,7 +51,7 @@ HKCU\Software\Microsoft\IdentityCRL\StoredIdentities
 
 This passes through the public rule set without a match.
 
-**Where to look.** You need registry value writes: Sysmon event 13; Security event 4657, with a SACL on the key; Defender XDR DeviceRegistryEvents. Sysmon records only the keys its configuration includes.
+**Where to look.** You need registry value writes: Sysmon event 13; Security event 4657, with a SACL on the key; Defender XDR DeviceRegistryEvents. Sysmon records only the keys its configuration includes. None of these logs show a key that was only read, so check in the report what the attacker did with it.
 
 ### Active Setup\Installed Components
 

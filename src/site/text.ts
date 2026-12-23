@@ -27,6 +27,9 @@ export const pill = (outcome: Outcome): string => `<span class="pill v-${outcome
 const PATHS = {
   home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
   check: '<path d="M5 7l5 5-5 5M12 17h7"/>',
+  logs: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h2M13 12h2M9 16h6"/>',
+  own: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 8v6M9 11h6"/>',
+  logging: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/>',
   library: '<path d="M5 5h14M5 10h14M5 15h9M5 20h6"/>',
   tools: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
   rules: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>',

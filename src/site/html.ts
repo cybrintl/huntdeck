@@ -45,8 +45,9 @@ export interface Page {
 }
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
-  ['Investigate', [['check/', 'Check a command', 'check'], ['behaviors/', 'Attack library', 'library'], ['programs/', 'Attacker tools', 'tools'], ['rules/', 'Rule finder', 'rules']]],
-  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Toolbox', 'toolbox']]],
+  ['Check', [['check/', 'A command', 'check'], ['logs/', 'My logs', 'logs'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging']]],
+  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library']]],
+  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['rules/', 'Rule finder', 'rules'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
   ['Read', [['briefs/', 'Daily briefs', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
 ]
 
@@ -97,12 +98,12 @@ ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 </header>
 <nav class="side" id="side" aria-label="Main">
 ${item('', 'Home', 'home')}
-${NAV.map(([group, items]) => `<h2>${group}</h2>${items.map(entry => item(...entry)).join('')}`).join('')}
+${NAV.map(([group, items]) => `<h2 id="nav-${group.toLowerCase().replace(' ', '-')}">${group}</h2>${items.map(entry => item(...entry)).join('')}`).join('')}
 </nav>
 <main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
 <footer class="site">
-<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
+<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}compare/">How it compares</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
 <p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
 </footer>
 </main>

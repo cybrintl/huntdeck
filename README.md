@@ -9,6 +9,9 @@ Threat reports publish the commands attackers ran. HuntDeck tests each one again
 ## What you can do with it
 
 - **Check a command or a whole report.** Paste it on the site. The rules run in your browser and nothing is sent.
+- **Check your logs.** Open a CSV or JSON export from Defender, Sysmon, Security 4688, Splunk or Elastic. You see which commands match a public rule or a real attack, and which are rare. The file stays on your computer.
+- **Check your rules.** Test your own Sigma files against 1,600+ attacker commands and see which public rules would add the most.
+- **Check your logging.** Tick the logs you collect and see what stays invisible.
 - **Run a ready-made hunt.** Eleven questions with steps and the real commands to search for.
 - **Browse 1,600+ attacker commands,** each with its result, the closest rule and the reports that mention it.
 - **Look up a program** such as certutil or rundll32: normal use, suspicious use and what attackers ran.
@@ -114,6 +117,8 @@ data/            Reports, seen URLs and the verdict ledger
 Setup for your own copy, including syndication, is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a source, a note or a fix, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Related work
+
+[How HuntDeck compares](https://cybrintl.github.io/huntdeck/compare/) lists other tools and when to choose them.
 
 - [HEARTH](https://github.com/THORCollective/HEARTH) collects hunt hypotheses. HuntDeck links to them where they match.
 - [TI Mindmap HUB](https://ti-mindmap-hub.com) summarizes and structures threat reports.

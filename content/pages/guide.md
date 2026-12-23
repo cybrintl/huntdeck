@@ -21,13 +21,14 @@ HuntDeck answers one question: if an attacker ran this command on your network, 
 | Everyday | No rule matches, and none should. Administrators run it all the time. | Nothing. |
 | Unclear | The report cut the text short. | Read the original report. |
 
-## Five things to try
+## Six things to try
 
 1. **Check a command.** Paste one on the [check page](https://cybrintl.github.io/huntdeck/check/). The text of a whole report works too. Nothing you paste leaves your browser.
-2. **Run a hunt.** Pick one of the [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/), follow the steps and search your logs for the commands on the page.
-3. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://cybrintl.github.io/huntdeck/list/) keeps notes and exports a plan you can put in a ticket.
-4. **Find a rule.** The [rule finder](https://cybrintl.github.io/huntdeck/rules/) searches every public rule and gives you the KQL for Microsoft Defender where a conversion exists.
-5. **Decode something odd.** The [toolbox](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
+2. **Check your logs.** Export a day of process events as CSV or JSON and open it on [Check my logs](https://cybrintl.github.io/huntdeck/logs/). It shows what to look at first. There is a sample if you have no log at hand.
+3. **Check your rules.** [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) tests your Sigma files against real attacks and lists what to add next. [Check my logging](https://cybrintl.github.io/huntdeck/logging/) shows what you could not see at all.
+4. **Run a hunt.** Pick one of the [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/), follow the steps and search your logs for the commands on the page.
+5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://cybrintl.github.io/huntdeck/list/) keeps notes and exports a plan you can put in a ticket.
+6. **Look something up.** The [rule finder](https://cybrintl.github.io/huntdeck/rules/) searches every public rule and gives you the KQL for Microsoft Defender where a conversion exists. The [decoder](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
 
 Press Ctrl K, or Command K on a Mac, to search from any page.
 
