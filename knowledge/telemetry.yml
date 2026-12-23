@@ -30,7 +30,7 @@ registry.windows:
     - Sysmon event 13
     - Security event 4657, with a SACL on the key
     - Defender XDR DeviceRegistryEvents
-  gap: Sysmon records only the keys its configuration includes.
+  gap: Sysmon records only the keys its configuration includes. None of these logs show a key that was only read, so check in the report what the attacker did with it.
 pipe.windows:
   what: named pipe creation and connection
   sources:

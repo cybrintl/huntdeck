@@ -17,7 +17,7 @@ import { escape } from './text.ts'
 import { allPages, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
-const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter']
+const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging']
 
 function feed(briefs: StoredBrief[], site: Site): string {
   const items = briefs.slice(0, 30).map(brief => {
@@ -59,7 +59,7 @@ export async function buildSite(): Promise<void> {
   const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
-    Promise.all(['guide', 'method', 'about'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>),
+    Promise.all(['guide', 'method', 'about', 'compare'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))

@@ -6,7 +6,7 @@
 2. Edit `config/site.json`. The author name and link appear in the footer of every page.
 3. Open the Actions tab, choose Daily, and run it with `pages` set to 10. That fills the ledger from feed archives. Later runs need no input.
 
-The schedule is 05:23 UTC. GitHub disables schedules in repositories with no activity for 60 days. The daily data commit counts as activity.
+The schedule is 05:23 UTC, with a spare run at 11:47 UTC. GitHub disables schedules in repositories with no activity for 60 days. The daily data commit counts as activity.
 
 ## Secrets and variables
 
@@ -39,6 +39,10 @@ Both dev.to and Medium have rules on AI-assisted writing. Read them before chang
 ## Reviewing before publication
 
 To read each brief first, leave `DEVTO_API_KEY` unset and post by hand from the run summary. To hold back the site as well, remove the `schedule` trigger and start the workflow yourself.
+
+## Schedule
+
+The workflow runs at 05:23 and 11:47 UTC. GitHub can delay or drop scheduled runs, so the second one is a spare. It refreshes the data and writes a brief only if there is none for the day.
 
 ## When a run fails
 
