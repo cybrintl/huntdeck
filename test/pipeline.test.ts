@@ -51,6 +51,7 @@ test('publishing twice does not post twice, and one failure does not stop the re
   assert.deepEqual((await syndicate(brief, site, env, request)).map(r => r.status), ['published', 'failed'])
   const existing = (async () => Response.json([{ canonical_url: 'https://example.org/h/briefs/2026-01-01-x/', url: 'u' }])) as unknown as typeof fetch
   assert.equal((await syndicate(brief, site, { DEVTO_API_KEY: 'k' } as NodeJS.ProcessEnv, existing))[0]?.status, 'exists')
+  assert.deepEqual((await syndicate(brief, site, { ...env, NEW_BRIEF: 'false' }, existing)).map(r => r.status), ['exists', 'exists'])
   assert.deepEqual((await syndicate(brief, site, {} as NodeJS.ProcessEnv, request)).map(r => r.status), ['skipped', 'skipped'])
 })
 

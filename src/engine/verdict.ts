@@ -1,3 +1,4 @@
+import { eventText, requiredWords } from './prefilter.ts'
 import { evaluate, testAtom, type Trace } from './evaluate.ts'
 import { barePlatform } from './programs.ts'
 import { eventsFor, isRoutine } from './events.ts'
@@ -90,6 +91,7 @@ export class Engine {
   readonly rules: readonly Rule[]
   private readonly index = new Map<string, Rule[]>()
   private readonly texts: string[]
+  private readonly words = new Map<Rule, string[] | null>()
   private readonly use = new Map<string, number>()
 
   constructor(rules: readonly Rule[]) {
@@ -137,6 +139,18 @@ export class Engine {
       }
     }
     return best
+  }
+
+  /** Rules that are true for one recorded event. Nothing is inferred from a miss. */
+  scan(event: SyntheticEvent): Rule[] {
+    const text = eventText(event)
+    return this.candidates(event).filter(rule => {
+      let words = this.words.get(rule)
+      if (words === undefined) this.words.set(rule, words = requiredWords(rule.ast))
+      if (words && !words.some(word => text.includes(word))) return false
+      const trace = evaluate(rule.ast, event)
+      return trace.value === true && !(trace.openExclusions && trace.matched.every(namesProgram))
+    })
   }
 
   judge(artifact: Artifact): Verdict {
