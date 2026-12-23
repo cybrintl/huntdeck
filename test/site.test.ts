@@ -4,6 +4,7 @@ import { parse } from 'yaml'
 import { readFile } from 'node:fs/promises'
 import type { Artifact, RuleHit, Verdict } from '../src/engine/types.ts'
 import { loadAttack, loadHunts, loadKnowledge } from '../src/pipeline/knowledge.ts'
+import { slug } from '../src/site/views.ts'
 import { resultCard, summary, wants } from '../src/site/result.ts'
 
 const hostile = '<img src=x onerror=alert(1)>"\''
@@ -22,6 +23,11 @@ test('a result card escapes everything it is given', () => {
 
 test('the summary counts alerting rules only', () => {
   assert.equal(summary(verdict({ outcome: 'fires', hits: [rule, { ...rule, level: 'low' }] })), 'One public detection rule would alert on this.')
+})
+
+test('Windows and Unix programs of the same name have separate pages', () => {
+  assert.notEqual(slug('curl.exe'), slug('curl'))
+  assert.equal(slug('certutil.exe'), 'certutil')
 })
 
 test('expectations read as a sentence', () => {

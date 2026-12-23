@@ -80,6 +80,8 @@ export async function buildSite(): Promise<void> {
     outdir: DIST, logLevel: 'warning',
   })
   const pages = allPages(data, texts)
+  const repeated = pages.find((page, i) => pages.findIndex(other => other.path === page.path) !== i)
+  if (repeated) throw new Error(`two pages share the address ${repeated.path}`)
   const api: Record<string, unknown> = {
     stats: { updated: ledger.updated, commits: corpus.commits, ...stats },
     rules: { commit, programs: corpus.programs, rules },
