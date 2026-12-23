@@ -7,14 +7,17 @@ import { plainTypography } from '../editorial/style.ts'
 import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, type StoredBrief } from '../pipeline/briefs.ts'
 import { loadCorpus } from '../pipeline/corpus.ts'
-import { loadTranslations } from '../pipeline/kql.ts'
+import { loadTranslations, queriesFor } from '../pipeline/kql.ts'
+import { queryText } from './queries.ts'
+import { selective } from '../engine/published.ts'
+import { sigmaOnly } from './result.ts'
 import { loadAttack, loadHunts, loadKnowledge, loadPicks } from '../pipeline/knowledge.ts'
 import { buildBehaviours, isTracked, summarize } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
 import { loadLedger, loadReports } from '../pipeline/store.ts'
 import { layout, markdown, NAV } from './html.ts'
 import { escape } from './text.ts'
-import { allPages, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
+import { allPages, queryFiles, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
 const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging']
@@ -66,8 +69,11 @@ export async function buildSite(): Promise<void> {
   const behaviours = [...buildBehaviours(reports, new Engine(rules), corpus).values()]
   const tracked = behaviours.filter(b => isTracked(b.artifact)).sort(byInterest)
   const stats = summarize(tracked, reports, rules.length)
+  const microsoft = selective(corpus.microsoft, tracked.map(b => b.artifact))
+  const queries = queriesFor(rules, translations)
+  for (const rule of rules) if (!queries[rule.id]) sigmaOnly.add(rule.id)
   const data: SiteData = {
-    briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
+    queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
@@ -85,12 +91,13 @@ export async function buildSite(): Promise<void> {
   const api: Record<string, unknown> = {
     stats: { updated: ledger.updated, commits: corpus.commits, ...stats },
     rules: { commit, programs: corpus.programs, rules },
-    notes: knowledge.all,
+    notes: { ...knowledge.all, sigmaOnly: [...sigmaOnly] },
+    microsoft: { commit: corpus.commits.microsoft, license: 'MIT, (c) Microsoft Corporation', queries: microsoft },
     index: searchIndex(data),
     navigator: navigator(data),
     kql: {
       commit, translatedBy: 'pySigma with the Kusto backend, Microsoft XDR pipeline',
-      rules: Object.fromEntries(rules.filter(rule => translations.kql[rule.id]).map(rule => [rule.id, { title: rule.title, author: rule.author, path: rule.path, kql: translations.kql[rule.id], ...(translations.tested && { returnedRecordedEvent: translations.proven.has(rule.id) }) }])),
+      rules: queries,
     },
     behaviors: tracked.map(b => ({
       id: b.id, url: `${site.url}/behaviors/${b.id}/`, kind: b.artifact.kind, platform: b.artifact.platform, program: b.artifact.program, text: b.artifact.raw,
@@ -111,6 +118,8 @@ export async function buildSite(): Promise<void> {
   }
   await Promise.all(pages.map(page => write(page.path.endsWith('.html') ? page.path : `${page.path}index.html`, layout(page, site, assets))))
   await Promise.all([
+    ...Object.entries(queries).map(([id, query]) => write(`kql/${id}.kql`, `${queryText(query, commit)}\n`)),
+    ...queryFiles(data).map(file => write(file.path, file.text)),
     write('style.css', css),
     write('theme.js', theme),
     write('feed.xml', feed(briefs, site)),

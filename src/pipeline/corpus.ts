@@ -5,6 +5,8 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { parse as parseToml } from 'smol-toml'
 import { parse as parseYaml, parseAllDocuments } from 'yaml'
+import { compileKql } from '../engine/kql.ts'
+import type { Published } from '../engine/published.ts'
 import { compileRule } from '../engine/sigma.ts'
 import type { Node, Rule } from '../engine/types.ts'
 
@@ -43,6 +45,8 @@ export interface Corpus {
   commits: Record<string, string>
   rules: Rule[]
   references: Reference[]
+  /** Microsoft's own queries that can be tested. */
+  microsoft: Published[]
   /** Program names that public Sigma rules key on. */
   programs: string[]
   skipped: number
@@ -175,7 +179,8 @@ async function hearthReferences(root: string): Promise<Reference[]> {
 /** Tables that record programs, registry changes, files and scripts on a host. */
 const HOST_TABLES = /\b(?:device(?:process|registry|file|imageload|network)?events|securityevent|windowsevent|sysmonevent|syslog)\b/
 
-async function microsoftReferences(root: string): Promise<Reference[]> {
+async function microsoftReferences(root: string): Promise<{ references: Reference[]; queries: Published[] }> {
+  const queries: Published[] = []
   const byTitle = new Map<string, Reference>()
   for (const folder of ['Detections', 'Hunting Queries', 'Solutions']) {
     for await (const file of walk(path.join(root, folder), /\.yaml$/)) {
@@ -193,9 +198,14 @@ async function microsoftReferences(root: string): Promise<Reference[]> {
         techniques: techniquesIn(JSON.stringify(doc.relevantTechniques ?? '')),
         terms,
       })
+      try {
+        const { ast, category, platforms, unseen, counts } = compileKql(String(doc.query))
+        const { title, url, type } = byTitle.get(doc.name)!
+        if (!unseen.length) queries.push({ title, url, type, category, platforms, ast, ...(counts && { counts: true as const }) })
+      } catch { /* it needs more than one event */ }
     }
   }
-  return [...byTitle.values()]
+  return { references: [...byTitle.values()], queries }
 }
 
 export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DIR): Promise<Corpus> {
@@ -206,7 +216,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
   }
   // Re-parsing several thousand YAML files is slow, so cache by commit and by
   // the code that does the parsing.
-  const code = await Promise.all([new URL('../engine/sigma.ts', import.meta.url), new URL(import.meta.url)].map(file => readFile(file)))
+  const code = await Promise.all([new URL('../engine/sigma.ts', import.meta.url), new URL('../engine/kql.ts', import.meta.url), new URL(import.meta.url)].map(file => readFile(file)))
   const version = createHash('sha256').update(Buffer.concat(code)).digest('hex').slice(0, 10)
   const key = Object.values(commits).map(commit => commit.slice(0, 10)).join('-')
   const cacheFile = path.join('.cache', `corpus-${version}-${key}.json`)
@@ -215,13 +225,14 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
 
   const { rules, skipped } = await sigmaRules(path.join(base, 'sigma'))
   if (rules.length < 1500) throw new Error(`only ${rules.length} Sigma rules compiled; refusing to publish verdicts`)
+  const microsoft = await microsoftReferences(path.join(base, 'microsoft'))
   const references = [
     ...await elasticReferences(path.join(base, 'elastic')),
     ...await splunkReferences(path.join(base, 'splunk')),
     ...await hearthReferences(path.join(base, 'hearth')),
-    ...await microsoftReferences(path.join(base, 'microsoft')),
+    ...microsoft.references,
   ]
-  const corpus: Corpus = { commits, rules, references, programs: programsIn(rules), skipped }
+  const corpus: Corpus = { commits, rules, references, microsoft: microsoft.queries, programs: programsIn(rules), skipped }
   await mkdir('.cache', { recursive: true })
   await writeFile(cacheFile, JSON.stringify(corpus))
   return corpus

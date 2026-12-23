@@ -12,10 +12,10 @@ export const LABEL: Record<Outcome, string> = {
 }
 
 export const MEANING: Record<Outcome, string> = {
-  fires: 'A public rule meant for alerting matches.',
+  fires: 'A public Sigma rule meant for alerting matches.',
   weak: 'Only a hunting rule or a low-severity rule matches.',
   depends: 'A rule matches in part. The rest depends on details that are not in the text.',
-  silent: 'No public rule matches.',
+  silent: 'No public Sigma rule matches.',
   routine: 'No rule matches, and none should. Administrators run this all the time.',
   inconclusive: 'The report cut the text short, so a miss proves nothing.',
 }

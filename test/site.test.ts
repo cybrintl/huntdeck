@@ -22,7 +22,7 @@ test('a result card escapes everything it is given', () => {
 })
 
 test('the summary counts alerting rules only', () => {
-  assert.equal(summary(verdict({ outcome: 'fires', hits: [rule, { ...rule, level: 'low' }] })), 'One public detection rule would alert on this.')
+  assert.equal(summary(verdict({ outcome: 'fires', hits: [rule, { ...rule, level: 'low' }] })), 'One public Sigma rule would alert on this.')
 })
 
 test('Windows and Unix programs of the same name have separate pages', () => {

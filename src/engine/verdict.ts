@@ -29,7 +29,7 @@ const byStrength = (a: RuleRef, b: RuleRef): number =>
   a.title.localeCompare(b.title)
 
 /** Literals that identify a program, not a behaviour. */
-const namesProgram = (atom: Atom): boolean => /^(?:Parent)?Image$|^OriginalFileName$/.test(atom.field)
+const namesProgram = (atom: Atom): boolean => /^(?:Parent)?Image(?:#name)?$|^OriginalFileName$/.test(atom.field)
 
 const IDENTITY = new Set(['Product', 'Description', 'Company', 'Hashes', 'Imphash', 'md5', 'sha1', 'sha256'])
 

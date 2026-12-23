@@ -43,25 +43,23 @@ document.addEventListener('click', event => {
   toast(!fresh.length ? 'Already on your hunt list' : fresh.length === 1 ? 'Added to your hunt list' : `${fresh.length} commands added to your hunt list`)
 })
 
-interface Translation { kql: string; returnedRecordedEvent?: boolean }
-// The KQL is a large download, so it waits until someone opens one.
-document.addEventListener('toggle', event => {
-  const details = event.target as HTMLDetailsElement
-  const id = details.dataset?.kql
+/** Each query is its own small file, so opening one costs little. */
+function showKql(details: HTMLDetailsElement): void {
+  const id = details.dataset.kql
   if (!id || !details.open || details.dataset.done) return
   details.dataset.done = '1'
   const body = document.createElement('div')
   body.innerHTML = '<p class="meta">Loading</p>'
   details.append(body)
-  void load<{ rules: Record<string, Translation> }>('kql.json').then(({ rules }) => {
-    const entry = rules[id]
-    if (!entry) { body.innerHTML = '<p class="meta">This rule has no KQL version. The converter does not support it.</p>'; return }
-    const missed = details.closest('.near') ? '<strong>This has the same gap as the rule, so it would miss the command above.</strong> ' : ''
-    const tested = entry.returnedRecordedEvent === undefined ? '' : entry.returnedRecordedEvent
-      ? 'Tested: it finds the attack that the rule authors recorded.' : 'Tested: it runs. The rule authors recorded no attack to check it against.'
-    body.innerHTML = `<p class="meta">${missed}Converted from the Sigma rule by pySigma for Microsoft Defender XDR. ${tested}</p><pre><code>${escape(entry.kql)}</code></pre>${copyButton(entry.kql, 'Copy KQL')}`
+  void fetch(`${root}kql/${encodeURIComponent(id)}.kql`).then(async response => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const text = await response.text()
+    const missed = details.closest('.near') ? '<p class="meta"><strong>This has the same gap as the rule, so it would miss the command above.</strong></p>' : ''
+    body.innerHTML = `${missed}<pre><code>${escape(text)}</code></pre><div class="actions">${copyButton(text, 'Copy KQL')}<span class="meta">For advanced hunting in Microsoft Defender XDR</span></div>`
   }).catch(error => { delete details.dataset.done; body.innerHTML = `<p class="meta">${escape(failed(error))}</p>` })
-}, true)
+}
+document.addEventListener('toggle', event => { if (event.target instanceof HTMLDetailsElement) showKql(event.target) }, true)
+for (const details of document.querySelectorAll<HTMLDetailsElement>('details[data-kql][open]')) showKql(details)
 
 interface Entry { group: string; title: string; hint: string; href: string }
 const palette = $<HTMLDialogElement>('palette')

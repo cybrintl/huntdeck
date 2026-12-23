@@ -53,7 +53,7 @@ It does not say the behavior is malicious either. Plenty of commands are missed 
 
 [Check my logs](https://cybrintl.github.io/huntdeck/logs/) uses the recorded values: the program, its parent, the user and the full command line. Commands that differ only in hosts, hashes, random names or numbers are shown as one entry, with a count of times and computers. A rule must be true for the event to appear. A rule that needs a field your export does not have stays silent, so include the parent program if you can. "Seen in real attacks" means the command has the same shape as one from a report.
 
-[Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) compiles your Sigma files and tests them against every command in the library. The list of rules to add is built one at a time. Each step takes the public rule that catches the most commands still uncovered. It reflects the reports collected here and says nothing about how noisy a rule will be on your network.
+[Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) reads your KQL queries or Sigma files and tests them against every command in the library. The list of rules to add is built one at a time. Each step takes the public rule that catches the most commands still uncovered. It reflects the reports collected here and says nothing about how noisy a rule will be on your network.
 
 [Check my logging](https://cybrintl.github.io/huntdeck/logging/) counts which kinds of log would hold each command. It assumes full command lines and a complete Sysmon configuration.
 
@@ -73,7 +73,21 @@ A translation inherits the logic of its rule. If the rule misses a command, its 
 
 That test caught real faults. The converter's Defender profile looks for registry value names in the key column and writes numbers the way Sysmon does, so 45 of 57 registry queries missed their own event. HuntDeck corrects this with fixed mappings, which are in `tools/kql.py`.
 
+Some Sigma rules have a wildcard in the middle of a text. The converter splits the text there and no longer checks the order of the parts, so the KQL can return more than the rule. Those queries say so in their header.
+
 Two limits remain. The events were recorded with Sysmon and rewritten, not captured by Defender. And the test says nothing about volume, so check how much a query returns on your own data.
+
+## Microsoft's own KQL
+
+Microsoft publishes detection rules and hunting queries in the [Azure-Sentinel repository](https://github.com/Azure/Azure-Sentinel). HuntDeck reads the ones that filter single process, registry or file events and tests each command against them. Matches are listed below the result with a link to the original, marked as an alert rule or a hunting query.
+
+They do not change the result, which is about Sigma. Most of them are hunting queries, and a person has to run those. A query that finds more than 4% of all commands here is left out, because it says little about any one of them. Queries that join tables or count events cannot be tested this way, so a missing match proves nothing.
+
+## How your own KQL is tested
+
+[Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) reads the `where` filters of a query and applies them to the event that each reported command would have produced. It knows four tables: `DeviceProcessEvents`, `DeviceRegistryEvents`, `DeviceFileEvents` and `SecurityEvent`. A query with a join, a union or a threshold is listed as not tested, with the reason. A column that no report shows, such as a device name, stays undecided and is named next to the result.
+
+The reader is checked against the converted Sigma rules. For every rule, the KQL and the Sigma version have to match the same commands in the library. They differ only for the rules with a wildcard, described above.
 
 ## Who writes the briefs
 

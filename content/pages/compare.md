@@ -6,8 +6,8 @@ HuntDeck is free, needs no account and runs in your browser. It answers one narr
 |---|---|---|
 | Get alerts around the clock | A SIEM or an EDR product | HuntDeck does not watch anything. It tells you what to add or look for. |
 | Scan raw Windows event files | [Hayabusa](https://github.com/Yamato-Security/hayabusa), [Chainsaw](https://github.com/WithSecureLabs/chainsaw) or [Zircolite](https://github.com/wagga40/Zircolite) | They read raw event files from the command line. [Check my logs](https://cybrintl.github.io/huntdeck/logs/) reads CSV and JSON exports with nothing to install, and also compares your commands with real attacks. |
-| Have coverage audited inside your SIEM | [SOC Prime Attack Detective](https://socprime.com/attack-detective/) or [CardinalOps](https://cardinalops.com/) | They are commercial products that connect to your systems. [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) works on Sigma files you open yourself. |
-| Browse a large catalog of rules | [detection.fyi](https://detection.fyi/) or [detections.ai](https://detections.ai/) | The [rule finder](https://cybrintl.github.io/huntdeck/rules/) is smaller. It shows how many real attacker commands each rule catches. |
+| Have coverage audited inside your SIEM | [SOC Prime Attack Detective](https://socprime.com/attack-detective/) or [CardinalOps](https://cardinalops.com/) | They are commercial products that connect to your systems. [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) works on KQL or Sigma files you open yourself. |
+| Browse a large catalog of rules | [detection.fyi](https://detection.fyi/) or [detections.ai](https://detections.ai/) | [Our list](https://cybrintl.github.io/huntdeck/rules/) is smaller. It shows how many real attacker commands each rule catches. |
 | Test a script against Sigma in a build | [opseclint](https://github.com/ezekiellabs/opseclint) | It is made for scripts and pipelines. HuntDeck starts from published break-ins and keeps a record of what they showed. |
 | Collect and share hunt ideas | [HEARTH](https://github.com/THORCollective/HEARTH) | HuntDeck links to matching HEARTH hunts and adds the commands to search for. |
 
@@ -21,7 +21,7 @@ HuntDeck is free, needs no account and runs in your browser. It answers one narr
 ## Where it is weaker
 
 - It covers commands, scripts, registry changes and pipes on Windows, Linux and macOS. Cloud, identity and network logs are not covered.
-- It knows public Sigma rules. It cannot see what a commercial product detects.
+- It knows public Sigma rules and part of Microsoft's published KQL. It cannot see what a commercial product detects.
 - Its attack collection comes from public reports, which favor Windows and ransomware.
 
 This page describes other tools as of December 2026. If something is out of date, [open an issue](https://github.com/cybrintl/huntdeck/issues).

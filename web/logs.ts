@@ -3,7 +3,7 @@ import { SAMPLE_LOG } from '../src/checks/sample.ts'
 import { addButton, hunting, ruleRow, ruleUrl } from '../src/site/result.ts'
 import { escape, icon } from '../src/site/text.ts'
 import type { Platform } from '../src/engine/types.ts'
-import { $, csv, failed, fence, load, root, save, type Notes } from './shared.ts'
+import { $, csv, failed, fence, loadNotes, root, save, saveKql, type Notes } from './shared.ts'
 import type { Job, Update } from './worker.ts'
 
 const input = $<HTMLTextAreaElement>('input')
@@ -18,7 +18,7 @@ let sample = false
 
 const SECTIONS: [key: 'alert' | 'reported' | 'low' | 'rare', title: string, text: string, max: number][] = [
   ['alert', 'Look at these first', 'A public detection rule matches. Administrators run some of these too, so check who ran it and what started it.', 100],
-  ['reported', 'Seen in real attacks, with no alert', 'The same command appears in a public report on a break-in, and no public rule would alert on it.', 60],
+  ['reported', 'Seen in real attacks, with no alert', 'The same command appears in a public report on a break-in, and no public Sigma rule would alert on it.', 60],
   ['low', 'Low signal', 'Only hunting or low-severity rules match. Read these if something above looks bad.', 30],
   ['rare', 'Rarest commands', 'No rule matches. Commands that ran once, on one computer, are where hunters look next.', 40],
 ]
@@ -45,7 +45,7 @@ function draw(notes: Notes): void {
   const totals = SECTIONS.map(([key, title]) => `<a class="stat" href="#${key}"><b>${report[key].length.toLocaleString('en-US')}</b><span>${title}</span></a>`).join('')
   output.innerHTML = `${demo ? '<p class="notice">This is an invented sample log. Open your own file to see your results.</p>' : ''}
 <h2>${rows.toLocaleString('en-US')} ${rows === 1 ? 'event' : 'events'}, ${report.distinct.toLocaleString('en-US')} different ${report.distinct === 1 ? 'command' : 'commands'}</h2><div class="stats">${totals}</div>
-<div class="actions"><button type="button" class="primary" data-export="md">Download report</button><button type="button" class="ghost" data-export="csv">Download CSV</button></div>
+<div class="actions"><button type="button" class="primary" data-export="md">Download report</button><button type="button" class="ghost" data-export="csv">Download CSV</button>${report.alert.length ? '<button type="button" class="ghost" data-export="kql">Download KQL</button>' : ''}</div>
 ${SECTIONS.filter(([key]) => report[key].length).map(([key, title, text, max]) => {
     const list = report[key]
     const body = key === 'rare' || key === 'low' ? `<ul class="commands counted">${list.slice(0, max).map(row).join('')}</ul>` : list.slice(0, max).map(item => card(item, notes, commit)).join('')
@@ -65,7 +65,7 @@ function run(data: ArrayBuffer): void {
     if ('error' in update) { status.textContent = update.error; output.innerHTML = empty; return }
     last = { ...update, sample: demo }
     status.textContent = 'Done. The log never left your browser.'
-    void load<Notes>('notes.json').then(draw).catch(error => { status.textContent = failed(error) })
+    void loadNotes().then(draw).catch(error => { status.textContent = failed(error) })
   }
   worker.onerror = () => { button.disabled = false; worker?.terminate(); worker = undefined; status.textContent = 'The check stopped. The file may be too large for this browser. Try a shorter time range.' }
   const job: Job = { api: new URL(`${root}api/`, location.href).href, version, data, platform: $<HTMLSelectElement>('platform').value as Platform | '' }
@@ -100,6 +100,7 @@ output.addEventListener('click', event => {
   const kind = (event.target as Element).closest<HTMLElement>('[data-export]')?.dataset.export
   if (!kind || !last) return
   const { report, rows, commit } = last
+  if (kind === 'kql') { void saveKql('huntdeck-log-check.kql', 'Rules that matched this log', [...report.alert, ...report.reported, ...report.low].flatMap(item => item.rules.map(rule => rule.id))); return }
   if (kind === 'csv') {
     save('huntdeck-log-check.csv', csv([['Group', 'Times', 'Computers', 'Accounts', 'First seen', 'Command', 'Matching rules', 'Seen in a real attack'],
       ...SECTIONS.flatMap(([key, title]) => report[key].map(item => [title, String(item.count), item.hosts.slice(0, 20).join(' '), item.users.slice(0, 20).join(' '), item.first, item.artifact.raw, item.rules.map(rule => rule.title).join('; '), item.reported ? `https://cybrintl.github.io/huntdeck/behaviors/${item.reported}/` : ''])),

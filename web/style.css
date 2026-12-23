@@ -191,3 +191,10 @@ aside h2 { font-size: 1rem; margin: 1.5rem 0 .25rem } aside .advice { grid-templ
   .result-top { flex-direction: column; gap: .375rem } .modes { grid-template-columns: repeat(2, minmax(0, 1fr)) } .commands.counted li > div { grid-column: 1 / -1 }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+/* KQL and Sigma, side by side */
+.formats { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; margin-top: .5rem } .formats .format { display: inline-block; padding: .1875rem .75rem; font-size: .8438rem; font-weight: 600; line-height: 1.5; list-style: none }
+.formats summary::-webkit-details-marker { display: none } .formats details { margin: 0 } .formats details[open] { flex-basis: 100% } .formats details[open] > summary { background: var(--wash); border-color: var(--accent) }
+.formats pre { max-height: 22rem; overflow: auto } .formats .meta { align-self: center; margin: 0 }
+.actions + .rules, .actions + #results { margin-top: .75rem } .actions #shown { margin: 0; align-self: center }
+.near .links li:last-child { border-bottom: 0; padding-bottom: 0 }

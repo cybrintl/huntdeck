@@ -128,7 +128,7 @@ function testOne(atom: Atom, literal: Literal, value: FieldValue): Tri {
  */
 function touches(atom: Atom, event: SyntheticEvent): boolean {
   if (atom.op === 're' || atom.op === 'unsupported') return false
-  return (event.fields[atom.field] ?? []).some(value => literalsOf(atom).some(literal => {
+  return (valuesOf(event, atom.field) ?? []).some(value => literalsOf(atom).some(literal => {
     const plain = literal.lower
     if (!plain) return false
     const subject = value.text.toLowerCase()
@@ -144,9 +144,25 @@ function combine(results: Tri[], mode: 'any' | 'every'): Tri {
   return results.includes(null) ? null : !decisive
 }
 
+const lastParts = new WeakMap<FieldValue, FieldValue>()
+
+/** `Image#name` is the last part of a path, which Defender keeps in a column of its own. */
+function valuesOf(event: SyntheticEvent, field: string): FieldValue[] | undefined {
+  if (!field.endsWith('#name')) return event.fields[field]
+  return event.fields[field.slice(0, -5)]?.map(value => {
+    let part = lastParts.get(value)
+    if (!part) {
+      const cut = Math.max(value.text.lastIndexOf('\\'), value.text.lastIndexOf('/'))
+      part = { text: value.text.slice(cut + 1), ...(value.openStart && cut < 0 && { openStart: true as const }), ...(value.openEnd && { openEnd: true as const }) }
+      lastParts.set(value, part)
+    }
+    return part
+  })
+}
+
 export function testAtom(atom: Atom, event: SyntheticEvent): Tri {
   if (atom.op === 'unsupported') return null
-  const candidates = atom.field === '*' ? Object.values(event.fields).flat() : event.fields[atom.field]
+  const candidates = atom.field === '*' ? Object.values(event.fields).flat() : valuesOf(event, atom.field)
   if (!candidates?.length) return null
   // A field with text in it exists, so a test for its absence fails.
   if (atom.op === 'absent') return candidates.every(value => value.text === '' && !value.openStart && !value.openEnd)
@@ -205,7 +221,7 @@ export function evaluate(root: Node, event: SyntheticEvent): Trace {
       case 'atom': {
         const result = testAtom(node, event)
         if (negated) {
-          const quoted = event.fields[node.field]
+          const quoted = valuesOf(event, node.field)
           const unmentioned = !quoted || (quoted.some(value => value.openEnd) && !touches(node, event))
           if (result === null && node.field !== '*' && unmentioned) {
             trace.openExclusions = true
