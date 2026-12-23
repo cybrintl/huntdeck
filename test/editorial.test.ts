@@ -19,7 +19,7 @@ const rules = [compileRule({
   logsource: { product: 'windows', category: 'process_creation' },
   detection: { sel: { 'Image|endswith': '\\certutil.exe', 'CommandLine|contains|all': ['-addstore', 'root'] }, condition: 'sel' },
 }, 'rules/windows/a.yml')] as Rule[]
-const corpus: Corpus = { commits: { sigma: 'a'.repeat(40) }, rules, references: [], programs: [], skipped: 0 }
+const corpus: Corpus = { commits: { sigma: 'a'.repeat(40) }, rules, references: [], microsoft: [], programs: [], skipped: 0 }
 
 const command = (raw: string, program: string): Artifact => ({ kind: 'command', platform: 'windows', raw, program })
 const report = (id: string, published: string, artifacts: Artifact[]): ReportRecord => ({

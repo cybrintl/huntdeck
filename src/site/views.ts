@@ -1,7 +1,10 @@
 import { plainTypography } from '../editorial/style.ts'
 import { longDate, plural } from '../editorial/words.ts'
 import { eventsFor, programOf } from '../engine/events.ts'
-import { nextRules } from '../checks/rules.ts'
+import { publishedFor, type Published } from '../engine/published.ts'
+import type { Query } from '../pipeline/kql.ts'
+import { queryFile } from './queries.ts'
+import { nextRules, type Suggestion } from '../checks/rules.ts'
 import { isAlerting } from '../engine/verdict.ts'
 import type { Category, Level, Outcome, Rule } from '../engine/types.ts'
 import type { StoredBrief } from '../pipeline/briefs.ts'
@@ -13,6 +16,10 @@ import { commandRow, hunting, resultCard, ruleRow, type Saved } from './result.t
 import { escape, icon, LABEL, MEANING, ORDER, pill, short, type Icon } from './text.ts'
 
 export interface SiteData {
+  /** KQL by Sigma rule ID. */
+  queries: Record<string, Query>
+  /** Microsoft's own queries that can be tested. */
+  microsoft: Published[]
   briefs: StoredBrief[]
   behaviours: Behaviour[]
   tracked: Behaviour[]
@@ -102,10 +109,10 @@ function home(data: SiteData): Page {
   ]
   const cards: [string, Icon, string, string][] = [
     ['logs/', 'logs', 'Search my logs for attacks', 'Open a CSV or JSON export. Nothing is uploaded and nothing needs installing.'],
-    ['my-rules/', 'own', 'See what my rules miss', 'Test your own Sigma rules, or see which public ones to switch on first.'],
+    ['my-rules/', 'own', 'See what my rules miss', 'Test your own KQL or Sigma rules, or see which public ones to switch on first.'],
     ['logging/', 'logging', 'Find my blind spots', 'Tick the logs you collect and see which attacks stay invisible.'],
     ['hunts/', 'hunts', 'Start a hunt', `${Object.keys(hunts).length} step-by-step hunts, each with real commands to search for.`],
-    ['rules/', 'rules', 'Find a detection rule', `Search ${number(rules.length)} public rules and copy the KQL for Microsoft Defender.`],
+    ['rules/', 'rules', 'Get KQL queries', `Search ${number(rules.length)} public rules. ${number(Object.keys(data.queries).length)} come as tested KQL for Microsoft Defender.`],
     ['behaviors/', 'library', 'Browse real attacks', `${number(stats.behaviours)} commands that attackers ran, taken from ${stats.reports} reports.`],
     ['programs/', 'tools', 'Look up a tool', 'What certutil, rundll32 or PsExec is for, and how attackers use it.'],
     ['coverage/', 'coverage', 'See the ATT&CK map', 'Which techniques public rules watch, and which have none.'],
@@ -115,25 +122,25 @@ function home(data: SiteData): Page {
     path: '', title: 'HuntDeck', script: 'check.js',
     description: `Paste a command from a threat report and see which of ${number(rules.length)} public detection rules would catch it, which would miss it, and how to hunt for it.`,
     body: `<section class="hero"><h1>Would anyone notice this attack?</h1>
-<p class="lede">Paste a command an attacker used and see whether any of ${number(rules.length)} public detection rules would catch it. Then try your own logs and rules. Free, no account, and nothing leaves your browser.</p>
+<p class="lede">Paste a command an attacker used and see whether any of ${number(rules.length)} public Sigma rules, or Microsoft's own KQL, would catch it. Then try your own logs and rules. Free, no account, and nothing leaves your browser.</p>
 ${modes('check/')}
 ${checker(4, sample ? sample.b.artifact.raw : EXAMPLES[1]![1])}</section>
-<section id="output" aria-live="polite">${sample ? resultCard(sample.b.artifact, sample.b.verdict, { commit, note: knowledge.program(sample.b.artifact), telemetry: knowledge.telemetry(sample.b.artifact), href: `{root}behaviors/${sample.b.id}/`, id: sample.b.id }) : ''}</section>
+<section id="output" aria-live="polite">${sample ? resultCard(sample.b.artifact, sample.b.verdict, { commit, note: knowledge.program(sample.b.artifact), telemetry: knowledge.telemetry(sample.b.artifact), href: `{root}behaviors/${sample.b.id}/`, id: sample.b.id, microsoft: publishedFor(sample.b.artifact, data.microsoft) }) : ''}</section>
 
 <section><h2>How it works</h2><ol class="steps">
 <li><strong>Attackers get written up.</strong> Security companies publish what they saw during real break-ins, including the exact commands. HuntDeck reads new reports every day.</li>
-<li><strong>Each command is tested.</strong> HuntDeck runs it against the logic of public detection rules, the ones many security teams use.</li>
-<li><strong>You see the holes.</strong> If no public rule matches, someone has to go and look for it. That is threat hunting.</li>
+<li><strong>Each command is tested.</strong> HuntDeck runs it against the logic of public Sigma rules, which many security teams use, and against Microsoft's own published KQL.</li>
+<li><strong>You see the holes.</strong> If no rule matches, someone has to go and look for it. That is threat hunting.</li>
 </ol></section>
 
-<section><h2>What public rules catch today</h2>
+<section><h2>What public Sigma rules catch today</h2>
 <p>${number(stats.behaviours)} real attacker commands from ${stats.reports} reports. Choose a group to see them.</p>
 <div class="stats">${bars.map(([o, n, text]) => `<a class="stat v-${o}" href="{root}behaviors/?outcome=${o}">${pill(o)}<b>${number(n)}</b><span>${text}</span><em>${share(n)}</em></a>`).join('')}</div>
 <p class="meta">The other ${other} are everyday commands, or were cut short in the report.</p></section>
 
 <section><h2>What do you want to do?</h2><div class="cards">${cards.map(([href, name, title, text]) => `<a class="card go" href="{root}${href}">${icon(name)}<strong>${title}</strong><span>${text}</span></a>`).join('')}</div></section>
 
-<section><h2>Real attacks that no public rule catches</h2>${commandList(open.slice(0, 6).map(item => item.b), b => picks[b.id]!)}
+<section><h2>Real attacks that no public Sigma rule catches</h2>${commandList(open.slice(0, 6).map(item => item.b), b => picks[b.id]!)}
 <p><a class="more-link" href="{root}behaviors/?outcome=silent">See all ${stats.outcomes.silent} missed commands${icon('arrow')}</a></p></section>
 
 <section class="two"><div><h2>Latest brief</h2>${briefCards(briefs.slice(0, 3))}</div><div><h2>New reports</h2>${reportRows([...reports].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 4), data)}</div></section>`,
@@ -161,6 +168,8 @@ function behaviourPage(b: Behaviour, data: SiteData): Page {
   const { verdict, artifact } = b
   const { knowledge, commit, attack } = data
   const programs = programsOf(b)
+  const microsoft = publishedFor(artifact, data.microsoft)
+  const others = b.related.filter(item => !microsoft.some(query => query.url === item.url))
   const techniques = techniquesOf(b)
   const since = data.since(b)
   const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH', microsoft: 'Microsoft KQL' }
@@ -180,9 +189,9 @@ function behaviourPage(b: Behaviour, data: SiteData): Page {
     body: `<p class="crumbs"><a href="{root}behaviors/">Attack library</a> / ${escape(label)}</p>
 <h1 class="visually-hidden">${escape(title)}</h1>
 <div class="columns"><div>
-${resultCard(artifact, verdict, { commit, note: knowledge.program(artifact), telemetry: knowledge.telemetry(artifact), full: true, id: b.id })}
+${resultCard(artifact, verdict, { commit, note: knowledge.program(artifact), telemetry: knowledge.telemetry(artifact), full: true, kql: true, id: b.id, microsoft })}
 ${verdict.near.length > 1 && !verdict.hits.length ? `<details class="more"><summary>Other rules that come close</summary><ul class="rules">${verdict.near.slice(1).map(rule => ruleRow(rule, commit)).join('')}</ul></details>` : ''}
-${b.related.length ? `<h2>Other published detections and hunts</h2><p class="meta">Found by searching for the same program and argument. HuntDeck does not test these.</p><ul class="links">${b.related.map(item => `<li><span class="tag">${names[item.source]}</span>${link(item.url, plainTypography(item.title))}</li>`).join('')}</ul>` : ''}
+${others.length ? `<h2>Other published detections and hunts</h2><p class="meta">Found by searching for the same program and argument. HuntDeck does not test these.</p><ul class="links">${others.map(item => `<li><span class="tag">${names[item.source]}</span>${link(item.url, plainTypography(item.title))}</li>`).join('')}</ul>` : ''}
 </div><aside><dl class="facts">${facts.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
 <h2>Reported in</h2><ul class="links">${b.reports.map(report => `<li><a href="{root}reports/${report.id}/">${escape(plainTypography(report.title))}</a><span class="meta">${escape(report.sourceName)}, ${longDate(report.published)}</span></li>`).join('')}</ul></aside></div>`,
   }
@@ -250,10 +259,37 @@ ${top.length ? `<h2>Rules that catch it most often</h2><ul class="rules boxed">$
   })]
 }
 
+const firstRules = ({ tracked, rules }: SiteData): Suggestion[] =>
+  nextRules(tracked.map(b => ({ id: b.id, artifact: b.artifact, outcome: b.verdict.outcome, rules: b.verdict.hits.map(rule => rule.id) })), new Set(), new Set(rules.filter(isAlerting).map(rule => rule.id)), 25)
+
+/** The commands of a hunt, and the queries that find most of them. */
+function huntItems(data: SiteData, match: string): { items: Behaviour[]; queries: { id: string; n: number }[] } {
+  const pattern = new RegExp(match, 'i')
+  const items = data.tracked.filter(b => pattern.test(b.artifact.raw) && !['routine', 'inconclusive'].includes(b.verdict.outcome))
+  const count = new Map<string, number>()
+  for (const b of items) for (const rule of b.verdict.hits) if (data.queries[rule.id]) count.set(rule.id, (count.get(rule.id) ?? 0) + 1)
+  return { items, queries: [...count].map(([id, n]) => ({ id, n })).sort((a, b) => b.n - a.n || a.id.localeCompare(b.id)).slice(0, 12) }
+}
+
+/** Ready-to-download sets of KQL. */
+export function queryFiles(data: SiteData): { path: string; text: string }[] {
+  const { queries, commit, hunts } = data
+  const pick = (ids: string[]): Query[] => ids.flatMap(id => (queries[id] ? [queries[id]] : []))
+  const first = firstRules(data).map(item => item.id)
+  const missed = (n: number): string[] => (n ? [`${n} commands in this hunt match no public Sigma rule, so no query here finds them. The page lists them.`] : [])
+  return [
+    { path: 'kql/first-25.kql', text: queryFile('The 25 public rules to switch on first', pick(first), commit, first.length > pick(first).length ? [`${first.length - pick(first).length} of the ${first.length} rules have no KQL version and are left out.`] : []) },
+    ...Object.entries(hunts).flatMap(([id, hunt]) => {
+      const { items, queries: found } = huntItems(data, hunt.match)
+      return found.length ? [{ path: `hunts/${id}/queries.kql`, text: queryFile(hunt.title, pick(found.map(item => item.id)), commit, missed(items.filter(b => b.verdict.outcome === 'silent').length)) }] : []
+    }),
+  ]
+}
+
 function huntPages(data: SiteData): Page[] {
+  const ruleById = new Map(data.rules.map(rule => [rule.id, rule]))
   const entries = Object.entries(data.hunts).map(([id, hunt]) => {
-    const pattern = new RegExp(hunt.match, 'i')
-    const items = data.tracked.filter(b => pattern.test(b.artifact.raw) && !['routine', 'inconclusive'].includes(b.verdict.outcome))
+    const { items, queries } = huntItems(data, hunt.match)
     const group = (outcome: Outcome, max: number) => {
       const used = new Map<string, number>()
       return items.filter(b => b.verdict.outcome === outcome).filter(b => {
@@ -262,23 +298,27 @@ function huntPages(data: SiteData): Page[] {
         return used.get(key)! <= 3
       }).slice(0, max)
     }
-    return { id, hunt, items, missed: group('silent', 12), caught: [...group('depends', 3), ...group('weak', 3), ...group('fires', 8)] }
+    // The log sources of the system most of these commands ran on.
+    const on = (b: Behaviour): number => items.filter(other => other.artifact.platform === b.artifact.platform && other.artifact.kind === b.artifact.kind).length
+    const usual = items.reduce<Behaviour | undefined>((best, b) => (!best || on(b) > on(best) ? b : best), undefined)
+    return { id, hunt, items, usual, queries, missed: group('silent', 12), caught: [...group('depends', 3), ...group('weak', 3), ...group('fires', 8)] }
   })
   return [{
     path: 'hunts/', title: 'Ready-made hunts', wide: true, description: 'Step-by-step threat hunts built on commands from real attacks.',
     body: `${heading('Ready-made hunts', 'Each hunt is one question you can answer from your logs, with the steps and the real commands to search for. Pick one and give it an hour.')}
 <div class="cards">${entries.map(({ id, hunt, items }) => `<a class="card hunt" href="{root}hunts/${id}/"><span class="tag">${escape(hunt.tactic)}</span><strong>${escape(hunt.title)}</strong><span>${escape(hunt.question)}</span>${split(items)}<em>${tally(items)}</em></a>`).join('')}</div>`,
-  }, ...entries.map(({ id, hunt, items, missed, caught }): Page => ({
+  }, ...entries.map(({ id, hunt, items, usual, queries, missed, caught }): Page => ({
     path: `hunts/${id}/`, title: hunt.title, description: hunt.question,
     body: `<p class="crumbs"><a href="{root}hunts/">Ready-made hunts</a> / ${escape(hunt.tactic)}</p>
 ${heading(escape(hunt.title), escape(hunt.question))}
 <div class="columns"><div>
 <div class="card"><h2>Why it matters</h2><p>${escape(hunt.why)}</p><h2>Steps</h2><ol class="numbered">${hunt.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>
-<div class="actions">${addAll([...missed, ...caught].slice(0, 12), 'Add these commands to my hunt list')}</div></div>
-${missed.length ? `<h2>Search for these first</h2><p>Attackers ran them, and no public rule matches.</p>${commandList(missed)}` : ''}
+<div class="actions">${addAll([...missed, ...caught].slice(0, 12), 'Add these commands to my hunt list')}${queries.length ? `<a class="ghost" href="{root}hunts/${id}/queries.kql" download>Download the KQL</a>` : ''}</div></div>
+${queries.length ? `<h2>KQL to run in Microsoft Defender</h2><p>Published rules, converted to KQL. Each count is how many commands of this hunt the query finds.</p><ul class="rules boxed">${queries.slice(0, 6).map(item => ruleRow(ruleById.get(item.id)!, data.commit, `Finds ${item.n} of ${items.length}.`)).join('')}</ul>${queries.length > 6 ? `<p class="meta">The download has all ${queries.length}.</p>` : ''}` : ''}
+${missed.length ? `<h2>Search for these yourself</h2><p>Attackers ran them, and no public Sigma rule finds them. Search for the text of the command.</p>${commandList(missed)}` : ''}
 ${caught.length ? `<h2>Check that your rules catch these</h2><p>Public rules exist. Make sure they are switched on, then see what they return.</p>${commandList(caught)}` : ''}
-</div><aside><dl class="facts"><dt>Real commands</dt><dd>${items.length}</dd><dt>Missed by public rules</dt><dd>${items.filter(b => b.verdict.outcome === 'silent').length}</dd><dt>Tactic</dt><dd>${escape(hunt.tactic)}</dd></dl>
-${hunting(undefined, items[0] && data.knowledge.telemetry(items[0].artifact))}</aside></div>`,
+</div><aside><dl class="facts"><dt>Real commands</dt><dd>${items.length}</dd><dt>Missed by Sigma rules</dt><dd>${items.filter(b => b.verdict.outcome === 'silent').length}</dd><dt>Tactic</dt><dd>${escape(hunt.tactic)}</dd></dl>
+${hunting(undefined, usual && data.knowledge.telemetry(usual.artifact))}</aside></div>`,
   }))]
 }
 
@@ -316,7 +356,7 @@ ${heading(`${escape(technique.name)} <small>${id}</small>`, `${own.length} publi
 <p>${link(`https://attack.mitre.org/techniques/${id}/`, 'Description on attack.mitre.org')}${subs.length ? `. Includes ${subs.map(([sub, entry]) => `${escape(entry.name)} (${sub})`).join(', ')}` : ''}.</p>
 ${items.length ? `<h2>Attacker commands</h2>${commandList(items.slice(0, 15))}` : ''}
 <h2>Rules</h2><ul class="rules boxed">${own.slice(0, 20).map(rule => ruleRow(rule, commit)).join('')}</ul>
-${own.length > 20 ? `<p><a class="more-link" href="{root}rules/?technique=${id}">See all ${own.length} in the rule finder${icon('arrow')}</a></p>` : ''}`,
+${own.length > 20 ? `<p><a class="more-link" href="{root}rules/?technique=${id}">See all ${own.length} in the rule list${icon('arrow')}</a></p>` : ''}`,
     }
   })]
 }
@@ -348,9 +388,11 @@ export function loggingData({ tracked, rules }: SiteData): { total: number; orde
 }
 
 function ownPages(data: SiteData): Page[] {
-  const { stats, tracked, rules, commit, knowledge } = data
+  const { stats, rules, commit, knowledge } = data
   const library = new Map(rules.map(rule => [rule.id, rule]))
-  const start = nextRules(tracked.map(b => ({ id: b.id, artifact: b.artifact, outcome: b.verdict.outcome, rules: b.verdict.hits.map(rule => rule.id) })), new Set(), new Set(rules.filter(isAlerting).map(rule => rule.id)), 25)
+  const start = firstRules(data)
+  const example = Object.values(data.queries).find(query => /Copy From Or To Admin|Nltest\.EXE$/i.test(query.title)) ?? Object.values(data.queries)[0]
+  const exampleText = example ? queryFile(example.title, [example], commit) : ''
   const covers = start.reduce((n, item) => n + item.adds, 0)
   const logging = loggingData(data)
   return [
@@ -372,16 +414,18 @@ ${modes('logs/')}
     },
     {
       path: 'my-rules/', title: 'Check my rules', script: 'ownrules.js',
-      description: `Test your own Sigma rules against ${stats.behaviours} commands from real attacks, and see which public rules to switch on first.`,
-      body: `${heading('Check my rules', `Open your Sigma rules. HuntDeck tests them against ${number(stats.behaviours)} commands from real attacks, then shows what they catch, what they miss and which rules to add.`)}
+      description: `Test your own KQL or Sigma rules against ${stats.behaviours} commands from real attacks, and see which public rules to switch on first.`,
+      body: `${heading('Check my rules', `Open your KQL queries or Sigma rules. HuntDeck tests them against ${number(stats.behaviours)} commands from real attacks, then shows what they catch, what they miss and which rules to add.`)}
 ${modes('my-rules/')}
-<div class="checker"><label class="visually-hidden" for="input">Sigma rules</label><textarea id="input" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Drop Sigma files here, paste a rule, or paste the IDs of public Sigma rules you use"></textarea>
-<div class="checker-bar"><button id="run" type="button" class="primary">Check</button><label class="ghost file">Open files<input type="file" id="file" multiple accept=".yml,.yaml,.txt,.csv,.json"></label><label class="ghost file">Open a folder<input type="file" id="folder" webkitdirectory></label></div></div>
+<div class="checker"><label class="visually-hidden" for="input">KQL or Sigma rules</label><textarea id="input" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste a KQL query or a Sigma rule, or drop files here"></textarea>
+<div class="checker-bar"><button id="run" type="button" class="primary">Check</button><label class="ghost file">Open files<input type="file" id="file" multiple accept=".kql,.kusto,.yml,.yaml,.md,.txt,.csv,.json"></label><label class="ghost file">Open a folder<input type="file" id="folder" webkitdirectory></label></div></div>
 <p class="meta private" id="status" role="status">Your rules stay on your computer. HuntDeck has no server to send them to.</p>
-<div class="examples"><span class="meta">Try it:</span><button type="button" class="chip" data-example="${start.slice(0, 5).map(item => item.id).join('\n')}">Five public rules, by ID</button></div>
+<div class="examples"><span class="meta">Try it:</span><button type="button" class="chip" data-example="${escape(exampleText)}">A KQL query</button><button type="button" class="chip" data-example="${start.slice(0, 5).map(item => item.id).join('\n')}">Five public Sigma rules, by ID</button></div>
+<details class="more"><summary>Which KQL can be tested?</summary><p>Filters on <code>DeviceProcessEvents</code>, <code>DeviceRegistryEvents</code>, <code>DeviceFileEvents</code> and <code>SecurityEvent</code> 4688, as text or as Microsoft Sentinel rule files. A query with a join, a union or a limit on a count needs many events, so HuntDeck tells you it was not tested. It never rewrites your query.</p></details>
 <section id="output" aria-live="polite"></section>
 <section><h2>No rules yet? Switch on these 25 first</h2>
 <p>These ${start.length} public rules catch ${number(covers)} of the ${number(stats.outcomes.fires)} attacker commands that any public rule would alert on. They are in order: each one adds the most to those above it. The order reflects the reports collected here, and some rules will need tuning on your network.</p>
+<div class="actions"><a class="primary" href="{root}kql/first-25.kql" download>Download these as KQL</a></div>
 <ol class="rules boxed">${start.map(({ id, adds }) => ruleRow(library.get(id)!, commit, `Adds ${adds} ${plural(adds, 'command')}.`)).join('')}</ol></section><noscript><p>Testing your own rules needs JavaScript.</p></noscript>`,
     },
     {
@@ -418,11 +462,11 @@ ${checker(8, '')}<section id="output" aria-live="polite"><div class="empty">${ic
 <noscript><p>The first 40 are shown. The full list is available as <a href="{root}api/behaviors.json">JSON</a>.</p></noscript>`,
     },
     {
-      path: 'rules/', title: 'Rule finder', script: 'rules.js', wide: true,
-      description: `Search ${rules.length} public Sigma detection rules and copy the KQL for Microsoft Defender.`,
-      body: `${heading('Rule finder', `Search ${number(rules.length)} public Sigma rules by what you want to detect. Open a rule to copy its KQL for Microsoft Defender.`)}
-<form id="filters" class="filters" hidden><input name="q" type="search" placeholder="Try shadow copies, LSASS or AnyDesk" aria-label="Search" autocomplete="off">${select('level', 'Any severity', [['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']])}${select('platform', 'Any platform', PLATFORMS)}<label class="check"><input type="checkbox" name="seen" value="1">Matches a real attack</label><input type="hidden" name="technique"></form>
-<p class="meta" id="shown" role="status">Loading rules</p><div id="results"></div><noscript><p>This page needs JavaScript. The rules are on <a href="https://github.com/SigmaHQ/sigma">GitHub</a>.</p></noscript>`,
+      path: 'rules/', title: 'KQL and Sigma rules', script: 'rules.js', wide: true,
+      description: `Search ${rules.length} public detection rules and copy them as KQL for Microsoft Defender or as Sigma.`,
+      body: `${heading('KQL and Sigma rules', `Search ${number(rules.length)} public rules by what you want to detect. ${number(Object.keys(data.queries).length)} of them have a KQL version for Microsoft Defender, tested in Microsoft\'s query engine.`)}
+<form id="filters" class="filters" hidden><input name="q" type="search" placeholder="Try shadow copies, LSASS or AnyDesk" aria-label="Search" autocomplete="off">${select('level', 'Any severity', [['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']])}${select('platform', 'Any platform', PLATFORMS)}<label class="check"><input type="checkbox" name="kql" value="1">Has KQL</label><label class="check"><input type="checkbox" name="seen" value="1">Matches a real attack</label><input type="hidden" name="technique"></form>
+<div class="actions"><p class="meta" id="shown" role="status">Loading rules</p><button type="button" class="ghost" id="save" hidden>Download these as KQL</button></div><div id="results"></div><noscript><p>This page needs JavaScript. The rules are on <a href="https://github.com/SigmaHQ/sigma">GitHub</a>.</p></noscript>`,
     },
     {
       path: 'list/', title: 'My hunt list', script: 'list.js',

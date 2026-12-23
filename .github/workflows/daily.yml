@@ -40,7 +40,7 @@ jobs:
       - run: npm test
       # The site is complete without KQL, so a failure here does not stop the day.
       # Queries that fail their test are left off the site.
-      - run: npm run kql && npm run kql:test
+      - run: npm run kql && npm run kql:test && npx tsx --test test/kql.test.ts
         continue-on-error: true
       - name: Read feeds
         if: github.event_name != 'push'

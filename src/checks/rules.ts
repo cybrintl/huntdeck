@@ -1,16 +1,54 @@
 import { parseAllDocuments } from 'yaml'
 import { compileRule } from '../engine/sigma.ts'
+import { compileKql, looksLikeKql, splitQueries } from '../engine/kql.ts'
 import { Engine, isAlerting } from '../engine/verdict.ts'
-import type { Artifact, Outcome, Rule } from '../engine/types.ts'
+import type { Artifact, Level, Outcome, Platform, Rule } from '../engine/types.ts'
 
-/** Tests someone's own Sigma rules against commands from real attacks. */
-export interface OwnRule { rule?: Rule; title: string; problem?: string }
+/** Tests someone's own KQL queries or Sigma rules against commands from real attacks. */
+export interface OwnRule {
+  rule?: Rule
+  title: string
+  problem?: string
+  /** Something to know about a rule that was tested. */
+  note?: string
+}
+
+/** KQL often covers every system. A Sigma rule names one. */
+const platforms = new WeakMap<Rule, Platform[]>()
+
+function fromKql(query: string, id: string, title: string, extra: { author?: string; level?: string; techniques?: string[]; hunt?: boolean } = {}): OwnRule {
+  try {
+    const { ast, category, platforms: systems, unseen, counts } = compileKql(query)
+    const level = String(extra.level ?? '').toLowerCase() as Level
+    const rule: Rule = {
+      id, title, author: extra.author ?? 'You', level: ['informational', 'low', 'medium', 'high', 'critical'].includes(level) ? level : 'medium',
+      status: '', date: '', modified: '', set: extra.hunt ? 'hunting' : 'core', path: '', platform: systems[0]!, category, techniques: extra.techniques ?? [], ast,
+    }
+    platforms.set(rule, systems)
+    const note = [
+      unseen.length ? `It also filters on ${unseen.slice(0, 3).join(', ')}, which reports do not show.` : '',
+      counts ? 'It then counts or groups events. Only the filter was tested.' : '',
+    ].filter(Boolean).join(' ')
+    return { rule, title, ...(note && { note }) }
+  } catch (error) { return { title, problem: (error as Error).message } }
+}
+
+/** A Microsoft Sentinel rule file holds KQL in its `query` field. */
+function fromSentinel(source: string, name: string): OwnRule[] {
+  return parseAllDocuments(source).flatMap((document, i) => {
+    const doc = document.errors.length ? null : document.toJS() as Record<string, any> | null
+    if (typeof doc?.query !== 'string') return []
+    return [fromKql(doc.query, String(doc.id ?? `${name}#${i}`), String(doc.name ?? name), { author: doc.metadata?.author?.name ?? 'You', level: doc.severity, hunt: !doc.severity, techniques: Array.isArray(doc.relevantTechniques) ? doc.relevantTechniques.map(String) : [] })]
+  })
+}
 
 const ID = /\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/gi
 
-/** Accepts Sigma files, or any text that names public rules by ID. */
+/** Accepts KQL, Sentinel rule files, Sigma files, or any text that names public rules by ID. */
 export function readRules(source: string, library: ReadonlyMap<string, Rule>, name = 'pasted text'): OwnRule[] {
   if (!/^\s*detection\s*:/m.test(source)) {
+    if (/^query\s*:/m.test(source)) { const found = fromSentinel(source, name); if (found.length) return found }
+    if (looksLikeKql(source)) return splitQueries(source).map(({ title, text }, i) => fromKql(text, `${name}#${i}`, title ?? (i ? `${name}, query ${i + 1}` : name)))
     return [...new Set(source.toLowerCase().match(ID) ?? [])].map(id => {
       const rule = library.get(id)
       return rule ? { rule, title: rule.title } : { title: id, problem: 'No public rule that HuntDeck can test has this ID.' }
@@ -64,7 +102,7 @@ export function nextRules(attacks: readonly Attack[], covered: ReadonlySet<strin
 }
 
 export function checkRules(own: readonly Rule[], attacks: readonly Attack[], library: ReadonlyMap<string, Rule>): RulesReport {
-  const engine = new Engine(own)
+  const engine = new Engine(own.flatMap(rule => (platforms.get(rule) ?? [rule.platform]).map(platform => ({ ...rule, platform }))))
   const catches = new Map<string, string[]>(own.map(rule => [rule.id, []]))
   const alerting = new Set(own.filter(isAlerting).map(rule => rule.id))
   const caught: string[] = []

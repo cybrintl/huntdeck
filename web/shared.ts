@@ -2,8 +2,11 @@ import { Extractor } from '../src/engine/extract.ts'
 import { findCommands } from '../src/engine/pasted.ts'
 import type { Artifact, Outcome, Rule, Verdict } from '../src/engine/types.ts'
 import { Engine } from '../src/engine/verdict.ts'
+import type { Published } from '../src/engine/published.ts'
 import type { ProgramNote, TelemetryNote } from '../src/pipeline/knowledge.ts'
-import type { Saved } from '../src/site/result.ts'
+import { sigmaOnly, type Saved } from '../src/site/result.ts'
+import { queryFile } from '../src/site/queries.ts'
+import type { Query } from '../src/pipeline/kql.ts'
 
 /** Loading and storage shared by the page scripts. Input never leaves the page. */
 export const root = document.body.dataset.root!
@@ -24,16 +27,36 @@ export function load<T>(file: string): Promise<T> {
 }
 
 export interface RuleBundle { commit: string; programs: string[]; rules: Rule[] }
-export interface Notes { programs: Record<string, ProgramNote>; telemetry: Record<string, TelemetryNote> }
+export interface Notes { sigmaOnly: string[]; programs: Record<string, ProgramNote>; telemetry: Record<string, TelemetryNote> }
 export interface Known {
   id: string; kind: Artifact['kind']; platform: Artifact['platform']; program?: string; text: string; outcome: Outcome
   firstReported: string; source: string; reports: string[]; techniques: string[]; rules: { id: string; title: string }[]
 }
 
-export interface Workbench { engine: Engine; extractor: Extractor; commit: string; notes: Notes }
+/** The notes, which also say which rules have no KQL. Load them before drawing a rule. */
+export const loadNotes = (): Promise<Notes> => load<Notes>('notes.json').then(notes => { for (const id of notes.sigmaOnly) sigmaOnly.add(id); return notes })
+
+/** Saves the KQL of these rules as one file. */
+export async function saveKql(name: string, title: string, ids: Iterable<string>, notes: string[] = []): Promise<void> {
+  try {
+    const { rules, commit } = await load<{ commit: string; rules: Record<string, Query> }>('kql.json')
+    const queries = [...new Set(ids)].flatMap(id => (rules[id] ? [rules[id]] : []))
+    if (!queries.length) { toast('None of these rules has a KQL version'); return }
+    save(name, queryFile(title, queries, commit, notes))
+    toast(`Saved ${queries.length} KQL ${queries.length === 1 ? 'query' : 'queries'}`)
+  } catch (error) { toast(failed(error)) }
+}
+
+/** Names the commands that a set of queries will not find. */
+export function uncovered(items: readonly Tested[]): string[] {
+  const missed = items.filter(({ verdict }) => !verdict.hits.length && verdict.outcome !== 'routine')
+  return missed.length ? ['No public Sigma rule matches these, so no query here finds them:', ...missed.map(item => `  ${item.artifact.raw.replace(/\s+/g, ' ').slice(0, 200)}`)] : []
+}
+
+export interface Workbench { microsoft: Published[]; engine: Engine; extractor: Extractor; commit: string; notes: Notes }
 let bench: Promise<Workbench> | undefined
-export const workbench = (): Promise<Workbench> => (bench ??= Promise.all([load<RuleBundle>('rules.json'), load<Notes>('notes.json')])
-  .then(([bundle, notes]) => ({ engine: new Engine(bundle.rules), extractor: new Extractor(bundle.programs), commit: bundle.commit, notes }))
+export const workbench = (): Promise<Workbench> => (bench ??= Promise.all([load<RuleBundle>('rules.json'), loadNotes(), load<{ queries: Published[] }>('microsoft.json')])
+  .then(([bundle, notes, { queries }]) => ({ microsoft: queries, engine: new Engine(bundle.rules), extractor: new Extractor(bundle.programs), commit: bundle.commit, notes }))
   .catch(error => { bench = undefined; throw error }))
 
 export interface Tested { artifact: Artifact; verdict: Verdict }
