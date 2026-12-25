@@ -132,8 +132,8 @@ export async function syndicate(brief: StoredBrief, site: Site, env = process.en
   const results: PublishResult[] = []
   for (const [target, secret, send] of targets) {
     if (!secret) { results.push({ target, status: 'skipped', detail: 'no credential configured' }); continue }
-    // The others can be asked what is already there. These two cannot.
-    if (['Medium', 'Search engines'].includes(target) && env.NEW_BRIEF === 'false') { results.push({ target, status: 'exists', detail: 'sent by an earlier run today' }); continue }
+    // The networks can be asked what is already there, and search engines may hear it twice. Medium can do neither.
+    if (target === 'Medium' && env.NEW_BRIEF === 'false') { results.push({ target, status: 'exists', detail: 'sent by an earlier run today' }); continue }
     try { results.push(await send(brief, site, secret, request, env)) } catch (error) {
       results.push({ target, status: 'failed', detail: (error as Error).message })
     }
