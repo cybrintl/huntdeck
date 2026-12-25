@@ -6,7 +6,7 @@
 
 - A measured picture of normal Windows. Answers now say how many of seven clean machines ran the same command, and notice system programs in the wrong folder, with an unusual parent or with options that nobody else used.
 - Investigations. Open an export with many events and see a process tree with the ordinary parts folded away, one overall answer and one note for the ticket.
-- A public [accuracy page](https://cybrintl.github.io/huntdeck/accuracy/), measured on machines and reports that the answer has not seen. CI fails when a number passes its limit.
+- A public [accuracy page](https://huntdeck.tech/accuracy/), measured on machines and reports that the answer has not seen. CI fails when a number passes its limit.
 - `huntdeck triage` for the command line, with JSON output and exit code 3 for a serious result.
 - `huntdeck serve`, the site and an API on your own computer, for playbooks and closed networks.
 - A download that needs only Node, and a container image.

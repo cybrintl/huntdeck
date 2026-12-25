@@ -1,7 +1,7 @@
 // The whole extension. It cannot read pages: the browser hands over only the
 // text you selected, and only when you choose the menu entry. The text goes
 // after the # of the address, a part that browsers do not send to the server.
-const PAGE = 'https://cybrintl.github.io/huntdeck/triage/'
+const PAGE = 'https://huntdeck.tech/triage/'
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({ id: 'triage', title: 'Check with HuntDeck', contexts: ['selection'] })

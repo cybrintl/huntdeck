@@ -4,7 +4,7 @@ You have an alert with a command line. Is it an attack, or just Windows being Wi
 
 Paste it into HuntDeck. It knows both sides: what attackers ran in more than 330 published break-ins, and what clean Windows machines run all day. You see what each part does, how common it is, which public rules match and what to check next. Copy the note into your ticket. It runs in your browser, needs no account and sends nothing anywhere.
 
-[Site](https://cybrintl.github.io/huntdeck/) | [Blog](https://cybrintl.github.io/huntdeck/briefs/) | [Check an alert](https://cybrintl.github.io/huntdeck/triage/) | [Browser extension](https://cybrintl.github.io/huntdeck/connect/) | [Guide](https://cybrintl.github.io/huntdeck/guide/) | [How it works](https://cybrintl.github.io/huntdeck/method/)
+[Site](https://huntdeck.tech/) | [Blog](https://huntdeck.tech/briefs/) | [Check an alert](https://huntdeck.tech/triage/) | [Browser extension](https://huntdeck.tech/connect/) | [Guide](https://huntdeck.tech/guide/) | [How it works](https://huntdeck.tech/method/)
 
 ![HuntDeck explains a certutil download: what each part does, what to check next and which real attacks used it](docs/screenshot.png)
 
@@ -16,7 +16,7 @@ Paste it into HuntDeck. It knows both sides: what attackers ran in more than 330
 | 1,151 attacker commands from published reports, each judged without its own reports | 81% flagged, 0.3% called normal by mistake |
 | 113 recorded attack simulations, whole logs | 67% flagged. In many of the others the attack leaves no process event |
 
-These numbers are from December 23, 2026. The current ones, with their limits, are on the [accuracy page](https://cybrintl.github.io/huntdeck/accuracy/). CI measures them on every change.
+These numbers are from December 23, 2026. The current ones, with their limits, are on the [accuracy page](https://huntdeck.tech/accuracy/). CI measures them on every change.
 
 ## For people who answer alerts
 
@@ -48,7 +48,7 @@ node huntdeck.mjs serve                          # the site and POST /api/triage
 node huntdeck.mjs triage --json export.csv       # for scripts. Exit code 3 means serious
 ```
 
-There is also a container image, `ghcr.io/cybrintl/huntdeck`. The [connect page](https://cybrintl.github.io/huntdeck/connect/) describes the API, and [SECURITY.md](SECURITY.md) says what is protected and what is not.
+There is also a container image, `ghcr.io/cybrintl/huntdeck`. The [connect page](https://huntdeck.tech/connect/) describes the API, and [SECURITY.md](SECURITY.md) says what is protected and what is not.
 
 ## From the command line
 
@@ -69,7 +69,7 @@ HuntDeck answers that by evaluation. It rebuilds the event each reported command
 
 ## What it has found
 
-The first run, on December 22, 2026, read 337 reports by 12 publishers, going back to 2017. The current numbers are on the [site](https://cybrintl.github.io/huntdeck/).
+The first run, on December 22, 2026, read 337 reports by 12 publishers, going back to 2017. The current numbers are on the [site](https://huntdeck.tech/).
 
 | | |
 | --- | --- |
@@ -89,7 +89,7 @@ The rest are everyday commands, depend on detail the report leaves out, or are c
 4. Looks up Elastic, Splunk, Microsoft Sentinel and [HEARTH](https://github.com/THORCollective/HEARTH) content that names the same program and argument.
 5. Translates the Sigma rules to KQL for Microsoft Defender XDR with [pySigma](https://github.com/SigmaHQ/pySigma), a rule-based converter. Each evidence page shows the KQL of the rules that fire, or of the nearest one with a note that it has the same gap.
 6. Updates a ledger in Git, so the day a gap closes is on record.
-7. Writes one article for the [blog](https://cybrintl.github.io/huntdeck/briefs/), if there is something to say, and publishes the site.
+7. Writes one article for the [blog](https://huntdeck.tech/briefs/), if there is something to say, and publishes the site.
 
 It runs on GitHub Actions and GitHub Pages. There is no server, database or paid service.
 
@@ -152,7 +152,7 @@ Setup for your own copy, including syndication, is in [docs/OPERATIONS.md](docs/
 
 ## Related work
 
-[How HuntDeck compares](https://cybrintl.github.io/huntdeck/compare/) lists other tools and when to choose them.
+[How HuntDeck compares](https://huntdeck.tech/compare/) lists other tools and when to choose them.
 
 - [HEARTH](https://github.com/THORCollective/HEARTH) collects hunt hypotheses. HuntDeck links to them where they match.
 - [TI Mindmap HUB](https://ti-mindmap-hub.com) summarizes and structures threat reports.

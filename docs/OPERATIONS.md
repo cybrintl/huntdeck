@@ -2,7 +2,7 @@
 
 ## First run
 
-1. In the repository settings, open Pages and set the source to GitHub Actions.
+1. In the repository settings, open Pages and set the source to GitHub Actions. The custom domain is set on the same page, and `url` in `config/site.json` has to match it.
 2. Edit `config/site.json`. The author name and link appear in the footer of every page.
 3. Open the Actions tab, choose Daily, and run it with `pages` set to 10. That fills the ledger from feed archives. Later runs need no input.
 
@@ -62,7 +62,7 @@ The byline comes from `config/site.json`. Set `author.name` and `author.url` to 
 
 ## Release
 
-Change the version in `package.json`, add a section to `CHANGELOG.md`, merge, and run the Release workflow. It publishes a zip and a container image. The first image is private until you change its visibility in the package settings on GitHub.
+Change the version in `package.json`, add a section to `CHANGELOG.md`, merge, and run the Release workflow. It publishes a zip and a container image.
 
 ## When a run fails
 
