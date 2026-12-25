@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFile } from 'node:fs/promises'
+import { parse } from 'yaml'
 import type { StoredBrief } from '../src/pipeline/briefs.ts'
 import { articleHtml, parseFeed } from '../src/pipeline/feeds.ts'
 import { socialText, syndicate, type Site } from '../src/pipeline/publish.ts'
@@ -82,8 +84,13 @@ test('Bluesky and Mastodon get one post with the link, and never a second', asyn
   for (const { index, features } of posts.bluesky.facets) assert.equal(Buffer.from(posts.bluesky.text).subarray(index.byteStart, index.byteEnd).toString(), `#${features[0].tag}`)
   assert.ok(posts.mastodon.status.endsWith(url))
   assert.equal(posts.index.keyLocation, 'https://example.org/h/abc.txt')
-  assert.deepEqual(await run({ NEW_BRIEF: 'false' }), ['exists', 'exists', 'exists'])
+  assert.deepEqual(await run({ NEW_BRIEF: 'false' }), ['published', 'exists', 'exists'])
   assert.equal((await syndicate(brief, site, { ...env, MASTODON_URL: 'http://plain.example' } as NodeJS.ProcessEnv, network))[2]!.status, 'failed')
+})
+
+test('a job that reads the output of another job names it', async () => {
+  const { jobs } = parse(await readFile('.github/workflows/daily.yml', 'utf8')) as { jobs: Record<string, { needs?: string | string[] }> }
+  for (const [name, job] of Object.entries(jobs)) for (const [, used] of JSON.stringify(job).matchAll(/needs\.(\w+)\./g)) assert.ok([job.needs].flat().includes(used), `${name} reads ${used}`)
 })
 
 test('a post fits the limit of the network', () => {

@@ -106,7 +106,8 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
   # Runs after the deploy, so the canonical link works when a copy goes out.
   syndicate:
-    needs: deploy
+    # A job sees the outputs only of jobs that it names itself.
+    needs: [build, deploy]
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
