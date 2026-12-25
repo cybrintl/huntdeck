@@ -2,6 +2,7 @@
   "name": "HuntDeck",
   "url": "https://cybrintl.github.io/huntdeck",
   "repository": "https://github.com/cybrintl/huntdeck",
+  "indexNow": "fbc9aff89099418d64795add08b106cb",
   "author": { "name": "cybrintl", "url": "https://github.com/cybrintl" },
   "tagline": "Is this command an attack?"
 }

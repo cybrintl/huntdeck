@@ -139,6 +139,7 @@ export async function buildSite(): Promise<void> {
     copyFile('content/proxylogon.jsonl', path.join(DIST, 'sample/proxylogon.jsonl')),
     write('huntdeck-extension.zip', zip(extension)),
     write('feed.xml', feed(briefs, site)),
+    ...(site.indexNow ? [write(`${site.indexNow}.txt`, site.indexNow)] : []),
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`),
     write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html' && !page.redirect).map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),
     ...Object.entries(json).map(([name, text]) => write(`api/${name}.json`, text)),

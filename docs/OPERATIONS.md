@@ -14,6 +14,10 @@ All are optional.
 
 | Name | Kind | Effect |
 | --- | --- | --- |
+| `BLUESKY_HANDLE` | Variable | Your handle, such as `name.bsky.social` |
+| `BLUESKY_APP_PASSWORD` | Secret | Posts each article to Bluesky. Create an app password in the Bluesky settings, and never use your main one |
+| `MASTODON_URL` | Variable | Your server, such as `https://infosec.exchange` |
+| `MASTODON_TOKEN` | Secret | Posts each article to Mastodon. Create an application under Preferences, Development, with the scopes `read:accounts`, `read:statuses` and `write:statuses` |
 | `DEVTO_API_KEY` | Secret | Posts each brief to dev.to with a canonical link |
 | `MEDIUM_TOKEN` | Secret | Posts to Medium. Needs an integration token issued before Medium stopped giving them out |
 | `LLM_API_KEY` | Secret | Key for an OpenAI-compatible endpoint that drafts the source-report summary |
@@ -27,6 +31,8 @@ All three `LLM_` values are needed to turn the summary on. Without them the brie
 | Platform | How |
 | --- | --- |
 | Project site and RSS | Automatic |
+| Bing and other search engines | Automatic through IndexNow. The key in `config/site.json` is public by design. Google is not part of it, so add the sitemap in Google Search Console |
+| Bluesky, Mastodon | Automatic with a key. Mark the account as automated in its profile, and read the rules of the Mastodon server first |
 | dev.to | Automatic with a key |
 | Medium | Import by hand: open the import page and paste the brief URL. The run summary has the link |
 | Substack | Paste by hand. Substack has no publishing API |
