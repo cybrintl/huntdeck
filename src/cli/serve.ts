@@ -15,7 +15,7 @@ const DATA = path.join(SITE, 'api')
 const MAX_BODY = 20_000_000
 
 /** The part of an answer that a playbook needs. Field names are a contract, so add and never rename. */
-export function answer(result: Triage, desk: OpenDesk, today: string) {
+function answer(result: Triage, desk: OpenDesk, today: string) {
   const { artifact, parent, level, reasons, matches, normal, verdict, parts, decoded, questions, indicators } = result
   return {
     command: artifact.raw, parent, level, headline: HEADLINE[level], reasons,
@@ -28,7 +28,7 @@ export function answer(result: Triage, desk: OpenDesk, today: string) {
   }
 }
 
-export async function answerText(text: string, desk: OpenDesk, parent = '') {
+async function answerText(text: string, desk: OpenDesk, parent = '') {
   const today = new Date().toISOString().slice(0, 10)
   const events = readEvents(text)
   if (events.length > 1) {

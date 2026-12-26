@@ -131,7 +131,7 @@ npm test && npm run lint:prose && npm run build
 | `corpus` | Download and compile the rule repositories |
 | `ingest --pages 10` | Read the feeds, going back through archives where the feed allows it |
 | `daily` | Update the ledger and write the brief |
-| `publish` | Send the newest brief to configured platforms |
+| `announce` | Tell search engines about today's article |
 | `site` | Build `dist/` |
 | `lint` | Check all prose against the house style |
 
@@ -139,7 +139,7 @@ npm test && npm run lint:prose && npm run build
 
 ```text
 src/engine/      Sigma compiler, evaluator, extraction. Runs in Node and the browser
-src/pipeline/    Feeds, rule repositories, ledger, syndication
+src/pipeline/    Feeds, rule repositories, ledger, search engines
 src/editorial/   Topic choice, brief composition, house style, grounding checks
 src/site/        Static site generator
 web/             Browser scripts and styles
@@ -148,7 +148,7 @@ content/briefs/  Published briefs
 data/            Reports, seen URLs and the verdict ledger
 ```
 
-Setup for your own copy, including syndication, is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a source, a note or a fix, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Setup for your own copy is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a source, a note or a fix, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Related work
 

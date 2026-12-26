@@ -3,10 +3,6 @@ title: Hunting for net user, a behavior only partly covered by public Sigma rule
 date: 2026-12-24
 type: report
 description: 13 behaviors from Huntress, replayed against public Sigma rules. Four without an alerting rule.
-tags:
-  - cybersecurity
-  - threathunting
-  - windows
 reports:
   - 2026-12-15-huntress-a-terminalfix-lure-to-hands-on-keyboard-intrusion
 programs:

@@ -3,10 +3,6 @@ title: "SUOMIRAT: what public rules catch and miss"
 date: 2026-12-23
 type: report
 description: 13 behaviors from Elastic Security Labs, replayed against public Sigma rules. Eight without an alerting rule.
-tags:
-  - cybersecurity
-  - threathunting
-  - windows
 reports:
   - 2026-12-18-elastic-labs-suomirat-meet-the-rust-backdoor-distributed-via-kongtuke-with
 programs:

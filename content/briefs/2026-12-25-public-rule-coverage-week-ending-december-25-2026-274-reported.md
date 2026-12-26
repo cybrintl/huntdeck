@@ -3,11 +3,6 @@ title: "Public rule coverage, week ending December 25, 2026: 274 reported behavi
 date: 2026-12-25
 type: review
 description: 55 percent of 1,673 reported behaviors trigger a public Sigma rule. 274 trigger nothing.
-tags:
-  - cybersecurity
-  - threathunting
-  - detection
-  - sigma
 reports: []
 programs: []
 assisted: false

@@ -23,8 +23,7 @@
     "build": "tsx src/cli/main.ts site",
     "lint:prose": "tsx src/cli/main.ts lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts",
-    "serve": "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist"
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",

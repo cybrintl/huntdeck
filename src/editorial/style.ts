@@ -23,7 +23,7 @@ const PATTERNS: [rule: string, pattern: RegExp][] = [
 ]
 
 /** Removes quotations, code, links and tables, which are someone else's words. */
-export function proseOnly(markdown: string): string {
+function proseOnly(markdown: string): string {
   return markdown
     .replace(/^---\n[\s\S]*?\n---\n/, '')
     .replace(/```[\s\S]*?```/g, '\n')

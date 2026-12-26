@@ -9,7 +9,6 @@ export interface StoredBrief {
   date: string
   type: Edition['type']
   description: string
-  tags: string[]
   reports: string[]
   programs: string[]
   /** True when a language model drafted the source summary. */
@@ -18,7 +17,7 @@ export interface StoredBrief {
   body: string
 }
 
-export const BRIEFS = 'content/briefs'
+const BRIEFS = 'content/briefs'
 
 export async function loadBriefs(): Promise<StoredBrief[]> {
   const files = (await readdir(BRIEFS).catch(() => [])).filter(file => /^\d{4}-\d\d-\d\d-.+\.md$/.test(file))

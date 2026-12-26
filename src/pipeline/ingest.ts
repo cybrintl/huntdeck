@@ -13,7 +13,7 @@ export const cleanTitle = (title: string, source: string): string =>
 /** Feeds that carry less than this many characters are treated as teasers. */
 const FULL_TEXT = 4000
 
-export function toRecord(item: FeedItem, sourceName: string, extractor: Extractor): ReportRecord | null {
+function toRecord(item: FeedItem, sourceName: string, extractor: Extractor): ReportRecord | null {
   if (isLabPost(item.title)) return null
   const parsed = parseReport(item.html)
   const artifacts = extractor.extract(parsed.blocks)

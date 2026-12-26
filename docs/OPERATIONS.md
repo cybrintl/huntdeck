@@ -6,7 +6,7 @@
 2. Edit `config/site.json`. The author name and link appear in the footer of every page.
 3. Open the Actions tab, choose Daily, and run it with `pages` set to 10. That fills the ledger from feed archives. Later runs need no input.
 
-The schedule is 05:23 UTC, with a spare run at 11:47 UTC. GitHub disables schedules in repositories with no activity for 60 days. The daily data commit counts as activity.
+GitHub disables schedules in repositories with no activity for 60 days. The daily data commit counts as activity.
 
 ## Secrets and variables
 
@@ -14,37 +14,17 @@ All are optional.
 
 | Name | Kind | Effect |
 | --- | --- | --- |
-| `BLUESKY_HANDLE` | Variable | Your handle, such as `name.bsky.social` |
-| `BLUESKY_APP_PASSWORD` | Secret | Posts each article to Bluesky. Create an app password in the Bluesky settings, and never use your main one |
-| `MASTODON_URL` | Variable | Your server, such as `https://infosec.exchange` |
-| `MASTODON_TOKEN` | Secret | Posts each article to Mastodon. Create an application under Preferences, Development, with the scopes `read:accounts`, `read:statuses` and `write:statuses` |
-| `DEVTO_API_KEY` | Secret | Posts each brief to dev.to with a canonical link |
-| `MEDIUM_TOKEN` | Secret | Posts to Medium. Needs an integration token issued before Medium stopped giving them out |
 | `LLM_API_KEY` | Secret | Key for an OpenAI-compatible endpoint that drafts the source-report summary |
 | `LLM_BASE_URL` | Variable | Base URL of that endpoint, without `/chat/completions` |
 | `LLM_MODEL` | Variable | Model name at that endpoint |
 
 All three `LLM_` values are needed to turn the summary on. Without them the brief quotes the publisher's feed description, and no model is involved anywhere. GitHub Models was retired in July 2026, so there is no built-in provider. Google AI Studio is one provider with a free tier and an OpenAI-compatible endpoint, `https://generativelanguage.googleapis.com/v1beta/openai`. Check its current limits and data terms.
 
-## Syndication
+## Where articles appear
 
-| Platform | How |
-| --- | --- |
-| Project site and RSS | Automatic |
-| Bing and other search engines | Automatic through IndexNow. The key in `config/site.json` is public by design. Google is not part of it, so add the sitemap in Google Search Console |
-| Bluesky, Mastodon | Automatic with a key. Mark the account as automated in its profile, and read the rules of the Mastodon server first |
-| dev.to | Automatic with a key |
-| Medium | Import by hand: open the import page and paste the brief URL. The run summary has the link |
-| Substack | Paste by hand. Substack has no publishing API |
+They go to the blog and its RSS feed. Bing and other engines that use IndexNow are told about each new one. The key in `config/site.json` is public by design. Google does not take part, so add the sitemap in Google Search Console.
 
-Both dev.to and Medium have rules on AI-assisted writing. Read them before changing the note at the end of each brief:
-
-- [dev.to guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev)
-- [Medium policy](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy)
-
-## Reviewing before publication
-
-To read each brief first, leave `DEVTO_API_KEY` unset and post by hand from the run summary. To hold back the site as well, remove the `schedule` trigger and start the workflow yourself.
+To read each article first, remove the `schedule` trigger and start the workflow yourself.
 
 ## Schedule
 

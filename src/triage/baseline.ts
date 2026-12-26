@@ -18,7 +18,7 @@ export const INTERPRETER = /^(?:cmd|powershell|pwsh|powershell_ise|wscript|cscri
 const bare = (name: string): string => name.toLowerCase().replace(/\.exe$/, '')
 
 /** A folder without the parts that differ between two installations. */
-export const folderOf = (image: string): string => image.toLowerCase().replace(/^["']|["']$/g, '').replace(/^\\(?:\\\?|\?\?)\\/, '')
+const folderOf = (image: string): string => image.toLowerCase().replace(/^["']|["']$/g, '').replace(/^\\(?:\\\?|\?\?)\\/, '')
   .replace(/^%(?:systemroot|windir)%/, 'c:\\windows').replace(/^\\systemroot/, 'c:\\windows').replace(/^%(?:programfiles)%/, 'c:\\program files')
   .replace(/[^\\]*$/, '').replace(/\\users\\[^\\]+\\/, '\\users\\*\\').replace(/\\windowsapps\\([a-z.]+)[^\\]*\\/, '\\windowsapps\\$1*\\')
   .replace(/\\winsxs\\[^\\]+\\/, '\\winsxs\\*\\').replace(/\{[0-9a-f-]{30,}\}/g, '*').replace(/\\temp\\.+/, '\\temp\\*\\').replace(/v?\d+(?:\.\d+)+[\w-]*/g, '#').replace(/\\+/g, '\\')
@@ -33,7 +33,7 @@ export function commandKey(command: string): string {
 }
 
 /** Names of the options, without their values. */
-export const switchesOf = (command: string): string[] => [...new Set(tokenize(command).slice(1).flatMap(token => {
+const switchesOf = (command: string): string[] => [...new Set(tokenize(command).slice(1).flatMap(token => {
   const [, name] = /^["']?((?:--?|\/)[a-z?][\w-]*)/i.exec(token) ?? []
   return name && name.length < 40 && !/^\/\w+\//.test(token) ? [name.toLowerCase().replace(/\d+/g, '#')] : []
 }))]

@@ -3,10 +3,6 @@ title: Normal or suspicious? How to read a schtasks command
 date: 2026-12-23
 type: normal
 description: "37 break-in reports and seven clean Windows machines, side by side: what schtasks does on a normal day and what gives an attacker away."
-tags:
-  - cybersecurity
-  - threathunting
-  - windows
 reports: []
 programs:
   - schtasks.exe

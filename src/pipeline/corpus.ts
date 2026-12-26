@@ -16,7 +16,7 @@ export const CORPUS_DIR = '.cache/corpus'
 
 export interface Repository { id: string; name: string; url: string; branch: string; paths: string[]; patterns?: true }
 
-export const REPOSITORIES: Repository[] = [
+const REPOSITORIES: Repository[] = [
   { id: 'sigma', name: 'SigmaHQ', url: 'https://github.com/SigmaHQ/sigma', branch: 'master',
     paths: ['rules', 'rules-emerging-threats', 'rules-threat-hunting', 'regression_data'] },
   { id: 'elastic', name: 'Elastic detection-rules', url: 'https://github.com/elastic/detection-rules', branch: 'main',
@@ -73,7 +73,7 @@ export async function syncCorpus(): Promise<void> {
   }
 }
 
-export function programsIn(rules: readonly Rule[]): string[] {
+function programsIn(rules: readonly Rule[]): string[] {
   const names = new Set<string>()
   const visit = (node: Node): void => {
     if (node.k === 'not') return visit(node.of)

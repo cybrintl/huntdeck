@@ -30,7 +30,7 @@ const PUBLISHER_VARIABLES: Record<string, string> = {
   $public: 'C:\\Users\\Public',
 }
 
-export const expandEnvironment = (value: string): string =>
+const expandEnvironment = (value: string): string =>
   value.replace(/\$[a-z0-9]+(?=\\)/gi, name => PUBLISHER_VARIABLES[name.toLowerCase()] ?? name)
     .replace(/%[a-z()0-9]+%/gi, name => ENVIRONMENT[name.toLowerCase()] ?? name)
 
