@@ -3,11 +3,6 @@ title: "Get-DomainGroup: reported by The DFIR Report, missed by public Sigma rul
 date: 2026-12-26
 type: backlog
 description: 48 behaviors from The DFIR Report, replayed against public Sigma rules. 23 without an alerting rule.
-tags:
-  - cybersecurity
-  - threathunting
-  - windows
-  - linux
 reports:
   - 2023-12-18-dfir-report-lets-opendir-some-presents-an-analysis-of-a-persistent-actors
 programs:

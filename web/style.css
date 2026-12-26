@@ -62,7 +62,7 @@ p { margin: 0 0 1rem }
 .crumbs { font-size: .875rem; color: var(--soft); margin: 0 0 .75rem } .crumbs a { color: inherit }
 .page-head { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: end; justify-content: space-between }
 .page-head .filter { margin-bottom: 1.5rem; width: 16rem }
-code, pre, .mono { font-family: var(--mono); font-size: .8438rem }
+code, pre { font-family: var(--mono); font-size: .8438rem }
 code { overflow-wrap: anywhere }
 pre { background: var(--sunk); border-radius: 8px; padding: .75rem .875rem; margin: .75rem 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere }
 summary { cursor: pointer; font-weight: 600; font-size: .9375rem; color: var(--accent) }

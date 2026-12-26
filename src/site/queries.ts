@@ -1,7 +1,7 @@
 import type { Query } from '../pipeline/kql.ts'
 
 /** Writes queries as text that keeps its source, wherever it is pasted. */
-export const testNote = ({ returnedRecordedEvent: found, broader }: Query): string => [
+const testNote = ({ returnedRecordedEvent: found, broader }: Query): string => [
   found === undefined ? '' : found ? 'Tested: it finds the attack that the rule authors recorded.' : 'Tested: it runs. The rule authors recorded no attack to check it against.',
   broader ? 'It can return more than the Sigma rule, because it does not check the order of some words.' : '',
 ].filter(Boolean).join(' ')

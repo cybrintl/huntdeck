@@ -146,7 +146,6 @@ export async function buildSite(): Promise<void> {
     copyFile('web/favicon.svg', path.join(DIST, 'favicon.svg')),
     copyFile('web/social.png', path.join(DIST, 'social.png')),
     // The previous HuntDeck installed a caching worker. This one removes it.
-    copyFile('web/sw.js', path.join(DIST, 'sw.js')),
     copyFile('node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2', path.join(DIST, 'fonts/schibsted.woff2')),
     copyFile('node_modules/@fontsource-variable/spline-sans-mono/files/spline-sans-mono-latin-wght-normal.woff2', path.join(DIST, 'fonts/spline-mono.woff2')),
   ])

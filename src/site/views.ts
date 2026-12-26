@@ -53,7 +53,7 @@ const SEVERITY: Record<Level, number> = { critical: 4, high: 3, medium: 2, low: 
 const heading = (title: string, lede: string, extra = ''): string => `<div class="page-head"><div><h1>${title}</h1><p class="lede">${lede}</p></div>${extra}</div>`
 
 /** Programs a behaviour starts, seen through any shell wrapped around them. */
-export function programsOf(b: Behaviour): string[] {
+function programsOf(b: Behaviour): string[] {
   if (b.artifact.kind !== 'command') return b.artifact.kind === 'script' ? ['powershell.exe'] : []
   return [...new Set(eventsFor(b.artifact).filter(event => event.category === 'process_creation')
     .map(event => programOf(event.fields.CommandLine?.[0]?.text ?? '')).filter(Boolean)
@@ -65,7 +65,7 @@ export const techniquesOf = (b: Behaviour): string[] => [...new Set(b.verdict.hi
 
 const savedItem = (b: Behaviour): Saved => ({ raw: b.artifact.raw, kind: b.artifact.kind, platform: b.artifact.platform, id: b.id, ...(b.artifact.program && { program: b.artifact.program }) })
 
-export function commandList(items: Behaviour[], reason?: (b: Behaviour) => string): string {
+function commandList(items: Behaviour[], reason?: (b: Behaviour) => string): string {
   return `<ul class="commands">${items.map(b => commandRow({
     ...savedItem(b), id: b.id, outcome: b.verdict.outcome, source: b.reports[0]!.sourceName, date: b.firstReported, ...(reason && { reason: reason(b) }),
   }, '{root}')).join('')}</ul>`
@@ -436,7 +436,7 @@ const LOGS: [Category, string, string][] = [
 const LOG_NOTES: Record<string, string> = { process_creation: 'command.windows', ps_script: 'script.windows', registry: 'registry.windows', pipe_created: 'pipe.windows' }
 
 /** How many attacks each combination of logs shows, and how many a rule would catch in it. */
-export function loggingData({ tracked, rules }: SiteData): { total: number; order: string[]; groups: [number, number, number][] } {
+function loggingData({ tracked, rules }: SiteData): { total: number; order: string[]; groups: [number, number, number][] } {
   const order = LOGS.map(([category]) => category as string)
   const category = new Map(rules.map(rule => [rule.id, rule.category]))
   const bit = (name: string | undefined): number => { const i = order.indexOf(name ?? ''); return i < 0 ? 0 : 1 << i }

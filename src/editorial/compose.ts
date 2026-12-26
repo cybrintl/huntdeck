@@ -40,13 +40,12 @@ export interface Context {
 export interface Brief {
   title: string
   description: string
-  tags: string[]
   reports: string[]
   programs: string[]
   body: string
 }
 
-export const ruleUrl = (rule: Pick<RuleRef, 'path'>, commit = 'master'): string =>
+const ruleUrl = (rule: Pick<RuleRef, 'path'>, commit = 'master'): string =>
   `https://github.com/SigmaHQ/sigma/blob/${commit}/${rule.path}`
 
 const ruleLink = (rule: RuleRef, context: Context): string =>
@@ -76,7 +75,7 @@ export const byInterest = (a: Behaviour, b: Behaviour): number =>
   salience(b) - salience(a) || a.key.localeCompare(b.key)
 
 /** Short name for a behaviour, used in headings and titles. */
-export function label(behaviour: Behaviour): string {
+function label(behaviour: Behaviour): string {
   const { artifact } = behaviour
   if (artifact.kind === 'registry') return artifact.raw.split('\\').filter(Boolean).slice(-2).join('\\')
   if (artifact.kind === 'pipe') return artifact.raw.replace(/^\\\\\.\\/, '')
@@ -277,11 +276,6 @@ function closing(context: Context, assisted: boolean): string {
   return parts.join('\n')
 }
 
-const tagsFor = (behaviours: Behaviour[]): string[] => {
-  const platforms = new Set<string>(behaviours.map(b => b.artifact.platform))
-  return ['cybersecurity', 'threathunting', ...['windows', 'linux', 'macos'].filter(p => platforms.has(p))].slice(0, 4)
-}
-
 const techniquesOf = (behaviours: Behaviour[]): string[] => [...new Set(behaviours.flatMap(b =>
   [...b.verdict.hits, ...b.verdict.depends].slice(0, 3).flatMap(rule => rule.techniques)))].sort()
 
@@ -361,8 +355,7 @@ function reportBrief(edition: Extract<Edition, { report: ReportRecord }>, contex
   return {
     title: heading,
     description: `${Count(n)} ${plural(n, 'behavior')} from ${report.sourceName}, replayed against public Sigma rules. ${!gaps.length ? 'No gap found.' : `${Count(n - covered.length - routine.length)} without an alerting rule.`}`,
-    tags: tagsFor(tracked),
-    reports: [report.id],
+        reports: [report.id],
     programs: [...new Set(tracked.flatMap(b => (b.artifact.program ? [b.artifact.program] : [])))],
     body: body.join('\n'),
   }
@@ -397,8 +390,7 @@ function programBrief(edition: Extract<Edition, { type: 'program' }>, context: C
       `How attackers used ${name} in ${count(reports.length)} public reports, and which rules notice`,
     ]),
     description: `${Count(items.length)} reported uses of ${name}, tested against public Sigma rules. ${Count(items.length - covered.length)} without an alerting rule.`,
-    tags: tagsFor(items),
-    reports: [],
+        reports: [],
     programs: [edition.program],
     body: body.join('\n'),
   }
@@ -455,7 +447,7 @@ function normalBrief(edition: Extract<Edition, { type: 'normal' }>, context: Con
       `What normal ${name} activity looks like, and what attackers do with it`,
     ]),
     description: `${Count(reports)} break-in reports and ${count(all)} clean Windows machines, side by side: what ${name} does on a normal day and what gives an attacker away.`,
-    tags: tagsFor(items), reports: [], programs: [edition.program], body: body.join('\n'),
+    reports: [], programs: [edition.program], body: body.join('\n'),
   }
 }
 
@@ -480,7 +472,7 @@ function closureBrief(edition: Extract<Edition, { type: 'closure' }>, context: C
   return {
     title: n === 1 ? `A public Sigma rule now covers ${label(items[0]!)}` : `Public Sigma rules closed ${count(n)} open gaps`,
     description: `${Count(n)} reported ${plural(n, 'behavior')} gained a public Sigma rule. Rules, dates and what to search in stored logs.`,
-    tags: tagsFor(items), reports: [], programs: [], body: body.join('\n'),
+    reports: [], programs: [], body: body.join('\n'),
   }
 }
 
@@ -510,7 +502,7 @@ function reviewBrief(edition: Extract<Edition, { type: 'review' }>, context: Con
   return {
     title: `Public rule coverage, week ending ${longDate(context.date)}: ${silent} reported behaviors still trigger nothing`,
     description: `${share} percent of ${stats.behaviours.toLocaleString('en-US')} reported behaviors trigger a public Sigma rule. ${silent} trigger nothing.`,
-    tags: ['cybersecurity', 'threathunting', 'detection', 'sigma'], reports: [], programs: [], body: body.join('\n'),
+    reports: [], programs: [], body: body.join('\n'),
   }
 }
 

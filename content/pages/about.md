@@ -8,13 +8,13 @@ HuntDeck does that comparison in public, every day, for public rules. It takes t
 
 ## Ways to use it
 
-- Paste an alert into [Check an alert](https://cybrintl.github.io/huntdeck/triage/) and copy the note into your ticket.
+- Paste an alert into [Check an alert](https://huntdeck.tech/triage/) and copy the note into your ticket.
 - Read the daily brief and pick one gap to check in your own logs.
 - Check that the rules listed as firing are deployed. That is cheaper than a hunt and often finds more.
-- Paste commands from an internal incident into the [checker](https://cybrintl.github.io/huntdeck/check/). It runs in your browser and sends nothing.
-- Open an exported log in [Check my logs](https://cybrintl.github.io/huntdeck/logs/), or your KQL and Sigma rules in [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/).
-- Start from a [ready-made hunt](https://cybrintl.github.io/huntdeck/hunts/) and add its commands to your hunt list.
-- Pull the [JSON](https://cybrintl.github.io/huntdeck/api/behaviors.json) into your own backlog.
+- Paste commands from an internal incident into the [checker](https://huntdeck.tech/check/). It runs in your browser and sends nothing.
+- Open an exported log in [Check my logs](https://huntdeck.tech/logs/), or your KQL and Sigma rules in [Check my rules](https://huntdeck.tech/my-rules/).
+- Start from a [ready-made hunt](https://huntdeck.tech/hunts/) and add its commands to your hunt list.
+- Pull the [JSON](https://huntdeck.tech/api/behaviors.json) into your own backlog.
 - Run `huntdeck check` on a report the feeds do not cover.
 
 ## What it does not do

@@ -31,7 +31,7 @@ const FIELD: Record<string, string> = {
   Details: 'the registry value', ScriptBlockText: 'the script', PipeName: 'the pipe name', TargetFilename: 'the file path',
   User: 'the user', CurrentDirectory: 'the working folder', IntegrityLevel: 'the integrity level', Hashes: 'the file hash',
 }
-export const fieldName = (name: string): string => FIELD[name] ?? escape(name)
+const fieldName = (name: string): string => FIELD[name] ?? escape(name)
 
 const code = (value: string): string => `<code>${escape(value.length > 60 ? `${value.slice(0, 56)} ...` : value)}</code>`
 const join = (items: string[], word: string): string =>

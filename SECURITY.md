@@ -23,4 +23,4 @@ People paste command lines from real incidents into this tool. Those can hold na
 
 - The server from `huntdeck serve` has no sign-in. It listens on your own computer unless you say otherwise. If you open it to a network, put it behind your own proxy with authentication and TLS.
 - Decisions that you save are kept in the browser without encryption. Anyone with access to your profile can read them.
-- An answer can be wrong. See [how often it is right](https://cybrintl.github.io/huntdeck/accuracy/).
+- An answer can be wrong. See [how often it is right](https://huntdeck.tech/accuracy/).

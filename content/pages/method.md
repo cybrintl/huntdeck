@@ -1,10 +1,10 @@
 # How it works
 
-HuntDeck answers one question about each published threat report: if the commands and registry changes in it happened on a monitored host, which public Sigma rules would fire? If you are new here, start with the [guide](https://cybrintl.github.io/huntdeck/guide/).
+HuntDeck answers one question about each published threat report: if the commands and registry changes in it happened on a monitored host, which public Sigma rules would fire? If you are new here, start with the [guide](https://huntdeck.tech/guide/).
 
 ## How an alert is answered
 
-[Check an alert](https://cybrintl.github.io/huntdeck/triage/) adds up evidence with fixed rules. No AI model is involved.
+[Check an alert](https://huntdeck.tech/triage/) adds up evidence with fixed rules. No AI model is involved.
 
 - **Real attacks.** The command is compared with every command in the library. Names, addresses and random strings are ignored. Shared words count more when they are rare, so `-urlcache` weighs more than `/c`. Commands with encoded text are never called the same, only similar.
 - **Rules.** All public Sigma rules are evaluated. If you name the parent program, rules that look at it are decided as well.
@@ -21,7 +21,7 @@ The answer is "serious" in any of these cases:
 
 A command that clean machines run too is called normal, unless attackers ran the same one or there are strong signs against it. A single weak sign gives "check this". Attackers use ordinary tools too, so a match with a real attack does not prove one.
 
-The [accuracy page](https://cybrintl.github.io/huntdeck/accuracy/) shows how often these answers are right.
+The [accuracy page](https://huntdeck.tech/accuracy/) shows how often these answers are right.
 
 ## How a whole log is answered
 
@@ -78,23 +78,23 @@ It does not say the behavior is malicious either. Plenty of commands are missed 
 
 ## Checking your own logs, rules and logging
 
-[Check my logs](https://cybrintl.github.io/huntdeck/logs/) uses the recorded values: the program, its parent, the user and the full command line. Commands that differ only in hosts, hashes, random names or numbers are shown as one entry, with a count of times and computers. A rule must be true for the event to appear. A rule that needs a field your export does not have stays silent, so include the parent program if you can. "Seen in real attacks" means the command has the same shape as one from a report.
+[Check my logs](https://huntdeck.tech/logs/) uses the recorded values: the program, its parent, the user and the full command line. Commands that differ only in hosts, hashes, random names or numbers are shown as one entry, with a count of times and computers. A rule must be true for the event to appear. A rule that needs a field your export does not have stays silent, so include the parent program if you can. "Seen in real attacks" means the command has the same shape as one from a report.
 
-[Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) reads your KQL queries or Sigma files and tests them against every command in the library. The list of rules to add is built one at a time. Each step takes the public rule that catches the most commands still uncovered. It reflects the reports collected here and says nothing about how noisy a rule will be on your network.
+[Check my rules](https://huntdeck.tech/my-rules/) reads your KQL queries or Sigma files and tests them against every command in the library. The list of rules to add is built one at a time. Each step takes the public rule that catches the most commands still uncovered. It reflects the reports collected here and says nothing about how noisy a rule will be on your network.
 
-[Check my logging](https://cybrintl.github.io/huntdeck/logging/) counts which kinds of log would hold each command. It assumes full command lines and a complete Sysmon configuration.
+[Check my logging](https://huntdeck.tech/logging/) counts which kinds of log would hold each command. It assumes full command lines and a complete Sysmon configuration.
 
 ## The hunts, the map and the decoder
 
-The [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/) are kept in `knowledge/hunts.yml`. The daily run never changes their steps. A search pattern in the same file picks the commands on each page, so new reports add to them.
+The [ready-made hunts](https://huntdeck.tech/hunts/) are kept in `knowledge/hunts.yml`. The daily run never changes their steps. A search pattern in the same file picks the commands on each page, so new reports add to them.
 
-The [ATT&CK map](https://cybrintl.github.io/huntdeck/coverage/) counts Sigma rules by the technique their authors assigned. An attacker command appears under a technique when a rule with that technique matches it. A command that no rule matches has no technique, because HuntDeck does not guess one.
+The [ATT&CK map](https://huntdeck.tech/coverage/) counts Sigma rules by the technique their authors assigned. An attacker command appears under a technique when a rule with that technique matches it. A command that no rule matches has no technique, because HuntDeck does not guess one.
 
 The checker, the hunt list and the decoder run in your browser. The hunt list is kept in the browser's own storage.
 
 ## Where the KQL comes from
 
-The KQL is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://cybrintl.github.io/huntdeck/api/kql.json).
+The KQL is the published Sigma rule, translated for Microsoft Defender XDR by pySigma. That is a converter with fixed field mappings, not a language model. Rules it cannot express are left out. The full set is available as [JSON](https://huntdeck.tech/api/kql.json).
 
 A translation inherits the logic of its rule. If the rule misses a command, its KQL misses it too, and the site says so next to the query. Every translated query is run in Microsoft's Kusto engine before it is published. The attack events recorded by SigmaHQ are rewritten to the layout of the Defender tables, and each query is run against all of them. A query that fails, or does not return the event recorded for its rule, is left off the site. The results also have to agree with HuntDeck's own evaluator, which reads the original events.
 
@@ -112,7 +112,7 @@ They do not change the result, which is about Sigma. Most of them are hunting qu
 
 ## How your own KQL is tested
 
-[Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) reads the `where` filters of a query and applies them to the event that each reported command would have produced. It knows four tables: `DeviceProcessEvents`, `DeviceRegistryEvents`, `DeviceFileEvents` and `SecurityEvent`. A query with a join, a union or a threshold is listed as not tested, with the reason. A column that no report shows, such as a device name, stays undecided and is named next to the result.
+[Check my rules](https://huntdeck.tech/my-rules/) reads the `where` filters of a query and applies them to the event that each reported command would have produced. It knows four tables: `DeviceProcessEvents`, `DeviceRegistryEvents`, `DeviceFileEvents` and `SecurityEvent`. A query with a join, a union or a threshold is listed as not tested, with the reason. A column that no report shows, such as a device name, stays undecided and is named next to the result.
 
 The reader is checked against the converted Sigma rules. For every rule, the KQL and the Sigma version have to match the same commands in the library. They differ only for the rules with a wildcard, described above.
 

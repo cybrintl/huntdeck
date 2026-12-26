@@ -25,7 +25,7 @@ export interface Behaviour {
 export const daysBetween = (from: string, to: string): number =>
   Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
 
-export function shortId(key: string): string {
+function shortId(key: string): string {
   let hash = 0xcbf29ce484222325n
   for (const char of key) hash = ((hash ^ BigInt(char.codePointAt(0)!)) * 0x100000001b3n) & 0xffffffffffffffffn
   return hash.toString(36).padStart(13, '0').slice(-10)

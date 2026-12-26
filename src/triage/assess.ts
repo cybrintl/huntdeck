@@ -165,6 +165,6 @@ export function ticket(result: Triage, reportsOf: (id: string) => Precedent[], c
   const rules = verdict.hits.slice(0, 4).map(rule => `- ${rule.title} (${rule.level}) https://github.com/SigmaHQ/sigma/blob/${commit}/${rule.path}`)
   if (rules.length || microsoft.length) lines.push('', 'Matching rules:', ...rules, ...microsoft.slice(0, 2).map(query => `- Microsoft: ${query.title} ${query.url}`))
   if (questions.length) lines.push('', 'To check:', ...questions.filter(text => !text.includes('Add it above')).map(text => `[ ] ${text}`))
-  lines.push('', `Checked with HuntDeck on ${today}: https://cybrintl.github.io/huntdeck/`)
+  lines.push('', `Checked with HuntDeck on ${today}: https://huntdeck.tech/`)
   return lines.join('\n')
 }

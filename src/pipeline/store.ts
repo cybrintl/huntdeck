@@ -33,7 +33,7 @@ export interface Ledger {
   entries: Record<string, LedgerEntry>
 }
 
-export const DATA = 'data'
+const DATA = 'data'
 
 const write = async (file: string, body: unknown): Promise<void> => {
   await mkdir(path.dirname(file), { recursive: true })

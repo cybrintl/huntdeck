@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '23 5 * * *'
     # GitHub can delay or drop a scheduled run. The second one writes a brief only
-    # if the first did not, and posts nothing twice.
+    # if the first did not.
     - cron: '47 11 * * *'
   push:
     branches: [main]
@@ -84,31 +84,17 @@ jobs:
     permissions:
       pages: write
       id-token: write
-      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # While Pages is still set to publish from a branch, every push also starts
-      # GitHub's own build, which would replace the site with the README. Go last.
-      - name: Let a branch build finish first
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sleep 20
-          for _ in $(seq 1 30); do
-            open=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?event=dynamic&per_page=10" \
-              --jq '[.workflow_runs[] | select(.path | startswith("dynamic/pages")) | select(.status != "completed")] | length')
-            [ "$open" = 0 ] && break
-            sleep 8
-          done
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-  # Runs after the deploy, so the canonical link works when a copy goes out.
-  syndicate:
+  # Runs after the deploy, so the address works when a search engine asks for it.
+  announce:
     # A job sees the outputs only of jobs that it names itself.
     needs: [build, deploy]
-    if: github.event_name != 'push'
+    if: needs.build.outputs.new_brief == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -120,12 +106,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run huntdeck -- publish
-        env:
-          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-          MASTODON_URL: ${{ vars.MASTODON_URL }}
-          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
-          NEW_BRIEF: ${{ needs.build.outputs.new_brief || 'false' }}
+      - run: npm run huntdeck -- announce

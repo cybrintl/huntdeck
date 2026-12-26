@@ -9,7 +9,7 @@ export interface Match { id: string; same: boolean; score: number; shared: strin
 const clean = (token: string): string => token.replace(/^\/(?=[a-z?]{1,20}(?::|$))/, '-').replace(/^--?/, '-').replace(/\.exe$/, '').replace(/^[.:]+|[.:]+$/g, '')
 
 /** The words of a command that would survive in another attack: no hosts, names or numbers. */
-export function words(raw: string): string[] {
+function words(raw: string): string[] {
   return [...new Set(shape(raw).split(/[\s"',;|&()<>={}[\]]+/).flatMap(part => {
     const token = clean(part)
     return token.startsWith('-') ? [token.split(':')[0]!] : token.split(/[\\/:@]+/).map(clean)

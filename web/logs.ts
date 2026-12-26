@@ -103,7 +103,7 @@ output.addEventListener('click', event => {
   if (kind === 'kql') { void saveKql('huntdeck-log-check.kql', 'Rules that matched this log', [...report.alert, ...report.reported, ...report.low].flatMap(item => item.rules.map(rule => rule.id))); return }
   if (kind === 'csv') {
     save('huntdeck-log-check.csv', csv([['Group', 'Times', 'Computers', 'Accounts', 'First seen', 'Command', 'Matching rules', 'Seen in a real attack'],
-      ...SECTIONS.flatMap(([key, title]) => report[key].map(item => [title, String(item.count), item.hosts.slice(0, 20).join(' '), item.users.slice(0, 20).join(' '), item.first, item.artifact.raw, item.rules.map(rule => rule.title).join('; '), item.reported ? `https://cybrintl.github.io/huntdeck/behaviors/${item.reported}/` : ''])),
+      ...SECTIONS.flatMap(([key, title]) => report[key].map(item => [title, String(item.count), item.hosts.slice(0, 20).join(' '), item.users.slice(0, 20).join(' '), item.first, item.artifact.raw, item.rules.map(rule => rule.title).join('; '), item.reported ? `https://huntdeck.tech/behaviors/${item.reported}/` : ''])),
     ]), 'text/csv')
     return
   }

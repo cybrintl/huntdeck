@@ -6,7 +6,7 @@ You should not have to copy commands between windows all day. Pick the way that 
 
 It works in Chrome and Edge, on every page that lets you select text: Defender, Sentinel, Splunk, Elastic, CrowdStrike or your ticket system.
 
-1. [Download the extension](https://cybrintl.github.io/huntdeck/huntdeck-extension.zip) and unzip it to a folder that you keep.
+1. [Download the extension](https://huntdeck.tech/huntdeck-extension.zip) and unzip it to a folder that you keep.
 2. Open `chrome://extensions` or `edge://extensions` and switch on "Developer mode".
 3. Choose "Load unpacked" and select the folder.
 
@@ -19,19 +19,19 @@ The extension asks for one permission, to add that menu entry. It cannot read yo
 Put the command after `#c=` and, if you have it, the program that started it after `&p=`. Both must be URL-encoded:
 
 ```text
-https://cybrintl.github.io/huntdeck/triage/#c=<command>&p=<parent>
+https://huntdeck.tech/triage/#c=<command>&p=<parent>
 ```
 
 **Splunk.** Create a workflow action of the type "link" with the method "get". Splunk [encodes the field values](https://help.splunk.com/en/splunk-enterprise/manage-knowledge-objects/knowledge-management-manual/10.2/workflow-actions/set-up-a-get-workflow-action) for you. Change the field names if yours are different:
 
 ```text
-https://cybrintl.github.io/huntdeck/triage/#c=$CommandLine$&p=$ParentImage$
+https://huntdeck.tech/triage/#c=$CommandLine$&p=$ParentImage$
 ```
 
 **Elastic.** In the data view, set the format of `process.command_line` to "Url" and use this [template](https://www.elastic.co/docs/explore-analyze/find-and-organize/data-views/field-formatters):
 
 ```text
-https://cybrintl.github.io/huntdeck/triage/#c={{value}}
+https://huntdeck.tech/triage/#c={{value}}
 ```
 
 These two follow the vendors' documentation. They have not been tried on a live Splunk or Elastic system yet. If one needs a change, please [open an issue](https://github.com/cybrintl/huntdeck/issues).

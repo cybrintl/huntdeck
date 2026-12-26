@@ -4,13 +4,13 @@ HuntDeck answers the question behind most security alerts: is this command an at
 
 ## Start here
 
-1. Paste the command from an alert on [Check an alert](https://cybrintl.github.io/huntdeck/triage/). The whole alert works too, as text or JSON.
+1. Paste the command from an alert on [Check an alert](https://huntdeck.tech/triage/). The whole alert works too, as text or JSON.
 2. If you know which program started it, add that. It often decides the matter: `whoami` from a web server is a different story than `whoami` from a colleague.
 3. Read the answer. It explains the parts of the command, shows real attacks with the same or a similar command and lists what to check.
 4. Copy the note into your ticket.
 5. If the alert is normal at your company, choose "Normal here" and say why. HuntDeck shows your reason the next time the same program runs the same command.
 
-To skip the copying, [add HuntDeck to your SIEM](https://cybrintl.github.io/huntdeck/connect/).
+To skip the copying, [add HuntDeck to your SIEM](https://huntdeck.tech/connect/).
 
 | Answer | What it means |
 |---|---|
@@ -42,12 +42,12 @@ The other pages are for people who hunt or write rules. They ask a second questi
 
 ## Six things to try
 
-1. **Check a command.** Paste one on the [check page](https://cybrintl.github.io/huntdeck/check/). The text of a whole report works too. Nothing you paste leaves your browser.
-2. **Check your logs.** Export a day of process events as CSV or JSON and open it on [Check my logs](https://cybrintl.github.io/huntdeck/logs/). It shows what to look at first. There is a sample if you have no log at hand.
-3. **Check your rules.** [Check my rules](https://cybrintl.github.io/huntdeck/my-rules/) tests your KQL queries or Sigma files against real attacks and lists what to add next. [Check my logging](https://cybrintl.github.io/huntdeck/logging/) shows what you could not see at all.
-4. **Run a hunt.** Pick one of the [ready-made hunts](https://cybrintl.github.io/huntdeck/hunts/), follow the steps and search your logs for the commands on the page.
-5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://cybrintl.github.io/huntdeck/list/) keeps notes and exports a plan you can put in a ticket.
-6. **Look something up.** [KQL and Sigma rules](https://cybrintl.github.io/huntdeck/rules/) searches every public rule. Copy one, or download a whole search as KQL. The [decoder](https://cybrintl.github.io/huntdeck/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
+1. **Check a command.** Paste one on the [check page](https://huntdeck.tech/check/). The text of a whole report works too. Nothing you paste leaves your browser.
+2. **Check your logs.** Export a day of process events as CSV or JSON and open it on [Check my logs](https://huntdeck.tech/logs/). It shows what to look at first. There is a sample if you have no log at hand.
+3. **Check your rules.** [Check my rules](https://huntdeck.tech/my-rules/) tests your KQL queries or Sigma files against real attacks and lists what to add next. [Check my logging](https://huntdeck.tech/logging/) shows what you could not see at all.
+4. **Run a hunt.** Pick one of the [ready-made hunts](https://huntdeck.tech/hunts/), follow the steps and search your logs for the commands on the page.
+5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://huntdeck.tech/list/) keeps notes and exports a plan you can put in a ticket.
+6. **Look something up.** [KQL and Sigma rules](https://huntdeck.tech/rules/) searches every public rule. Copy one, or download a whole search as KQL. The [decoder](https://huntdeck.tech/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
 
 Press Ctrl K, or Command K on a Mac, to search from any page.
 

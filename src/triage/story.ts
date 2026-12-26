@@ -95,6 +95,6 @@ export function storyNote(story: Story, reportsOf: (id: string) => Precedent[], 
   }
   const questions = [...new Set(steps.flatMap(step => step.result.questions))].filter(text => !text.includes('Add it above')).slice(0, 8)
   if (questions.length) lines.push('', 'To check:', ...questions.map(text => `[ ] ${text}`))
-  lines.push('', `Checked with HuntDeck on ${today}: https://cybrintl.github.io/huntdeck/`)
+  lines.push('', `Checked with HuntDeck on ${today}: https://huntdeck.tech/`)
   return lines.join('\n')
 }

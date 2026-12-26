@@ -17,7 +17,7 @@ import { articleHtml, get, loadSources, plainText } from '../pipeline/feeds.ts'
 import { cleanTitle, ingest } from '../pipeline/ingest.ts'
 import { loadKnowledge, loadParts } from '../pipeline/knowledge.ts'
 import { buildBehaviours, engineVersion, summarize, updateLedger } from '../pipeline/ledger.ts'
-import { publishSummary, syndicate, type Site } from '../pipeline/publish.ts'
+import { briefUrl, notifySearch, type Site } from '../pipeline/publish.ts'
 import { parseReport } from '../pipeline/report.ts'
 import { related } from '../pipeline/related.ts'
 import { deleteReport, loadLedger, loadReports, saveLedger, saveReport, slugify } from '../pipeline/store.ts'
@@ -30,7 +30,7 @@ const HELP = `huntdeck <command>
   ingest [--pages n]        Read the configured feeds and store new reports
   prune                     Apply the current extraction filters to stored reports
   daily [--date d] [--force]  Update the ledger and write today's brief
-  publish                   Send the newest brief to the configured platforms
+  announce                  Tell search engines about today's article
   triage <file | ->         Answer an alert: a command, event text, JSON or a CSV export
       --json                Machine-readable output. Exit code 3 means serious
       --parent <program>    The program that started the command
@@ -50,7 +50,7 @@ const { values, positionals } = parseArgs({
   },
 })
 
-export const loadSite = async (): Promise<Site> => JSON.parse(await readFile('config/site.json', 'utf8')) as Site
+const loadSite = async (): Promise<Site> => JSON.parse(await readFile('config/site.json', 'utf8')) as Site
 
 async function check(target: string | undefined): Promise<void> {
   if (!target) throw new Error('check needs a file, a URL or - for standard input')
@@ -145,7 +145,7 @@ async function daily(program?: string): Promise<void> {
 
   const stored: StoredBrief = {
     slug: `${today}-${slugify(brief.title)}`, title: brief.title, date: today, type: edition.type,
-    description: brief.description, tags: brief.tags, reports: brief.reports, programs: brief.programs,
+    description: brief.description, reports: brief.reports, programs: brief.programs,
     assisted: 'summary' in edition && Boolean(edition.summary), sigma: corpus.commits.sigma!, body: brief.body,
   }
   console.log(`wrote ${await saveBrief(stored)}`)
@@ -165,16 +165,19 @@ async function summary(edition: Extract<Edition, { report: unknown }>): Promise<
   return undefined
 }
 
-async function publish(): Promise<void> {
+async function announce(): Promise<void> {
   const [brief] = await loadBriefs()
   const site = await loadSite()
   const today = new Date().toISOString().slice(0, 10)
   if (!brief || (brief.date !== today && !values.force)) { console.log('no brief for today'); return }
-  const results = await syndicate(brief, site)
-  const report = publishSummary(brief, site, results)
+  const report = `## ${brief.title}
+
+${briefUrl(site, brief)}
+
+Search engines: ${await notifySearch(brief, site)}
+`
   console.log(report)
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report)
-  if (results.some(result => result.status === 'failed')) process.exitCode = 1
 }
 
 async function lint(): Promise<void> {
@@ -204,7 +207,7 @@ try {
     case 'prune': await prune(); break
     case 'daily': await daily(); break
     case 'article': if (!target) throw new Error('article needs a program, for example schtasks'); await daily(target); break
-    case 'publish': await publish(); break
+    case 'announce': await announce(); break
     case 'site': await (await import('../site/build.ts')).buildSite(); break
     case 'triage': await (await import('./serve.ts')).triageCommand(target, { json: Boolean(values.json), parent: values.parent ?? '' }); break
     case 'serve': await (await import('./serve.ts')).serve(Number(values.port ?? process.env.PORT ?? 8080), values.host ?? '127.0.0.1'); break
